@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-touch attribution | Vignesh Hariharan</title>
+<meta name="description" content="Case study: the same 277 synthetic purchases scored under four attribution models in Snowflake and dbt, with a DuckDB parity check in CI and a Tableau Public dashboard.">
+<link rel="canonical" href="https://vignesh-hariharan.github.io/projects/attribution/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vignesh-hariharan.github.io/projects/attribution/">
+<meta property="og:title" content="Multi-touch attribution | Vignesh Hariharan">
+<meta property="og:description" content="How much does the attribution rule change which channels get credit? Four models, one set of purchases.">
+<meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><i>VH</i>Vignesh Hariharan</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#skills">Skills</a>
+      <a class="btn" href="../../assets/Vignesh-Hariharan-Resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="crumb"><a href="../../#projects">← All projects</a></p>
+
+  <div class="case-head">
+    <span class="tag">Marketing measurement</span>
+    <h1>Multi-touch attribution</h1>
+    <p class="lede">How much does the attribution rule change which channels get credit, when the purchases themselves don't change?</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Data</dt><dd>Synthetic GA4-schema events and programmatic ad impressions, seeded</dd></div>
+    <div><dt>Stack</dt><dd>Python, Snowflake, dbt, DuckDB, Tableau</dd></div>
+    <div><dt>Scale</dt><dd>6,000 users · 53,871 events · 19,455 impressions</dd></div>
+    <div><dt>Links</dt><dd><a href="https://public.tableau.com/views/Multi-TouchAttributionAnalysis/Multi-TouchAttributionAnalysis">Dashboard</a> · <a href="https://github.com/Vignesh-Hariharan/multi-touch-attribution">Code</a></dd></div>
+  </dl>
+
+  <figure class="fig">
+    <a href="../../assets/img/attribution-dashboard.jpg"><img src="../../assets/img/attribution-dashboard.jpg" alt="Tableau dashboard: 277 purchases, $38,492 revenue, and revenue by channel under last-touch and position-based attribution" width="652" height="682"></a>
+    <figcaption>Tableau Public dashboard, last-touch vs position-based credit by channel.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>The question</h2>
+    <p>Rule-based attribution decides how much credit each channel gets for a sale. Teams often pick a rule once and then read its output as if it measured channel value. I wanted to show how far the answer moves when only the rule changes.</p>
+
+    <h2>Result</h2>
+    <p>277 purchases, $38,491.99 in revenue. 162 of them (58.5%) had at least one viewable paid impression in the 30 days before checkout.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th class="num">Paid media</th><th class="num">Site visits</th><th class="num">Paid share</th></tr></thead>
+        <tbody>
+          <tr><td>Last-touch</td><td class="num">$0</td><td class="num">$38,492</td><td class="num">0%</td></tr>
+          <tr><td>Position-based (40/40/20)</td><td class="num">$11,600</td><td class="num">$26,892</td><td class="num">30%</td></tr>
+          <tr><td>Linear</td><td class="num">$13,691</td><td class="num">$24,801</td><td class="num">36%</td></tr>
+          <tr><td>First-touch</td><td class="num">$20,603</td><td class="num">$17,889</td><td class="num">54%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px">Moving from last-touch to position-based takes $4,568 from direct and gives $4,118 to prospecting video. In this run no impression landed inside a purchase session, so the last touch before every purchase was a site visit and last-touch gave paid media nothing.</p>
+
+    <h2>The four models</h2>
+    <p>All four are computed in one dbt model at conversion x touchpoint grain. The example below is a four-touch path ending in a purchase.</p>
+  </div>
+  <div class="models">
+    <figure><img src="../../assets/img/model-first-touch.svg" alt="First-touch: 100% to the first touch" width="420" height="250" loading="lazy"><figcaption>First-touch</figcaption></figure>
+    <figure><img src="../../assets/img/model-last-touch.svg" alt="Last-touch: 100% to the last touch" width="420" height="250" loading="lazy"><figcaption>Last-touch</figcaption></figure>
+    <figure><img src="../../assets/img/model-linear.svg" alt="Linear: 25% to each of four touches" width="420" height="250" loading="lazy"><figcaption>Linear</figcaption></figure>
+    <figure><img src="../../assets/img/model-position-based.svg" alt="Position-based: 40% first, 10% and 10% middle, 40% last" width="420" height="250" loading="lazy"><figcaption>Position-based</figcaption></figure>
+  </div>
+
+  <div class="prose">
+    <h2>Architecture</h2>
+  </div>
+  <figure class="fig pad" style="margin-top:18px">
+    <a href="../../assets/img/attribution-architecture.svg"><img src="../../assets/img/attribution-architecture.svg" alt="Architecture: Python generators, Snowflake load, dbt staging, intermediate and marts on Snowflake or DuckDB, CSV export, Tableau Public" width="1400" height="760" loading="lazy"></a>
+  </figure>
+
+  <div class="prose">
+    <h2>Design decisions</h2>
+    <ul class="bullets">
+      <li><b>Synthetic, seeded data.</b> No public dataset joins site events to user-level ad impressions. Generating both makes every number reproducible and lets the limits be stated exactly. The cost is that results describe the method, not a market.</li>
+      <li><b>Raw lands as text; typing happens in staging.</b> The loader copies files and reconciles row counts, so a bad value surfaces in dbt instead of breaking the load.</li>
+      <li><b>Two grains, kept apart.</b> The touch-level fact repeats revenue on every touch, so revenue figures come only from the one-row-per-purchase fact.</li>
+      <li><b>One dbt project, two engines.</b> CI builds the same models on DuckDB without warehouse credentials and checks the marts against the committed Snowflake exports: revenue within a cent, counts exactly.</li>
+      <li><b>Versioned extracts for the dashboard.</b> Tableau Public can't connect to Snowflake, so the three reporting marts are committed as CSVs and any change in the numbers shows up in a diff.</li>
+    </ul>
+
+    <h2>What I found and fixed</h2>
+    <ul class="bullets">
+      <li><b>A revenue total of $110K that should have been $38.5K.</b> An early version of the dashboard summed revenue from the touch-level table, where revenue repeats on every touch. Splitting the purchase-level fact out fixed it, and a dbt test checks that each model's credit sums to purchase revenue.</li>
+      <li><b>An overstated guarantee.</b> The first write-up said last-touch could never credit paid media. Retargeting runs until the first purchase, so an impression could in principle land inside the purchase session. The docs now describe $0 as this run's result.</li>
+      <li><b>A looser check than documented.</b> The export comparison applied a relative tolerance on top of the one-cent limit. It now uses absolute tolerances only.</li>
+    </ul>
+
+    <h2>Limits</h2>
+    <ul class="bullets">
+      <li>Ads have no causal effect in the generator, so this shows how each rule splits credit, not what media caused. That needs a holdout or geo test.</li>
+      <li>Clicks don't create sessions, so paid media only appears as view-through.</li>
+      <li>One device per user and no seasonality across a window that includes Black Friday.</li>
+    </ul>
+  </div>
+
+  <nav class="next" aria-label="More projects">
+    <a href="../../#projects">← All projects</a>
+    <a href="../salesforce/">Next: Salesforce pipeline analytics →</a>
+  </nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fraud model leakage study | Vignesh Hariharan</title>
+<meta name="description" content="Case study: a Snowflake Cortex fraud model, the feature leakage behind its results, and a point-in-time rebuild on 1.05M transactions that measures the difference.">
+<link rel="canonical" href="https://vignesh-hariharan.github.io/projects/fraud/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vignesh-hariharan.github.io/projects/fraud/">
+<meta property="og:title" content="Fraud model leakage study | Vignesh Hariharan">
+<meta property="og:description" content="Do the model's scores hold up once features can only see the past? A point-in-time rebuild, measured.">
+<meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><i>VH</i>Vignesh Hariharan</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#skills">Skills</a>
+      <a class="btn" href="../../assets/Vignesh-Hariharan-Resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="crumb"><a href="../../#projects">← All projects</a></p>
+
+  <div class="case-head">
+    <span class="tag">Model validation</span>
+    <h1>Fraud model leakage study</h1>
+    <p class="lede">A 15-feature fraud model didn't beat a 6-feature baseline. Looking into why turned up leaky features. Do the scores hold up once features can only see the past?</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Data</dt><dd>Sparkov simulated card transactions, 0.57% fraud</dd></div>
+    <div><dt>Stack</dt><dd>Snowflake, dbt, Cortex ML, Python; DuckDB and scikit-learn for the study</dd></div>
+    <div><dt>Scale</dt><dd>1.3M rows (pipeline) · 1.05M rows (study)</dd></div>
+    <div><dt>Links</dt><dd><a href="https://github.com/Vignesh-Hariharan/fraud-detection-pipeline">Code</a></dd></div>
+  </dl>
+
+  <figure class="fig pad">
+    <a href="../../assets/img/fraud-architecture.svg"><img src="../../assets/img/fraud-architecture.svg" alt="Architecture: V1 loads transactions to Snowflake, builds features in dbt, trains and scores with Cortex ML and alerts on Slack; V2 rebuilds the features leaky and point-in-time in DuckDB and trains the same model on both" width="1400" height="780"></a>
+    <figcaption>V1 is the Snowflake pipeline. V2 rebuilds the suspect features two ways and trains the same model on each.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>The question</h2>
+    <p>Adding features should not make a model worse. When it did, the feature code was the first place to look. Several features were aggregates computed over the full dataset before the train/test split, so a training row could see information from later transactions.</p>
+
+    <h2>What was wrong</h2>
+    <ul class="bullets">
+      <li><b>Full-history aggregates.</b> Customer average amount, its z-score and the "different city" flag used every transaction for that customer, including later ones.</li>
+      <li><b>A label-derived feature.</b> The merchant fraud rate was computed from the fraud label across all rows, including the row being scored.</li>
+      <li><b>ID columns as inputs.</b> Transaction ID, and in the full model customer ID and timestamp, were passed to Cortex. That is a memorization risk rather than leakage, and its effect wasn't measured.</li>
+      <li><b>A test window with nothing in it.</b> The original date split started after the last transaction in the training file, so the first comparison relied on Cortex's own evaluation holdout. The split now trains before March 2020 and scores from March 2020 on.</li>
+    </ul>
+
+    <h2>Measuring the leak</h2>
+    <p>The study rebuilds the suspect features two ways on 1.05M transactions: once over the full dataset, as in the original pipeline, and once with expanding windows over prior rows only, with ties broken by transaction ID so reruns match. The same gradient-boosting model is trained on each, with an 80/20 time-based split, and scored on the later 20%.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Metric (held-out later period)</th><th class="num">Full-history features</th><th class="num">Point-in-time features</th></tr></thead>
+        <tbody>
+          <tr><td>ROC-AUC</td><td class="num">0.932</td><td class="num">0.924</td></tr>
+          <tr><td>Average precision</td><td class="num">0.471</td><td class="num">0.480</td></tr>
+          <tr><td>Precision, top 1% by score</td><td class="num">40.3%</td><td class="num">39.2%</td></tr>
+          <tr><td>Recall, top 1% by score</td><td class="num">73.9%</td><td class="num">71.7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px">The result is mixed and small. Ranking metrics at the top of the list drop, about two points of recall that wouldn't hold in production, while average precision rises slightly. The merchant leak is diluted because the data has about 700 merchants with roughly 1,500 transactions each, so one row's own label barely moves its merchant's rate. Data with a long tail of small merchants would show a larger effect.</p>
+
+    <h2>Design decisions</h2>
+    <ul class="bullets">
+      <li><b>Features in dbt, model in Cortex.</b> Features are versioned SQL with tests, next to the data, and nothing is exported to train. The trade-off is limited tuning.</li>
+      <li><b>Time-based split.</b> Fraud patterns drift, and a random split lets the model learn from the future.</li>
+      <li><b>Fail-fast runner.</b> A failed dbt test, duplicate transaction IDs or an empty prediction table stops the run before anything reaches Slack.</li>
+      <li><b>High alert threshold.</b> Only scores of 0.9 and above are posted, favoring precision for a channel a person reads.</li>
+      <li><b>A study anyone can rerun.</b> The comparison runs on DuckDB with no accounts and reproduces the committed results exactly.</li>
+    </ul>
+
+    <h2>Limits</h2>
+    <ul class="bullets">
+      <li>The data is simulated, so fraud patterns may differ from real transactions.</li>
+      <li>The point-in-time rebuild assumes a fraud label is known as soon as the next transaction happens. In practice chargebacks take days or weeks, so a production merchant rate should use only labels old enough to have settled.</li>
+      <li>The Snowflake pipeline and the study differ in engine, model, features and split, so their numbers aren't directly comparable.</li>
+      <li>The corrected Snowflake SQL hasn't been re-run on Snowflake since the fixes.</li>
+    </ul>
+  </div>
+
+  <nav class="next" aria-label="More projects">
+    <a href="../salesforce/">← Salesforce pipeline analytics</a>
+    <a href="../../#projects">All projects →</a>
+  </nav>
+</main>
+</body>
+</html>

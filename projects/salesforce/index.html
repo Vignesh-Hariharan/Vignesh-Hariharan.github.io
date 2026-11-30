@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salesforce pipeline analytics | Vignesh Hariharan</title>
+<meta name="description" content="Case study: request-driven pipeline reporting. A tagged Asana task runs a Kestra flow that extracts from Salesforce, builds dbt marts in Snowflake and delivers charts to Slack and Asana.">
+<link rel="canonical" href="https://vignesh-hariharan.github.io/projects/salesforce/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vignesh-hariharan.github.io/projects/salesforce/">
+<meta property="og:title" content="Salesforce pipeline analytics | Vignesh Hariharan">
+<meta property="og:description" content="Pipeline, rep and win-rate reporting on request: Kestra, Salesforce API, Snowflake and dbt.">
+<meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><i>VH</i>Vignesh Hariharan</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../../#projects">Projects</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#skills">Skills</a>
+      <a class="btn" href="../../assets/Vignesh-Hariharan-Resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <p class="crumb"><a href="../../#projects">← All projects</a></p>
+
+  <div class="case-head">
+    <span class="tag">Commercial reporting</span>
+    <h1>Salesforce pipeline analytics</h1>
+    <p class="lede">Can a sales leader get pipeline, rep and win-rate reporting by tagging a task, and trust the numbers without checking them by hand?</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Data</dt><dd>Salesforce Opportunity, Task and OpportunityHistory via the REST API</dd></div>
+    <div><dt>Stack</dt><dd>Kestra, Python, Snowflake, dbt, matplotlib, Slack, Asana</dd></div>
+    <div><dt>Workflows</dt><dd>Pipeline health · rep performance · revenue forecast (weighted pipeline)</dd></div>
+    <div><dt>Links</dt><dd><a href="https://github.com/Vignesh-Hariharan/salesforce-analytics-pipeline">Code</a></dd></div>
+  </dl>
+
+  <figure class="fig pad">
+    <a href="../../assets/img/salesforce-architecture.svg"><img src="../../assets/img/salesforce-architecture.svg" alt="Architecture: Asana request, Kestra poller and parameterized subflow, Python extract and MERGE load from the Salesforce API, dbt staging, intermediate and marts in Snowflake, charts delivered to Slack and Asana, with a failure handler and CI" width="1400" height="800"></a>
+    <figcaption>Request to delivery in seven steps. Failures route to one handler that alerts Slack and comments on the task.</figcaption>
+  </figure>
+
+  <div class="prose">
+    <h2>The question</h2>
+    <p>Sales teams ask the same questions every week: where deals stall, which reps convert, how much open pipeline is likely to close. Each request usually waits for an analyst. This pipeline answers three standard requests on demand, with the metric logic in tested SQL rather than in a spreadsheet.</p>
+
+    <h2>How it works</h2>
+    <p>Tagging an Asana task with a workflow name queues a run. A Kestra schedule picks it up within six hours, or a user starts it from the Kestra UI. The run extracts opportunities, activities and stage history from the Salesforce API, MERGEs them into raw tables in Snowflake, builds the dbt marts, renders four charts, and posts them to Slack and back to the Asana task.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Workflow</th><th>Charts</th></tr></thead>
+        <tbody>
+          <tr><td>Pipeline health</td><td>Open pipeline by stage · stage-to-stage conversion · time in stage · weekly new opportunities</td></tr>
+          <tr><td>Rep performance</td><td>Close rate · average won deal · activity vs outcome</td></tr>
+          <tr><td>Revenue forecast</td><td>Probability-weighted open pipeline by stage · stage win probability · closed revenue trend · pipeline age</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Design decisions</h2>
+    <ul class="bullets">
+      <li><b>Request-driven, not scheduled reporting.</b> Reports run when someone asks, from the tool they already use. Polling Asana avoids a public webhook endpoint; the trade-off is up to six hours of latency, and the manual trigger covers urgent requests.</li>
+      <li><b>Python extracts and loads; dbt transforms.</b> Every metric lives in versioned SQL with schema tests, so a definition change is a reviewed diff.</li>
+      <li><b>MERGE on natural keys.</b> Reruns and retries update rows instead of duplicating them.</li>
+      <li><b>One parameterized subflow.</b> The poller and the manual trigger call the same flow, and failures go to one handler.</li>
+      <li><b>Win rates with a minimum sample.</b> A stage uses its own historical won / closed rate once it has ten closed opportunities; below that it falls back to a documented default, and every output row says which one was used.</li>
+      <li><b>LLM commentary is optional.</b> It runs after the numbers are final, adds narrative only, and never blocks delivery.</li>
+    </ul>
+
+    <h2>What I found and fixed</h2>
+    <p>Before relying on the marts, I rebuilt them against a small hand-built set of opportunities where every answer was worked out on paper. Three metrics were wrong:</p>
+    <ul class="bullets">
+      <li><b>Funnel conversion</b> divided independent stage counts, which can exceed 100%; the test set showed 400% for one stage. It is now a cohort: of the opportunities that reached a stage, the share that moved further down the funnel.</li>
+      <li><b>Time in stage</b> treated every OpportunityHistory row as a stage change, but Salesforce also writes rows when amount or close date changes. Closed stages were also counted up to today. Repeat rows are now collapsed and only finished stints count; in the test set, one stage went from 254 days to 12.5.</li>
+      <li><b>Rep revenue</b> included lost deals, and reps were grouped by display name, which merged two different people. Revenue now counts won deals only and reps are grouped by owner ID.</li>
+    </ul>
+    <p>Table and column names stayed the same, so nothing downstream had to change.</p>
+
+    <h2>Limits</h2>
+    <ul class="bullets">
+      <li>Extraction filters on opportunity creation date, so deals older than the 90-day window stop updating after they close. Incremental extraction on last-modified time is the next change.</li>
+      <li>The weighted pipeline has no time horizon, so it is not a quarterly forecast.</li>
+      <li>dbt tests run in CI but not inside each pipeline run.</li>
+      <li>LLM commentary is not checked against the SQL numbers, so it is presented as narrative only.</li>
+    </ul>
+  </div>
+
+  <nav class="next" aria-label="More projects">
+    <a href="../attribution/">← Multi-touch attribution</a>
+    <a href="../fraud/">Next: Fraud model leakage study →</a>
+  </nav>
+</main>
+</body>
+</html>
