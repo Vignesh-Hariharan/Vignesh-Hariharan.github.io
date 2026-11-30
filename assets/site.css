@@ -237,7 +237,12 @@ td.num, th.num { text-align: right; }
   .models { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
-  .nav a:not(.btn) { display: none; }
+  html { scroll-padding-top: 112px; }
+  .top .wrap { flex-wrap: wrap; height: auto; padding-top: 12px; gap: 6px 20px; }
+  .nav { width: 100%; overflow-x: auto; gap: 20px; padding: 2px 0 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { white-space: nowrap; }
+  .nav .btn { margin-left: auto; }
   .hero-grid { grid-template-columns: 1fr; }
   .portrait { grid-row: 1; width: 108px; font-size: 38px; }
   .impact { grid-template-columns: 1fr 1fr; }

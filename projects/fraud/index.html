@@ -38,7 +38,7 @@
   <div class="case-head">
     <span class="tag">Model validation</span>
     <h1>Fraud model leakage study</h1>
-    <p class="lede">A 15-feature fraud model didn't beat a 6-feature baseline. Looking into why turned up leaky features. Do the scores hold up once features can only see the past?</p>
+    <p class="lede">A larger fraud model didn't outperform a simpler baseline, and reviewing the features showed several used information from later transactions. How much does that change the results?</p>
   </div>
 
   <dl class="facts">
@@ -55,7 +55,7 @@
 
   <div class="prose">
     <h2>The question</h2>
-    <p>Adding features should not make a model worse. When it did, the feature code was the first place to look. Several features were aggregates computed over the full dataset before the train/test split, so a training row could see information from later transactions.</p>
+    <p>A larger model can underperform for several reasons, including noise, redundancy and overfitting. Reviewing the feature code turned up a more serious one: several features were aggregates computed over the full dataset before the train/test split, so a training row could see information from later transactions.</p>
 
     <h2>What was wrong</h2>
     <ul class="bullets">
@@ -78,7 +78,7 @@
         </tbody>
       </table>
     </div>
-    <p style="margin-top:14px">The result is mixed and small. Ranking metrics at the top of the list drop, about two points of recall that wouldn't hold in production, while average precision rises slightly. The merchant leak is diluted because the data has about 700 merchants with roughly 1,500 transactions each, so one row's own label barely moves its merchant's rate. Data with a long tail of small merchants would show a larger effect.</p>
+    <p style="margin-top:14px">The result is mixed and small. ROC-AUC and precision and recall at the top 1% are slightly lower with point-in-time features, while average precision is slightly higher. One likely reason the merchant leak has little effect is density: the data has about 700 merchants with roughly 1,500 transactions each, so one row's own label barely moves its merchant's rate. That is a hypothesis; the study doesn't test it.</p>
 
     <h2>Design decisions</h2>
     <ul class="bullets">

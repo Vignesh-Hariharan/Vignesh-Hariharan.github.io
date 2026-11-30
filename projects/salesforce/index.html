@@ -63,9 +63,9 @@
       <table>
         <thead><tr><th>Workflow</th><th>Charts</th></tr></thead>
         <tbody>
-          <tr><td>Pipeline health</td><td>Open pipeline by stage · stage-to-stage conversion · time in stage · weekly new opportunities</td></tr>
+          <tr><td>Pipeline health</td><td>Open pipeline by stage · forward progression by stage · time in stage · weekly new opportunities</td></tr>
           <tr><td>Rep performance</td><td>Close rate · average won deal · activity vs outcome</td></tr>
-          <tr><td>Revenue forecast</td><td>Probability-weighted open pipeline by stage · stage win probability · closed revenue trend · pipeline age</td></tr>
+          <tr><td>Revenue forecast</td><td>Probability-weighted pipeline: Probability-weighted open pipeline by stage · stage win probability · closed revenue trend · pipeline age</td></tr>
         </tbody>
       </table>
     </div>
@@ -73,7 +73,7 @@
     <h2>Design decisions</h2>
     <ul class="bullets">
       <li><b>Request-driven, not scheduled reporting.</b> Reports run when someone asks, from the tool they already use. Polling Asana avoids a public webhook endpoint; the trade-off is up to six hours of latency, and the manual trigger covers urgent requests.</li>
-      <li><b>Python extracts and loads; dbt transforms.</b> Every metric lives in versioned SQL with schema tests, so a definition change is a reviewed diff.</li>
+      <li><b>Python extracts and loads; dbt transforms.</b> Every metric lives in versioned SQL with tests defined alongside it, so a definition change is a reviewed diff.</li>
       <li><b>MERGE on natural keys.</b> Reruns and retries update rows instead of duplicating them.</li>
       <li><b>One parameterized subflow.</b> The poller and the manual trigger call the same flow, and failures go to one handler.</li>
       <li><b>Win rates with a minimum sample.</b> A stage uses its own historical won / closed rate once it has ten closed opportunities; below that it falls back to a documented default, and every output row says which one was used.</li>
@@ -83,7 +83,7 @@
     <h2>What I found and fixed</h2>
     <p>Before relying on the marts, I rebuilt them against a small hand-built set of opportunities where every answer was worked out on paper. Three metrics were wrong:</p>
     <ul class="bullets">
-      <li><b>Funnel conversion</b> divided independent stage counts, which can exceed 100%; the test set showed 400% for one stage. It is now a cohort: of the opportunities that reached a stage, the share that moved further down the funnel.</li>
+      <li><b>Funnel progression</b> divided independent stage counts, which can exceed 100%; the test set showed 400% for one stage. It is now a cohort: of the opportunities that reached a stage, the share that later moved to any stage further down the funnel.</li>
       <li><b>Time in stage</b> treated every OpportunityHistory row as a stage change, but Salesforce also writes rows when amount or close date changes. Closed stages were also counted up to today. Repeat rows are now collapsed and only finished stints count; in the test set, one stage went from 254 days to 12.5.</li>
       <li><b>Rep revenue</b> included lost deals, and reps were grouped by display name, which merged two different people. Revenue now counts won deals only and reps are grouped by owner ID.</li>
     </ul>
@@ -93,7 +93,7 @@
     <ul class="bullets">
       <li>Extraction filters on opportunity creation date, so deals older than the 90-day window stop updating after they close. Incremental extraction on last-modified time is the next change.</li>
       <li>The weighted pipeline has no time horizon, so it is not a quarterly forecast.</li>
-      <li>dbt tests run in CI but not inside each pipeline run.</li>
+      <li>CI checks that the dbt project parses but doesn't run its data tests, and pipeline runs skip them too. The metric fixes above were verified against hand-built test data before merging.</li>
       <li>LLM commentary is not checked against the SQL numbers, so it is presented as narrative only.</li>
     </ul>
   </div>

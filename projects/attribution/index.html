@@ -92,7 +92,7 @@
   <div class="prose">
     <h2>Design decisions</h2>
     <ul class="bullets">
-      <li><b>Synthetic, seeded data.</b> No public dataset joins site events to user-level ad impressions. Generating both makes every number reproducible and lets the limits be stated exactly. The cost is that results describe the method, not a market.</li>
+      <li><b>Synthetic, seeded data.</b> Generating consistent user-level site and ad histories from a fixed seed makes every number reproducible and lets the limits be stated exactly. The cost is that results describe the method, not a market.</li>
       <li><b>Raw lands as text; typing happens in staging.</b> The loader copies files and reconciles row counts, so a bad value surfaces in dbt instead of breaking the load.</li>
       <li><b>Two grains, kept apart.</b> The touch-level fact repeats revenue on every touch, so revenue figures come only from the one-row-per-purchase fact.</li>
       <li><b>One dbt project, two engines.</b> CI builds the same models on DuckDB without warehouse credentials and checks the marts against the committed Snowflake exports: revenue within a cent, counts exactly.</li>
