@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fraud model leakage study | Vignesh Hariharan</title>
-<meta name="description" content="Case study: a Snowflake Cortex fraud model, the feature leakage behind its results, and a point-in-time rebuild on 1.05M transactions that measures the difference.">
+<title>Fraud detection: feature leakage &amp; model validation | Vignesh Hariharan</title>
+<meta name="description" content="Audit of a fraud classification pipeline: four modeling and evaluation issues, followed by a temporal-feature experiment on 1.05M simulated transactions.">
 <link rel="canonical" href="https://vignesh-hariharan.github.io/projects/fraud/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vignesh-hariharan.github.io/projects/fraud/">
-<meta property="og:title" content="Fraud model leakage study | Vignesh Hariharan">
-<meta property="og:description" content="Do the model's scores hold up once features can only see the past? A point-in-time rebuild, measured.">
+<meta property="og:title" content="Fraud detection: feature leakage &amp; model validation | Vignesh Hariharan">
+<meta property="og:description" content="Four modeling and evaluation issues identified; temporal-feature experiment with mixed results.">
 <meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Schibsted+Grotesk:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="../../assets/site.css?v=compact-appearance-1">
+<link rel="stylesheet" href="../../assets/site.css?v=career-evidence-1">
 <script>(function(){var r=document.documentElement,t='system',l='studio';try{t=localStorage.getItem('portfolio-theme-v2')||'system';l=localStorage.getItem('portfolio-layout-v2')||'studio';}catch(e){}if(['system','light','dark'].indexOf(t)<0)t='system';if(['studio','editorial','minimal'].indexOf(l)<0)l='studio';r.setAttribute('data-theme',t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t);r.setAttribute('data-layout',l);})();</script>
 </head>
 <body>
@@ -34,8 +34,8 @@
 
   <div class="case-head">
     <span class="tag">Model validation</span>
-    <h1>Fraud model leakage study</h1>
-    <p class="lede">A larger fraud model didn't outperform a simpler baseline, and reviewing the features showed several used information from later transactions. How much does that change the results?</p>
+    <h1>Fraud detection: feature leakage &amp; model validation</h1>
+    <p class="lede">I audited a production-style fraud pipeline and found two forms of leakage, identifier memorization risk and an invalid test window. I then measured the effect of reconstructing features over time, using 1.05M simulated transactions.</p>
   </div>
 
   <dl class="facts">
@@ -54,7 +54,7 @@
     <h2>The question</h2>
     <p>A larger model can underperform for several reasons, including noise, redundancy and overfitting. Reviewing the feature code turned up a more serious one: several features were aggregates computed over the full dataset before the train/test split, so a training row could see information from later transactions.</p>
 
-    <h2>What was wrong</h2>
+    <h2>Four findings from the audit</h2>
     <ul class="bullets">
       <li><b>Full-history aggregates.</b> Customer average amount, its z-score and the "different city" flag used every transaction for that customer, including later ones.</li>
       <li><b>A label-derived feature.</b> The merchant fraud rate was computed from the fraud label across all rows, including the row being scored.</li>
@@ -62,7 +62,7 @@
       <li><b>A test window with nothing in it.</b> The original date split started after the last transaction in the training file, so the first comparison relied on Cortex's own evaluation holdout. The split now trains before March 2020 and scores from March 2020 on.</li>
     </ul>
 
-    <h2>Measuring the leak</h2>
+    <h2>Experiment: does temporal reconstruction change model performance?</h2>
     <p>The study rebuilds the suspect features two ways on 1.05M transactions: once over the full dataset, as in the original pipeline, and once with temporally reconstructed aggregates using prior-row windows with transaction-ID tie-breaking for applicable features. The same gradient-boosting model is trained on each, with an 80/20 time-based split, and scored on the later 20%.</p>
     <div class="table-wrap">
       <table>
@@ -77,7 +77,7 @@
     </div>
     <p style="margin-top:14px">The result is mixed and small. ROC-AUC and precision and recall at the top 1% are slightly lower with temporal features, while average precision is slightly higher. One likely reason the merchant leak has little effect is density: the data has about 700 merchants with roughly 1,500 transactions each, so one row's own label barely moves its merchant's rate. That is a hypothesis; the study doesn't test it.</p>
 
-    <h2>Design decisions</h2>
+    <figure class="audit-results"><h2>What changed in the held-out period</h2><div class="audit-legend"><span><i></i>Full-history features</span><span><i></i>Temporal features</span></div><div class="audit-row"><strong>ROC-AUC</strong><div class="audit-bars"><div><span style="width:93.2%"></span><small>93.2%</small></div><div><span style="width:92.4%"></span><small>92.4%</small></div></div></div><div class="audit-row"><strong>Average precision</strong><div class="audit-bars"><div><span style="width:47.1%"></span><small>47.1%</small></div><div><span style="width:48%"></span><small>48.0%</small></div></div></div><div class="audit-row"><strong>Precision · top 1%</strong><div class="audit-bars"><div><span style="width:40.3%"></span><small>40.3%</small></div><div><span style="width:39.2%"></span><small>39.2%</small></div></div></div><div class="audit-row"><strong>Recall · top 1%</strong><div class="audit-bars"><div><span style="width:73.9%"></span><small>73.9%</small></div><div><span style="width:71.7%"></span><small>71.7%</small></div></div></div><figcaption>Metrics scaled to 0–100% for display. Improvements in feature validity matter even when predictive performance changes little; the observed effects are mixed. The experiment does not isolate each issue’s individual effect.</figcaption></figure><h2>Design decisions</h2>
     <ul class="bullets">
       <li><b>Features in dbt, model in Cortex.</b> Features are versioned SQL with tests, next to the data, and nothing is exported to train. The trade-off is limited tuning.</li>
       <li><b>Time-based split.</b> Fraud patterns drift, and a random split lets the model learn from the future.</li>
@@ -91,7 +91,7 @@
       <li>The data is simulated, so fraud patterns may differ from real transactions.</li>
       <li>The temporal rebuild assumes a fraud label is known as soon as the next transaction happens. Timestamp-based range windows also require additional same-timestamp checks for strict point-in-time correctness. In practice chargebacks take days or weeks, so a production merchant rate should use only labels old enough to have settled.</li>
       <li>The Snowflake pipeline and the study differ in engine, model, features and split, so their numbers aren't directly comparable.</li>
-      <li>The corrected Snowflake SQL hasn't been re-run on Snowflake since the fixes.</li>
+      <li>The corrected Snowflake SQL remains pending an authenticated warehouse rerun; the local DuckDB experiment is a separate validation.</li>
     </ul>
   </div>
 
@@ -100,6 +100,6 @@
     <a href="../../#projects">All projects →</a>
   </nav>
 </main>
-<script src="../../assets/site.js?v=compact-appearance-1"></script>
+<script src="../../assets/site.js?v=career-evidence-1"></script>
 </body>
 </html>
