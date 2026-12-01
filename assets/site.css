@@ -503,3 +503,31 @@ body{font-size:16px;line-height:1.65}h1,h2,h3{font-stretch:normal;letter-spacing
 #projects .card-content{flex:1}
 @media(max-width:820px){.work-case-grid{grid-template-columns:minmax(0,1fr)}.work-feature{display:flex;grid-column:auto}.work-case{padding:19px}.work-kicker{font-size:11px}#projects .repository-architecture{padding:40px 12px 12px}}
 @media(prefers-reduced-motion:reduce){.work-case,.work-plus,#projects .repository-architecture img{transition:none!important;transform:none!important}.work-expand[open] .work-detail{animation:none!important}}
+
+/* Animated conceptual career flow; semantic HTML nodes remain readable without SVG or motion. */
+.career-flow-wrap{margin-bottom:56px}
+.career-flow{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:center;gap:clamp(24px,4vw,54px);margin:0;padding:clamp(20px,3.4vw,40px);border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.career-flow-caption{min-width:0}
+.career-flow-caption h2{font-size:clamp(28px,3.2vw,41px);line-height:1.18;letter-spacing:-.045em;margin:0 0 17px}
+.career-flow-caption p{color:var(--body);font-size:15px;line-height:1.7}
+.career-flow-caption .career-flow-note{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.5}
+.career-flow-graph{--flow-line:var(--accent);min-width:0;display:flex;flex-direction:column;align-items:center}
+.career-flow-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;align-items:stretch}
+.career-node{min-width:0;width:min(100%,340px);padding:9px 12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:9px;color:var(--ink);line-height:1.35;overflow-wrap:anywhere}
+.career-node strong{font-size:14px;font-weight:700;letter-spacing:-.01em}
+.career-node small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
+.career-node.source-node{width:auto;margin-inline:4px;text-decoration:none;min-height:66px;transition:border-color .2s,background .2s}
+.career-node.source-node:hover{border-color:var(--accent);background:var(--soft)}
+.career-node.core-node{background:var(--feature);border-color:var(--accent)}
+.career-node.decision-node{background:var(--soft);border-color:var(--accent)}
+.career-merge{display:block;width:100%;height:42px;overflow:visible;flex:none}
+.career-merge path{fill:none;stroke:var(--flow-line);stroke-width:1.8;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.career-line-base{opacity:.28}
+.career-line-motion{stroke-dasharray:5 10;animation:career-stream 2.6s linear infinite}
+@keyframes career-stream{to{stroke-dashoffset:-30}}
+.career-connector{height:25px;width:2px;background:var(--line);position:relative;overflow:hidden;flex:none}
+.career-connector::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,var(--flow-line) 0 5px,transparent 5px 15px);background-size:100% 30px;animation:career-down 2.6s linear infinite}
+@keyframes career-down{to{background-position:0 30px}}
+@media(max-width:900px){.career-flow{grid-template-columns:minmax(0,1fr);gap:25px}.career-flow-graph{max-width:660px;width:100%;margin-inline:auto}.career-flow-wrap{margin-bottom:38px}}
+@media(max-width:480px){.career-flow{padding:16px;gap:21px}.career-node.source-node{margin-inline:2px;padding:7px 4px;min-height:66px}.career-node.source-node strong{font-size:12px}.career-node.source-node small{font-size:11px}.career-node{width:min(100%,280px)}.career-merge{height:34px}.career-connector{height:21px}.career-flow-caption .career-flow-note{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.career-line-motion,.career-connector::after{animation:none!important}.career-node.source-node{transition:none!important}}
