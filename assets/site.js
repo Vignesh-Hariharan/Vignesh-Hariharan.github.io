@@ -1,11 +1,11 @@
 (function () {
   var root = document.documentElement;
   var saved = null;
-  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  try { saved = localStorage.getItem('portfolio-theme'); } catch (e) {}
   if (saved !== 'light' && saved !== 'dark') saved = null;
 
   function apply() {
-    var dark = saved ? saved === 'dark' : true;
+    var dark = saved ? saved === 'dark' : false;
     root.setAttribute('data-theme', dark ? 'dark' : 'light');
     document.querySelectorAll('.theme').forEach(function (b) {
       b.setAttribute('aria-pressed', String(dark));
@@ -16,7 +16,7 @@
   document.querySelectorAll('.theme').forEach(function (b) {
     b.addEventListener('click', function () {
       saved = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('theme', saved); } catch (e) {}
+      try { localStorage.setItem('portfolio-theme', saved); } catch (e) {}
       apply();
     });
   });
@@ -27,46 +27,18 @@
       var email = b.getAttribute('data-email');
       var out = b.parentElement.querySelector('.copied');
       function done(ok) { if (out) out.textContent = ok ? 'Copied' : email; }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(function () { done(true); }, function () { done(false); });
-      } else {
-        done(false);
+      function fallback() {
+        var field=document.createElement('textarea');
+        field.value=email; field.style.position='fixed'; field.style.opacity='0'; field.setAttribute('readonly','');
+        document.body.appendChild(field); field.select();
+        var ok=false; try { ok=document.execCommand('copy'); } catch(e) {}
+        field.remove(); b.focus(); done(ok);
       }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function(){done(true);},fallback);
+      } else fallback();
     });
   });
-
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function countUp(el) {
-    var to = Number(el.getAttribute('data-to'));
-    var pre = el.getAttribute('data-pre') || '', suf = el.getAttribute('data-suf') || '';
-    if (still || !to) return;
-    var start = null, dur = 1100;
-    function step(ts) {
-      if (start === null) start = ts;
-      var p = Math.min(1, (ts - start) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = pre + Math.round(to * e) + suf;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    el.textContent = pre + '0' + suf;
-    requestAnimationFrame(step);
-    setTimeout(function () { el.textContent = pre + to + suf; }, dur + 150);
-  }
-
-  var reveal = document.querySelectorAll('[data-reveal]');
-  if ('IntersectionObserver' in window && reveal.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('in');
-        e.target.querySelectorAll('[data-to]').forEach(countUp);
-        io.unobserve(e.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    reveal.forEach(function (el) { io.observe(el); });
-  } else {
-    reveal.forEach(function (el) { el.classList.add('in'); });
-  }
 
   var navLinks = document.querySelectorAll('.nav a[href^="#"]');
   if ('IntersectionObserver' in window && navLinks.length) {
