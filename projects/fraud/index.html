@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="../../assets/site.css?v=20261201d">
+<link rel="stylesheet" href="../../assets/site.css?v=recruiter-refine-1">
 <script>try{var t=localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 </head>
 <body>
@@ -54,7 +54,7 @@
   </dl>
 
   <figure class="fig pad">
-    <a href="../../assets/img/fraud-architecture.svg"><img src="../../assets/img/fraud-architecture.svg" alt="Architecture: V1 loads transactions to Snowflake, builds features in dbt, trains and scores with Cortex ML and alerts on Slack; V2 rebuilds the features leaky and point-in-time in DuckDB and trains the same model on both" width="1400" height="780"></a>
+    <a href="../../assets/img/fraud-architecture.svg"><img src="../../assets/img/fraud-architecture.svg" alt="Architecture: V1 loads transactions to Snowflake, builds features in dbt, trains and scores with Cortex ML and alerts on Slack; V2 compares full-history and temporal features in DuckDB and trains the same model on both" width="1400" height="780"></a>
     <figcaption>V1 is the Snowflake pipeline. V2 rebuilds the suspect features two ways and trains the same model on each.</figcaption>
   </figure>
 
@@ -71,10 +71,10 @@
     </ul>
 
     <h2>Measuring the leak</h2>
-    <p>The study rebuilds the suspect features two ways on 1.05M transactions: once over the full dataset, as in the original pipeline, and once with expanding windows over prior rows only, with ties broken by transaction ID so reruns match. The same gradient-boosting model is trained on each, with an 80/20 time-based split, and scored on the later 20%.</p>
+    <p>The study rebuilds the suspect features two ways on 1.05M transactions: once over the full dataset, as in the original pipeline, and once with temporally reconstructed aggregates using prior-row windows with transaction-ID tie-breaking for applicable features. The same gradient-boosting model is trained on each, with an 80/20 time-based split, and scored on the later 20%.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Metric (held-out later period)</th><th class="num">Full-history features</th><th class="num">Point-in-time features</th></tr></thead>
+        <thead><tr><th>Metric (held-out later period)</th><th class="num">Full-history features</th><th class="num">Temporal features</th></tr></thead>
         <tbody>
           <tr><td>ROC-AUC</td><td class="num">0.932</td><td class="num">0.924</td></tr>
           <tr><td>Average precision</td><td class="num">0.471</td><td class="num">0.480</td></tr>
@@ -83,7 +83,7 @@
         </tbody>
       </table>
     </div>
-    <p style="margin-top:14px">The result is mixed and small. ROC-AUC and precision and recall at the top 1% are slightly lower with point-in-time features, while average precision is slightly higher. One likely reason the merchant leak has little effect is density: the data has about 700 merchants with roughly 1,500 transactions each, so one row's own label barely moves its merchant's rate. That is a hypothesis; the study doesn't test it.</p>
+    <p style="margin-top:14px">The result is mixed and small. ROC-AUC and precision and recall at the top 1% are slightly lower with temporal features, while average precision is slightly higher. One likely reason the merchant leak has little effect is density: the data has about 700 merchants with roughly 1,500 transactions each, so one row's own label barely moves its merchant's rate. That is a hypothesis; the study doesn't test it.</p>
 
     <h2>Design decisions</h2>
     <ul class="bullets">
@@ -97,7 +97,7 @@
     <h2>Limits</h2>
     <ul class="bullets">
       <li>The data is simulated, so fraud patterns may differ from real transactions.</li>
-      <li>The point-in-time rebuild assumes a fraud label is known as soon as the next transaction happens. In practice chargebacks take days or weeks, so a production merchant rate should use only labels old enough to have settled.</li>
+      <li>The temporal rebuild assumes a fraud label is known as soon as the next transaction happens. Timestamp-based range windows also require additional same-timestamp checks for strict point-in-time correctness. In practice chargebacks take days or weeks, so a production merchant rate should use only labels old enough to have settled.</li>
       <li>The Snowflake pipeline and the study differ in engine, model, features and split, so their numbers aren't directly comparable.</li>
       <li>The corrected Snowflake SQL hasn't been re-run on Snowflake since the fixes.</li>
     </ul>
@@ -108,6 +108,6 @@
     <a href="../../#projects">All projects →</a>
   </nav>
 </main>
-<script src="../../assets/site.js?v=20261201d"></script>
+<script src="../../assets/site.js?v=recruiter-refine-1"></script>
 </body>
 </html>

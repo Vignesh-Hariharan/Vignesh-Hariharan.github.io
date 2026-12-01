@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="../../assets/site.css?v=20261201d">
+<link rel="stylesheet" href="../../assets/site.css?v=recruiter-refine-1">
 <script>try{var t=localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 </head>
 <body>
@@ -63,14 +63,14 @@
     <p>Sales teams ask the same questions every week: where deals stall, which reps convert, how much open pipeline is likely to close. Each request usually waits for an analyst. This pipeline answers three standard requests on demand, with the metric logic in tested SQL rather than in a spreadsheet.</p>
 
     <h2>How it works</h2>
-    <p>Tagging an Asana task with a workflow name queues a run. A Kestra schedule picks it up within six hours, or a user starts it from the Kestra UI. The run extracts opportunities, activities and stage history from the Salesforce API, MERGEs them into raw tables in Snowflake, builds the dbt marts, renders four charts, and posts them to Slack and back to the Asana task.</p>
+    <p>Tagging an Asana task with a workflow name queues a run. A Kestra schedule picks it up within six hours, or a user starts it from the Kestra UI. The run extracts opportunities, activities and stage history from the Salesforce API, MERGEs them into raw tables in Snowflake, builds the dbt marts, renders the applicable charts, and posts them to Slack and back to the Asana task.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Workflow</th><th>Charts</th></tr></thead>
         <tbody>
           <tr><td>Pipeline health</td><td>Open pipeline by stage · forward progression by stage · time in stage · weekly new opportunities</td></tr>
           <tr><td>Rep performance</td><td>Close rate · average won deal · activity vs outcome</td></tr>
-          <tr><td>Revenue forecast</td><td>Probability-weighted pipeline: Probability-weighted open pipeline by stage · stage win probability · closed revenue trend · pipeline age</td></tr>
+          <tr><td>Revenue forecast</td><td>Probability-weighted open pipeline by stage · stage win probability · closed revenue trend · pipeline age</td></tr>
         </tbody>
       </table>
     </div>
@@ -80,9 +80,9 @@
       <li><b>Request-driven, not scheduled reporting.</b> Reports run when someone asks, from the tool they already use. Polling Asana avoids a public webhook endpoint; the trade-off is up to six hours of latency, and the manual trigger covers urgent requests.</li>
       <li><b>Python extracts and loads; dbt transforms.</b> Every metric lives in versioned SQL with tests defined alongside it, so a definition change is a reviewed diff.</li>
       <li><b>MERGE on natural keys.</b> Reruns and retries update rows instead of duplicating them.</li>
-      <li><b>One parameterized subflow.</b> The poller and the manual trigger call the same flow, and failures go to one handler.</li>
+      <li><b>One parameterized subflow.</b> The poller and manual trigger call the same flow, and failures go to one handler. After a recorded failure, scheduled polling waits for a newer explicit retry comment. Asana delivery reports count successfully uploaded charts.</li>
       <li><b>Win rates with a minimum sample.</b> A stage uses its own historical won / closed rate once it has ten closed opportunities; below that it falls back to a documented default, and every output row says which one was used.</li>
-      <li><b>Tests gate delivery.</b> Each run executes the dbt data and unit tests after loading. A failure stops the run and sends the alert before anything is posted to Slack or Asana.</li>
+      <li><b>Tests gate delivery.</b> Each run executes the dbt data and unit tests after loading. A failed test stops report delivery and routes the workflow to its failure handler.</li>
       <li><b>Business rules as seeds.</b> The stage order and Salesforce's default stage probabilities live in seed files, and a stage that isn't listed fails the build instead of silently dropping out.</li>
       <li><b>LLM commentary is optional.</b> It runs after the numbers are final, adds narrative only, and never blocks delivery.</li>
     </ul>
@@ -104,7 +104,7 @@
 
     <h2>Limits</h2>
     <ul class="bullets">
-      <li>CI parses the dbt project but has no warehouse, so the data and unit tests run inside the pipeline against Snowflake rather than on every pull request.</li>
+      <li>CI parses the dbt project without a warehouse. Data and unit tests are configured to run inside the Snowflake pipeline; authenticated end-to-end execution remains to be verified.</li>
       <li>Deleted opportunities stay in the raw tables; there's no periodic reconciliation against Salesforce yet.</li>
       <li>The weighted pipeline has no time horizon, so it is not a quarterly forecast.</li>
       <li>LLM commentary is not checked against the SQL numbers, so it is presented as narrative only.</li>
@@ -116,6 +116,6 @@
     <a href="../fraud/">Next: Fraud model leakage study →</a>
   </nav>
 </main>
-<script src="../../assets/site.js?v=20261201d"></script>
+<script src="../../assets/site.js?v=recruiter-refine-1"></script>
 </body>
 </html>
