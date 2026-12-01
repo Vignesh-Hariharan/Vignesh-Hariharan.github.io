@@ -90,6 +90,8 @@
   function set(item, open) {
     item.classList.toggle('open', open);
     item.querySelector('.xp-head').setAttribute('aria-expanded', String(open));
+    item.querySelector('.xp-control-text').textContent = open ? 'Hide experience' : 'View experience';
+    item.querySelector('.xp-body').inert = !open;
   }
   function show(id, scroll) {
     var target = null;
@@ -99,6 +101,7 @@
     }
   }
   items.forEach(function (it) {
+    set(it, false);
     it.querySelector('.xp-head').addEventListener('click', function () {
       var wasOpen = it.classList.contains('open');
       set(it, !wasOpen);
@@ -145,7 +148,7 @@
     pages.forEach(function (p, i) {
       if (i === 0) return;
       var top = p.getBoundingClientRect().top;
-      var t = Math.max(0, Math.min(1, (vh - top) / (vh * 0.75)));
+      var t = Math.max(0, Math.min(1, (vh - top) / (vh * 0.38)));
       p.style.setProperty('--p', t.toFixed(3));
     });
   }
@@ -174,11 +177,11 @@
   onScroll();
 
   /* case-note sections and lifecycle graphic fade in once */
-  var once = [].slice.call(document.querySelectorAll('.note-sec, .lifecycle, .wcard, .xp-item'));
+  var once = [].slice.call(document.querySelectorAll('.note-sec, .lifecycle, .case-index-link, .case-viz, .xp-item'));
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -12% 0px' });
+    }, { rootMargin: '0px 0px -5% 0px' });
     once.forEach(function (el) { el.classList.add('will-in'); io.observe(el); });
   }
 
@@ -201,7 +204,7 @@
   }, { passive: true });
   document.addEventListener('mouseleave', function () { root.classList.remove('cur-live'); });
   document.addEventListener('mouseover', function (e) {
-    var t = e.target.closest ? e.target.closest('a, button, summary, [data-open], .xp-head, .wcard, label, input, select, textarea') : null;
+    var t = e.target.closest ? e.target.closest('a, button, summary, [data-open], .xp-head, .case-index-link, label, input, select, textarea') : null;
     root.classList.toggle('cur-hover', !!t);
     root.classList.toggle('cur-text', !!(t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)));
   });
