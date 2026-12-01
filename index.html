@@ -14,13 +14,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0c0d10">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700">
 <link rel="stylesheet" href="assets/site.css">
-<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,13 +57,13 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-grid">
-      <div>
-        <p class="loc">Toronto, Canada · Open to relocation within Canada</p>
-        <h1>Vignesh<br>Hariharan</h1>
-        <p class="role">Data Analytics &amp; Business Intelligence</p>
+      <div class="hero-text" data-reveal>
+        <p class="loc"><span class="dot" aria-hidden="true"></span>Toronto, Canada · Open to relocation within Canada</p>
+        <h1>Vignesh<br><span class="h1-2">Hariharan</span></h1>
+        <p class="role">Data Analytics <span class="amp">&amp;</span> Business Intelligence</p>
         <p class="intro">I build the reporting, data models and automation that commercial and operations teams run on. Eight years across catalog operations at Amazon, advertising measurement at StackAdapt and enterprise commerce at Instacart.</p>
         <div class="cta">
-          <a class="btn solid" href="#projects">View projects</a>
+          <a class="btn solid" href="#projects">View projects <span aria-hidden="true">→</span></a>
           <a class="btn quiet" href="assets/Vignesh-Hariharan-Resume.pdf">Résumé</a>
         </div>
         <div class="textlinks">
@@ -74,39 +74,49 @@
         </div>
       </div>
 
-      <aside class="now" aria-label="Current role">
-        <span class="eyebrow">Current role · 2026 to present</span>
-        <h2>Instacart</h2>
-        <p class="title">Business Analyst, Solution Delivery</p>
-        <p>Enterprise retailer launches across web and native mobile, covering retail media, lifecycle CRM, loyalty and payment integrations.</p>
-        <div class="nums">
-          <div><b>7</b><span>enterprise retailer launches</span></div>
-          <div><b>~20</b><span>environment setups across web and mobile</span></div>
+      <aside class="panel" aria-label="Selected figures" data-reveal>
+        <div class="panel-h"><span>selected_figures</span><span>2016 → 2026</span></div>
+        <a class="now-row" href="#instacart"><span class="pill">Now</span><span><b>Instacart</b> · Business Analyst, Solution Delivery</span></a>
+        <div class="kpis">
+          <div><i>Instacart</i><b data-to="7">7</b><span>enterprise retailer launches</span></div>
+          <div><i>StackAdapt</i><b data-to="40" data-suf="+">40+</b><span>brands with campaign measurement</span></div>
+          <div><i>StackAdapt</i><b data-to="80" data-pre="~" data-suf="/wk">~80/wk</b><span>manual reporting runs automated</span></div>
+          <div><i>Amazon</i><b data-to="70" data-suf="%+">70%+</b><span>catalog categorization automated</span></div>
         </div>
-        <p>SQL launch data validation, release readiness and a React configuration generator for retailer provisioning.</p>
-        <a href="#instacart">See experience ↓</a>
+        <figure class="mini">
+          <figcaption>Paid-media credit for the same 277 purchases, by attribution rule</figcaption>
+          <div class="bars">
+            <div><span>Last-touch</span><i style="--v:0"></i><b>$0</b></div>
+            <div><span>Position-based</span><i style="--v:.563"></i><b>$11.6K</b></div>
+            <div><span>Linear</span><i style="--v:.665"></i><b>$13.7K</b></div>
+            <div><span>First-touch</span><i style="--v:1"></i><b>$20.6K</b></div>
+          </div>
+          <a href="projects/attribution/">From the attribution case study →</a>
+        </figure>
       </aside>
     </div>
 
-    <div class="companies" aria-label="Career">
-      <div><b>Instacart</b><small>Enterprise commerce<br>2026 to present</small></div>
-      <div><b>StackAdapt</b><small>Advertising analytics<br>2022 to 2025</small></div>
-      <div><b>Amazon</b><small>Retail catalog operations<br>2016 to 2020</small></div>
+    <div class="career" aria-label="Career timeline" data-reveal>
+      <div class="seg s-amz" style="--w:57"><i></i><b>Amazon</b><small>Catalog operations · 2016–2020</small></div>
+      <div class="seg s-edu" style="--w:19"><i></i><b>Fanshawe</b><small>Postgraduate · 2022</small></div>
+      <div class="seg s-sa" style="--w:40"><i></i><b>StackAdapt</b><small>Advertising analytics · 2022–2025</small></div>
+      <div class="seg s-gap" style="--w:4" aria-hidden="true"><i></i></div>
+      <div class="seg s-ic" style="--w:9"><i></i><b>Instacart</b><small>Enterprise commerce · 2026–</small></div>
     </div>
   </div>
 </section>
 
 <section class="sec" id="projects">
   <div class="wrap">
-    <div class="sec-h">
-      <h2>Selected work</h2>
+    <div class="sec-h" data-reveal>
+      <div><p class="idx">01 · Work</p><h2>Selected work</h2></div>
       <p>Independent projects on public or synthetic data, each with open code and a written case study.</p>
     </div>
     <div class="grid">
 
-      <article class="card">
-        <a class="thumb arch" href="projects/attribution/" aria-label="Multi-touch attribution case study"><img src="assets/img/attribution-architecture.svg" alt="Architecture: Python generators, Snowflake load, dbt staging, intermediate and marts on Snowflake or DuckDB, CSV export, Tableau Public" width="1400" height="760" loading="lazy"></a>
-        <p class="cat">Marketing measurement · Tableau</p>
+      <article class="card" data-reveal>
+        <a class="thumb arch" href="projects/attribution/" aria-label="Multi-touch attribution case study"><span class="chip">Architecture</span><img src="assets/img/attribution-architecture.svg" alt="Architecture: Python generators, Snowflake load, dbt staging, intermediate and marts on Snowflake or DuckDB, CSV export, Tableau Public" width="1400" height="760" loading="lazy"></a>
+        <p class="cat"><span>01</span>Marketing measurement · Tableau</p>
         <h3><a href="projects/attribution/">Multi-touch attribution</a></h3>
         <p>The same 277 purchases scored under four attribution rules, to show how far channel credit moves when only the rule changes.</p>
         <p class="result">$0 → $20.6K<span>paid-media credit, last-touch vs first-touch</span></p>
@@ -114,9 +124,9 @@
         <div class="links"><a href="projects/attribution/">Case study →</a><a href="https://public.tableau.com/views/Multi-TouchAttributionAnalysis/Multi-TouchAttributionAnalysis">Dashboard ↗</a><a href="https://github.com/Vignesh-Hariharan/multi-touch-attribution">Code ↗</a></div>
       </article>
 
-      <article class="card">
-        <a class="thumb arch" href="projects/salesforce/" aria-label="Salesforce pipeline analytics case study"><img src="assets/img/salesforce-architecture.svg" alt="Architecture: Asana request, Kestra orchestration, Python extract and load, Snowflake and dbt, delivery to Slack and Asana" width="1400" height="800" loading="lazy"></a>
-        <p class="cat">Sales analytics · Automation</p>
+      <article class="card" data-reveal>
+        <a class="thumb arch" href="projects/salesforce/" aria-label="Salesforce pipeline analytics case study"><span class="chip">Architecture</span><img src="assets/img/salesforce-architecture.svg" alt="Architecture: Asana request, Kestra orchestration, Python extract and load, Snowflake and dbt, delivery to Slack and Asana" width="1400" height="800" loading="lazy"></a>
+        <p class="cat"><span>02</span>Sales analytics · Automation</p>
         <h3><a href="projects/salesforce/">Salesforce pipeline analytics</a></h3>
         <p>Pipeline, rep and win-rate reports on request. Tagging an Asana task starts a Kestra run that refreshes Snowflake, builds the dbt marts and posts the charts to Slack.</p>
         <p class="result">Three report types, tested before delivery<span>dbt data and unit tests gate every run</span></p>
@@ -124,13 +134,13 @@
         <div class="links"><a href="projects/salesforce/">Case study →</a><a href="https://github.com/Vignesh-Hariharan/salesforce-analytics-pipeline">Code ↗</a></div>
       </article>
 
-      <article class="card">
-        <a class="thumb arch" href="projects/fraud/" aria-label="Fraud model leakage study case study"><img src="assets/img/fraud-architecture.svg" alt="Architecture of the Snowflake Cortex fraud pipeline and the point-in-time leakage study" width="1400" height="780" loading="lazy"></a>
-        <p class="cat">Model validation · Machine learning</p>
+      <article class="card" data-reveal>
+        <a class="thumb arch" href="projects/fraud/" aria-label="Fraud model leakage study case study"><span class="chip">Architecture</span><img src="assets/img/fraud-architecture.svg" alt="Architecture of the Snowflake Cortex fraud pipeline and the point-in-time leakage study" width="1400" height="780" loading="lazy"></a>
+        <p class="cat"><span>03</span>Model validation · Machine learning</p>
         <h3><a href="projects/fraud/">Fraud model leakage study</a></h3>
         <p>A larger Snowflake Cortex fraud model didn't beat its baseline, and several features used later transactions. A point-in-time rebuild on 1.05M transactions measures the effect.</p>
         <p class="result">73.9% → 71.7%<span>recall at the top 1%, while average precision rises 0.471 → 0.480</span></p>
-        <p class="stack">Snowflake Cortex ML · dbt · DuckDB · scikit-learn</p>
+        <p class="stack">Snowflake Cortex ML · dbt · DuckDB · <span class="nw">scikit-learn</span></p>
         <div class="links"><a href="projects/fraud/">Case study →</a><a href="https://github.com/Vignesh-Hariharan/fraud-detection-pipeline">Code ↗</a></div>
       </article>
 
@@ -140,12 +150,12 @@
 
 <section class="sec band" id="experience">
   <div class="wrap">
-    <div class="sec-h">
-      <h2>Experience</h2>
+    <div class="sec-h" data-reveal>
+      <div><p class="idx">02 · Experience</p><h2>Where I’ve worked</h2></div>
       <a class="btn quiet" href="assets/Vignesh-Hariharan-Resume.pdf">Full résumé ↗</a>
     </div>
 
-    <article class="job" id="instacart">
+    <article class="job" data-reveal id="instacart">
       <div>
         <p class="co">Instacart</p>
         <p class="when">Feb 2026 to present · Toronto</p>
@@ -163,7 +173,7 @@
       </div>
     </article>
 
-    <article class="job">
+    <article class="job" data-reveal>
       <div>
         <p class="co">StackAdapt</p>
         <p class="when">Jun 2022 to Oct 2025 · Toronto</p>
@@ -183,7 +193,7 @@
       </div>
     </article>
 
-    <article class="job">
+    <article class="job" data-reveal>
       <div>
         <p class="co">Amazon</p>
         <p class="when">Feb 2016 to Nov 2020 · Chennai, India</p>
@@ -207,6 +217,7 @@
 <section class="sec" id="about">
   <div class="wrap split">
     <div>
+      <p class="idx">03 · About</p>
       <h2>About</h2>
       <div class="prose-p">
         <p>My background spans business intelligence, commercial analytics, data architecture and enterprise technology.</p>
@@ -221,12 +232,13 @@
       </div>
     </div>
     <div id="skills">
+      <p class="idx">04 · Skills</p>
       <h2>Tools &amp; expertise</h2>
       <div class="skills">
-        <div><b>Analytics and BI</b><p>SQL, Python, Tableau, ThoughtSpot, metric definitions, self-service analytics, reporting standards</p></div>
-        <div><b>Data engineering and automation</b><p>Snowflake, Redshift, MySQL, ELT, Kestra, Nomad, AWS, REST APIs, Git and GitHub</p></div>
-        <div><b>Measurement and delivery</b><p>Commercial analytics, campaign measurement, attribution, reach and frequency, audience overlap, data validation, release readiness</p></div>
-        <div class="ind"><b>Independent projects</b><p>dbt, DuckDB, Salesforce API, Snowflake Cortex ML, scikit-learn, LLM-assisted reporting</p></div>
+        <div><b>Analytics and BI</b><p class="chips"><span>SQL</span><span>Python</span><span>Tableau</span><span>ThoughtSpot</span><span>Metric definitions</span><span>Self-service analytics</span><span>Reporting standards</span></p></div>
+        <div><b>Data engineering and automation</b><p class="chips"><span>Snowflake</span><span>Redshift</span><span>MySQL</span><span>ELT</span><span>Kestra</span><span>Nomad</span><span>AWS</span><span>REST APIs</span><span>Git and GitHub</span></p></div>
+        <div><b>Measurement and delivery</b><p class="chips"><span>Commercial analytics</span><span>Campaign measurement</span><span>Attribution</span><span>Reach and frequency</span><span>Audience overlap</span><span>Data validation</span><span>Release readiness</span></p></div>
+        <div class="ind"><b>Independent projects</b><p class="chips"><span>dbt</span><span>DuckDB</span><span>Salesforce API</span><span>Snowflake Cortex ML</span><span>scikit-learn</span><span>LLM-assisted reporting</span></p></div>
       </div>
     </div>
   </div>
@@ -236,7 +248,8 @@
 
 <footer class="foot-cta" id="contact">
   <div class="wrap">
-    <h2>Get in touch</h2>
+    <p class="idx">05 · Contact</p>
+    <h2>Let’s talk</h2>
     <p>Based in Toronto and open to relocation within Canada.</p>
     <a class="mail" href="mailto:vigneshhariharan1992@gmail.com">vigneshhariharan1992@gmail.com</a>
     <div class="row">
