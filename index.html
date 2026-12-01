@@ -14,12 +14,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#16181d">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,221 +40,217 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><i>VH</i>Vignesh Hariharan</a>
+    <a class="brand" href="./">Vignesh Hariharan</a>
     <nav class="nav" aria-label="Primary">
-      <a href="#projects">Projects</a>
+      <a href="#projects">Work</a>
       <a href="#experience">Experience</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <a class="btn" href="assets/Vignesh-Hariharan-Resume.pdf">Résumé</a>
+      <a class="btn quiet" href="assets/Vignesh-Hariharan-Resume.pdf">Résumé</a>
+      <button class="theme" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     </nav>
   </div>
 </header>
+
+<main id="main">
 
 <section class="hero">
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <p class="kicker">Toronto, Canada · open to relocation within Canada</p>
-        <h1>Vignesh Hariharan</h1>
+        <p class="loc">Toronto, Canada · Open to relocation within Canada</p>
+        <h1>Vignesh<br>Hariharan</h1>
         <p class="role">Data Analytics &amp; Business Intelligence</p>
-        <p class="lede">I build the reporting, data models and automation that commercial and operations teams run on. Eight years across catalog operations at Amazon, advertising measurement at StackAdapt and enterprise commerce at Instacart.</p>
-        <div class="actions">
-          <div class="cta">
-            <a class="btn solid" href="#projects">View projects</a>
-            <a class="btn" href="assets/Vignesh-Hariharan-Resume.pdf">Résumé</a>
-          </div>
-          <div class="icons">
-            <a href="https://www.linkedin.com/in/h-vignesh/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
-            <a href="https://github.com/Vignesh-Hariharan" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
-            <a href="https://public.tableau.com/views/Multi-TouchAttributionAnalysis/Multi-TouchAttributionAnalysis" aria-label="Tableau dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17v-8"/></svg></a>
-            <a href="mailto:vigneshhariharan1992@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
-          </div>
+        <p class="intro">I build the reporting, data models and automation that commercial and operations teams run on. Eight years across catalog operations at Amazon, advertising measurement at StackAdapt and enterprise commerce at Instacart.</p>
+        <div class="cta">
+          <a class="btn solid" href="#projects">View projects</a>
+          <a class="btn quiet" href="assets/Vignesh-Hariharan-Resume.pdf">Résumé</a>
+        </div>
+        <div class="textlinks">
+          <a href="https://www.linkedin.com/in/h-vignesh/">LinkedIn</a>
+          <a href="https://github.com/Vignesh-Hariharan">GitHub</a>
+          <a href="https://public.tableau.com/views/Multi-TouchAttributionAnalysis/Multi-TouchAttributionAnalysis">Tableau Public</a>
+          <a href="mailto:vigneshhariharan1992@gmail.com">Email</a>
         </div>
       </div>
+
+      <aside class="now" aria-label="Current role">
+        <span class="eyebrow">Current role · 2026 to present</span>
+        <h2>Instacart</h2>
+        <p class="title">Business Analyst, Solution Delivery</p>
+        <p>Enterprise retailer launches across web and native mobile, covering retail media, lifecycle CRM, loyalty and payment integrations.</p>
+        <div class="nums">
+          <div><b>7</b><span>enterprise retailer launches</span></div>
+          <div><b>~20</b><span>environment setups across web and mobile</span></div>
+        </div>
+        <p>SQL launch data validation, release readiness and a React configuration generator for retailer provisioning.</p>
+        <a href="#instacart">See experience ↓</a>
+      </aside>
     </div>
-    <div class="impact">
-      <div><b>40+ brands</b><span>supported with campaign measurement and business reviews</span></div>
-      <div><b>~80 / week</b><span>recurring manual reporting runs automated</span></div>
-      <div><b>35+ users</b><span>on a self-service analytics tool I built</span></div>
-      <div><b>21.8%</b><span>throughput improvement from a workload redesign at Amazon</span></div>
+
+    <div class="companies" aria-label="Career">
+      <div><b>Instacart</b><small>Enterprise commerce<br>2026 to present</small></div>
+      <div><b>StackAdapt</b><small>Advertising analytics<br>2022 to 2025</small></div>
+      <div><b>Amazon</b><small>Retail catalog operations<br>2016 to 2020</small></div>
     </div>
   </div>
 </section>
 
-<div class="wrap body">
-  <aside class="index" aria-label="Sections">
-    <ol>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ol>
-    <p class="dl"><a href="assets/Vignesh-Hariharan-Resume.pdf">Download résumé ↓</a></p>
-  </aside>
-
-  <main id="main">
-
-    <section class="sec" id="projects">
-      <div class="sec-h"><h2>Projects</h2><p>Independent work on public or synthetic data, with open code</p></div>
-      <div class="projects">
-
-        <article class="proj">
-          <div class="proj-text">
-            <div class="top-row"><span class="n">01</span><div class="tags"><span>Marketing measurement</span><span>Tableau</span></div></div>
-            <h3><a href="projects/attribution/">Multi-touch attribution</a></h3>
-            <p class="desc">The same purchases scored under four attribution models, to show how far channel credit moves when only the rule changes. Snowflake and dbt build the marts; CI rebuilds them on DuckDB and checks the result against the Snowflake exports.</p>
-            <div class="impactline"><b>$0 → $20.6K</b><span>paid media credit for the same 277 purchases, last-touch vs first-touch</span></div>
-            <p class="stack"><b>Stack</b> Python · Snowflake · dbt · DuckDB · Tableau</p>
-            <div class="links"><a href="projects/attribution/">Case study →</a><a class="sub" href="https://public.tableau.com/views/Multi-TouchAttributionAnalysis/Multi-TouchAttributionAnalysis">Dashboard</a><a class="sub" href="https://github.com/Vignesh-Hariharan/multi-touch-attribution">Code</a></div>
-          </div>
-          <div class="proj-img"><a href="projects/attribution/"><img src="assets/img/attribution-dashboard.jpg" alt="Tableau dashboard comparing last-touch and position-based revenue by channel" width="652" height="682" loading="lazy"></a></div>
-        </article>
-
-        <article class="proj">
-          <div class="proj-text">
-            <div class="top-row"><span class="n">02</span><div class="tags"><span>Sales analytics</span><span>Automation</span></div></div>
-            <h3><a href="projects/salesforce/">Salesforce pipeline analytics</a></h3>
-            <p class="desc">Pipeline, rep and win-rate reporting on request. Tagging an Asana task starts a Kestra run that extracts from Salesforce, loads Snowflake, builds the dbt marts and posts four charts to Slack and back to the task.</p>
-            <div class="impactline"><b>On-demand CRM reporting with automated delivery</b><span>cohort funnel progression, stage durations and won-only rep revenue, checked against hand-worked test data</span></div>
-            <p class="stack"><b>Stack</b> Kestra · Python · Salesforce API · Snowflake · dbt</p>
-            <div class="links"><a href="projects/salesforce/">Case study →</a><a class="sub" href="https://github.com/Vignesh-Hariharan/salesforce-analytics-pipeline">Code</a></div>
-          </div>
-          <div class="proj-img"><a href="projects/salesforce/"><img src="assets/img/salesforce-architecture.svg" alt="Architecture of the Salesforce pipeline: Asana request, Kestra, Python extract and load, Snowflake and dbt, delivery to Slack and Asana" width="1400" height="800" loading="lazy"></a></div>
-        </article>
-
-        <article class="proj">
-          <div class="proj-text">
-            <div class="top-row"><span class="n">03</span><div class="tags"><span>Model validation</span><span>Machine learning</span></div></div>
-            <h3><a href="projects/fraud/">Fraud model leakage study</a></h3>
-            <p class="desc">A larger Snowflake Cortex fraud model didn't outperform a simpler baseline, and reviewing the features showed several used information from later transactions. A point-in-time rebuild on 1.05M transactions measures how much that changes the results.</p>
-            <div class="impactline"><b>73.9% → 71.7%</b><span>recall at the top 1% with point-in-time features, while average precision rises from 0.471 to 0.480</span></div>
-            <p class="stack"><b>Stack</b> Snowflake Cortex ML · dbt · DuckDB · scikit-learn</p>
-            <div class="links"><a href="projects/fraud/">Case study →</a><a class="sub" href="https://github.com/Vignesh-Hariharan/fraud-detection-pipeline">Code</a></div>
-          </div>
-          <div class="proj-img"><a href="projects/fraud/"><img src="assets/img/fraud-architecture.svg" alt="Architecture of the fraud pipeline and the point-in-time leakage study" width="1400" height="780" loading="lazy"></a></div>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="sec" id="experience">
-      <div class="sec-h"><h2>Experience</h2><a href="assets/Vignesh-Hariharan-Resume.pdf">Full résumé ↓</a></div>
-      <div class="jobs">
-
-        <div class="job">
-          <div class="job-h"><h3>Business Analyst, Solution Delivery (Contract)</h3><span class="when">Feb 2026 to present</span></div>
-          <p class="at"><b>Instacart</b> (via Apex Systems) · Toronto</p>
-          <ul>
-            <li>Supported 7 enterprise retailer launches and about 20 environment setups across web and native mobile applications, enabling retail media, lifecycle CRM, loyalty and payment integrations.</li>
-            <li>Own SQL-based launch data validation across catalog, configuration and commerce services; investigate discrepancies and coordinate remediation with Engineering.</li>
-            <li>Drive release readiness through UAT, integration validation, defect tracking and CI/CD release checks, supporting go/no-go decisions and order continuity.</li>
-            <li>Designed and developed a React-based configuration generator with input validation and stale-output detection to standardize retailer provisioning and reduce manual configuration risk.</li>
-          </ul>
-        </div>
-
-        <div class="job">
-          <div class="job-h"><h3>Programmatic Analyst → Data Architecture Analyst</h3><span class="when">Jun 2022 to Oct 2025</span></div>
-          <p class="at"><b>StackAdapt</b> · Toronto</p>
-          <ul>
-            <li>Delivered campaign measurement and strategic business reviews for 40+ enterprise brands, translating attribution, audience and performance analysis into recommendations for Sales, Account Management and clients.</li>
-            <li>Supported competitive benchmarking and RFP analysis contributing to 6 client wins. Developed reusable analytical models and Tableau and ThoughtSpot reports for conversion journeys, reach and frequency, audience overlap and geographic performance.</li>
-            <li>Built a multi-warehouse self-service analytics tool adopted by 35+ colleagues, reducing recurring data extraction turnaround from days to hours.</li>
-            <li>Automated about 80 recurring manual executions per week using SQL, Python, Kestra and AWS; implemented source reconciliation, freshness and anomaly checks across analytical workflows.</li>
-            <li>Partnered with Engineering, Analytics and Revenue on metric definitions, data requirements, reporting standards and secure data access, including role-based controls and PII safeguards.</li>
-          </ul>
-        </div>
-
-        <div class="job">
-          <div class="job-h"><h3>Catalog Analyst → Senior Catalog Analyst</h3><span class="when">Feb 2016 to Nov 2020</span></div>
-          <p class="at"><b>Amazon</b> · Chennai, India</p>
-          <ul>
-            <li>Led operational quality initiatives, SOPs, audit controls and KPI reviews covering 35 associates and five leads within US retail catalog operations.</li>
-            <li>Led root-cause analysis and FMEA for recurring catalog defects, driving upstream remediation across 271 product-type templates and supporting capacity improvements equivalent to four FTEs year over year.</li>
-            <li>Designed, developed and owned Python-based product classification automation using business rules, automating 70%+ of manual categorization across 40,000+ products and freeing about 7 FTE of capacity a year.</li>
-            <li>Redesigned workload allocation to improve throughput by 21.8%; presented operational insights to cross-functional stakeholders and mentored 30+ colleagues across two sites.</li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <section class="sec about" id="about">
-      <div class="sec-h"><h2>About</h2></div>
-      <p>My background spans business intelligence, commercial analytics, data architecture and enterprise technology.</p>
-      <p>At StackAdapt I built campaign measurement, reporting products and self-service analytical tools for teams working with enterprise advertisers. Before that I worked in Amazon's US retail catalog operations, where I led quality improvement work and built classification automation. At Instacart I work on enterprise retailer launches, platform integrations, data validation and configuration automation.</p>
-      <p>Much of the work comes down to bringing data from different systems together, settling on metrics people can rely on, and building something teams can use again and again.</p>
-    </section>
-
-    <section class="sec" id="skills">
-      <div class="sec-h"><h2>Skills</h2></div>
-      <div class="skills">
-        <div class="skill">
-          <h3>Data engineering and modeling</h3>
-          <div class="chips"><span>SQL</span><span>Python</span><span>Snowflake</span><span>Redshift</span><span>MySQL</span><span>ELT</span><span>Kestra</span><span>Nomad</span><span>AWS</span><span>REST APIs</span><span>Git / GitHub</span><span class="p">dbt</span><span class="p">DuckDB</span><span class="p">Salesforce API</span></div>
-        </div>
-        <div class="skill">
-          <h3>BI and reporting</h3>
-          <div class="chips"><span>Tableau</span><span>ThoughtSpot</span><span>Metric definitions</span><span>Self-service analytics</span><span>Reporting standards</span></div>
-        </div>
-        <div class="skill">
-          <h3>Analytics and measurement</h3>
-          <div class="chips"><span>Commercial analytics</span><span>Campaign measurement</span><span>Attribution</span><span>Reach and frequency</span><span>Audience overlap</span><span>Data validation</span><span>Release readiness</span></div>
-        </div>
-        <div class="skill">
-          <h3>Machine learning and AI</h3>
-          <div class="chips"><span class="p">Snowflake Cortex ML</span><span class="p">scikit-learn</span><span class="p">Leakage testing</span><span class="p">LLM-assisted reporting</span></div>
-        </div>
-      </div>
-      <p class="legend"><i class="w"></i>Professional <i class="p"></i>Independent projects</p>
-    </section>
-
-    <section class="sec" id="education">
-      <div class="sec-h"><h2>Education</h2></div>
-      <div class="edu">
-        <div><span><b>Postgraduate Certificate, Business Management</b>Fanshawe College, 2022</span><span>Dean's Honour Roll · RBC Business Management Program Award</span></div>
-        <div><span><b>Bachelor of Engineering, Electrical and Electronics Engineering</b>Anna University</span></div>
-        <div><span><b>Training</b>dbt Fundamentals (dbt Labs) · Associate Data Engineer in Snowflake (DataCamp) · Business Analytics Nanodegree (Udacity)</span></div>
-      </div>
-    </section>
-
-  </main>
-</div>
-
-<footer class="contact" id="contact">
+<section class="sec" id="projects">
   <div class="wrap">
-    <h2>Contact</h2>
+    <div class="sec-h">
+      <h2>Selected work</h2>
+      <p>Independent projects on public or synthetic data, each with open code and a written case study.</p>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <a class="thumb arch" href="projects/attribution/" aria-label="Multi-touch attribution case study"><img src="assets/img/attribution-architecture.svg" alt="Architecture: Python generators, Snowflake load, dbt staging, intermediate and marts on Snowflake or DuckDB, CSV export, Tableau Public" width="1400" height="760" loading="lazy"></a>
+        <p class="cat">Marketing measurement · Tableau</p>
+        <h3><a href="projects/attribution/">Multi-touch attribution</a></h3>
+        <p>The same 277 purchases scored under four attribution rules, to show how far channel credit moves when only the rule changes.</p>
+        <p class="result">$0 → $20.6K<span>paid-media credit, last-touch vs first-touch</span></p>
+        <p class="stack">Python · Snowflake · dbt · DuckDB · Tableau</p>
+        <div class="links"><a href="projects/attribution/">Case study →</a><a href="https://public.tableau.com/views/Multi-TouchAttributionAnalysis/Multi-TouchAttributionAnalysis">Dashboard ↗</a><a href="https://github.com/Vignesh-Hariharan/multi-touch-attribution">Code ↗</a></div>
+      </article>
+
+      <article class="card">
+        <a class="thumb arch" href="projects/salesforce/" aria-label="Salesforce pipeline analytics case study"><img src="assets/img/salesforce-architecture.svg" alt="Architecture: Asana request, Kestra orchestration, Python extract and load, Snowflake and dbt, delivery to Slack and Asana" width="1400" height="800" loading="lazy"></a>
+        <p class="cat">Sales analytics · Automation</p>
+        <h3><a href="projects/salesforce/">Salesforce pipeline analytics</a></h3>
+        <p>Pipeline, rep and win-rate reports on request. Tagging an Asana task starts a Kestra run that refreshes Snowflake, builds the dbt marts and posts the charts to Slack.</p>
+        <p class="result">Three report types, tested before delivery<span>dbt data and unit tests gate every run</span></p>
+        <p class="stack">Kestra · Python · Salesforce API · Snowflake · dbt</p>
+        <div class="links"><a href="projects/salesforce/">Case study →</a><a href="https://github.com/Vignesh-Hariharan/salesforce-analytics-pipeline">Code ↗</a></div>
+      </article>
+
+      <article class="card">
+        <a class="thumb arch" href="projects/fraud/" aria-label="Fraud model leakage study case study"><img src="assets/img/fraud-architecture.svg" alt="Architecture of the Snowflake Cortex fraud pipeline and the point-in-time leakage study" width="1400" height="780" loading="lazy"></a>
+        <p class="cat">Model validation · Machine learning</p>
+        <h3><a href="projects/fraud/">Fraud model leakage study</a></h3>
+        <p>A larger Snowflake Cortex fraud model didn't beat its baseline, and several features used later transactions. A point-in-time rebuild on 1.05M transactions measures the effect.</p>
+        <p class="result">73.9% → 71.7%<span>recall at the top 1%, while average precision rises 0.471 → 0.480</span></p>
+        <p class="stack">Snowflake Cortex ML · dbt · DuckDB · scikit-learn</p>
+        <div class="links"><a href="projects/fraud/">Case study →</a><a href="https://github.com/Vignesh-Hariharan/fraud-detection-pipeline">Code ↗</a></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="experience">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Experience</h2>
+      <a class="btn quiet" href="assets/Vignesh-Hariharan-Resume.pdf">Full résumé ↗</a>
+    </div>
+
+    <article class="job" id="instacart">
+      <div>
+        <p class="co">Instacart</p>
+        <p class="when">Feb 2026 to present · Toronto</p>
+      </div>
+      <div>
+        <h3>Business Analyst, Solution Delivery</h3>
+        <p class="scope">Enterprise commerce, retail media and platform integrations</p>
+        <ul>
+          <li>Supported 7 enterprise retailer launches and about 20 environment setups across web and native mobile applications, enabling retail media, lifecycle CRM, loyalty and payment integrations.</li>
+          <li>Own SQL-based launch data validation across catalog, configuration and commerce services; investigate discrepancies and coordinate remediation with Engineering.</li>
+          <li>Drive release readiness through UAT, integration validation, defect tracking and CI/CD release checks, supporting go/no-go decisions and order continuity.</li>
+          <li>Designed and developed a React-based configuration generator with input validation and stale-output detection to standardize retailer provisioning and reduce manual configuration risk.</li>
+        </ul>
+        <p class="note">Contract through Apex Systems.</p>
+      </div>
+    </article>
+
+    <article class="job">
+      <div>
+        <p class="co">StackAdapt</p>
+        <p class="when">Jun 2022 to Oct 2025 · Toronto</p>
+      </div>
+      <div>
+        <h3>Data Architecture Analyst</h3>
+        <p class="prior">Previously Programmatic Analyst</p>
+        <p class="scope">Campaign measurement, reporting products and data architecture</p>
+        <ul>
+          <li>Delivered campaign measurement and strategic business reviews for 40+ enterprise brands, translating attribution, audience and performance analysis into recommendations for Sales, Account Management and clients.</li>
+          <li>Supported competitive benchmarking and RFP analysis contributing to 6 client wins. Developed reusable analytical models and Tableau and ThoughtSpot reports for conversion journeys, reach and frequency, audience overlap and geographic performance.</li>
+          <li>Built a multi-warehouse self-service analytics tool adopted by 35+ colleagues, reducing recurring data extraction turnaround from days to hours.</li>
+          <li>Automated about 80 recurring manual executions per week using SQL, Python, Kestra and AWS; implemented source reconciliation, freshness and anomaly checks across analytical workflows.</li>
+          <li>Partnered with Engineering, Analytics and Revenue on metric definitions, data requirements, reporting standards and secure data access, including role-based controls and PII safeguards.</li>
+        </ul>
+        <div class="impact"><span><b>40+</b>brands</span><span><b>35+</b>tool users</span><span><b>~80/wk</b>runs automated</span><span><b>6</b>client wins supported</span></div>
+      </div>
+    </article>
+
+    <article class="job">
+      <div>
+        <p class="co">Amazon</p>
+        <p class="when">Feb 2016 to Nov 2020 · Chennai, India</p>
+      </div>
+      <div>
+        <h3>Senior Catalog Analyst</h3>
+        <p class="prior">Previously Catalog Analyst</p>
+        <p class="scope">Catalog data quality, operations and automation</p>
+        <ul>
+          <li>Led operational quality initiatives, SOPs, audit controls and KPI reviews covering 35 associates and five leads within US retail catalog operations.</li>
+          <li>Led root-cause analysis and FMEA for recurring catalog defects, driving upstream remediation across 271 product-type templates and supporting capacity improvements equivalent to four FTEs year over year.</li>
+          <li>Designed, developed and owned Python-based product classification automation using business rules, automating 70%+ of manual categorization across 40,000+ products and freeing about 7 FTE of capacity a year.</li>
+          <li>Redesigned workload allocation to improve throughput by 21.8%; presented operational insights to cross-functional stakeholders and mentored 30+ colleagues across two sites.</li>
+        </ul>
+        <div class="impact"><span><b>40K+</b>products</span><span><b>70%+</b>categorization automated</span><span><b>~7 FTE</b>capacity freed a year</span><span><b>21.8%</b>throughput gain</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap split">
+    <div>
+      <h2>About</h2>
+      <div class="prose-p">
+        <p>My background spans business intelligence, commercial analytics, data architecture and enterprise technology.</p>
+        <p>At StackAdapt I built campaign measurement, reporting products and self-service analytical tools for teams working with enterprise advertisers. Before that I worked in Amazon's US retail catalog operations, where I led quality improvement work and built classification automation. At Instacart I work on enterprise retailer launches, platform integrations, data validation and configuration automation.</p>
+        <p>Much of the work comes down to bringing data from different systems together, settling on metrics people can rely on, and building something teams can use again and again.</p>
+      </div>
+      <div class="edu" id="education">
+        <h3>Education</h3>
+        <p><b>Postgraduate Certificate, Business Management</b><br>Fanshawe College, 2022<br>Dean's Honour Roll · RBC Business Management Program Award</p>
+        <p><b>Bachelor of Engineering, Electrical and Electronics Engineering</b><br>Anna University</p>
+        <p><b>Training</b><br>dbt Fundamentals (dbt Labs) · Associate Data Engineer in Snowflake (DataCamp) · Business Analytics Nanodegree (Udacity)</p>
+      </div>
+    </div>
+    <div id="skills">
+      <h2>Tools &amp; expertise</h2>
+      <div class="skills">
+        <div><b>Analytics and BI</b><p>SQL, Python, Tableau, ThoughtSpot, metric definitions, self-service analytics, reporting standards</p></div>
+        <div><b>Data engineering and automation</b><p>Snowflake, Redshift, MySQL, ELT, Kestra, Nomad, AWS, REST APIs, Git and GitHub</p></div>
+        <div><b>Measurement and delivery</b><p>Commercial analytics, campaign measurement, attribution, reach and frequency, audience overlap, data validation, release readiness</p></div>
+        <div class="ind"><b>Independent projects</b><p>dbt, DuckDB, Salesforce API, Snowflake Cortex ML, scikit-learn, LLM-assisted reporting</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot-cta" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
     <p>Based in Toronto and open to relocation within Canada.</p>
     <a class="mail" href="mailto:vigneshhariharan1992@gmail.com">vigneshhariharan1992@gmail.com</a>
     <div class="row">
-      <a class="btn" href="assets/Vignesh-Hariharan-Resume.pdf">Résumé</a>
-      <a class="btn" href="https://www.linkedin.com/in/h-vignesh/">LinkedIn</a>
-      <a class="btn" href="https://github.com/Vignesh-Hariharan">GitHub</a>
-      <a class="btn" href="https://public.tableau.com/views/Multi-TouchAttributionAnalysis/Multi-TouchAttributionAnalysis">Tableau dashboard</a>
+      <a href="assets/Vignesh-Hariharan-Resume.pdf">Résumé</a>
+      <a href="https://www.linkedin.com/in/h-vignesh/">LinkedIn ↗</a>
+      <a href="https://github.com/Vignesh-Hariharan">GitHub ↗</a>
+      <a href="https://public.tableau.com/views/Multi-TouchAttributionAnalysis/Multi-TouchAttributionAnalysis">Tableau Public ↗</a>
+      <button class="copy" type="button" data-email="vigneshhariharan1992@gmail.com">Copy email</button>
+      <span class="copied" role="status" aria-live="polite"></span>
     </div>
-    <div class="foot"><span>© 2026 Vignesh Hariharan</span><span>Toronto, Canada</span></div>
+    <div class="small"><span>© 2026 Vignesh Hariharan</span><span>Projects use public or synthetic data.</span></div>
   </div>
 </footer>
 
-<script>
-  (function () {
-    var links = document.querySelectorAll('.index a[href^="#"]');
-    var byId = {};
-    links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
-    var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) { a.classList.remove('on'); });
-        if (byId[e.target.id]) byId[e.target.id].classList.add('on');
-      });
-    }, { rootMargin: '-35% 0px -60% 0px' });
-    Object.keys(byId).forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) seen.observe(el);
-    });
-  })();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>

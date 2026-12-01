@@ -15,19 +15,22 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap">
 <link rel="stylesheet" href="../../assets/site.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../"><i>VH</i>Vignesh Hariharan</a>
+    <a class="brand" href="../../">Vignesh Hariharan</a>
     <nav class="nav" aria-label="Primary">
-      <a href="../../#projects">Projects</a>
+      <a href="../../#projects">Work</a>
       <a href="../../#experience">Experience</a>
-      <a href="../../#skills">Skills</a>
-      <a class="btn" href="../../assets/Vignesh-Hariharan-Resume.pdf">Résumé</a>
+      <a href="../../#about">About</a>
+      <a href="../../#contact">Contact</a>
+      <a class="btn quiet" href="../../assets/Vignesh-Hariharan-Resume.pdf">Résumé</a>
+      <button class="theme" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     </nav>
   </div>
 </header>
@@ -77,6 +80,8 @@
       <li><b>MERGE on natural keys.</b> Reruns and retries update rows instead of duplicating them.</li>
       <li><b>One parameterized subflow.</b> The poller and the manual trigger call the same flow, and failures go to one handler.</li>
       <li><b>Win rates with a minimum sample.</b> A stage uses its own historical won / closed rate once it has ten closed opportunities; below that it falls back to a documented default, and every output row says which one was used.</li>
+      <li><b>Tests gate delivery.</b> Each run executes the dbt data and unit tests after loading. A failure stops the run and sends the alert before anything is posted to Slack or Asana.</li>
+      <li><b>Business rules as seeds.</b> The stage order and Salesforce's default stage probabilities live in seed files, and a stage that isn't listed fails the build instead of silently dropping out.</li>
       <li><b>LLM commentary is optional.</b> It runs after the numbers are final, adds narrative only, and never blocks delivery.</li>
     </ul>
 
@@ -87,13 +92,19 @@
       <li><b>Time in stage</b> treated every OpportunityHistory row as a stage change, but Salesforce also writes rows when amount or close date changes. Closed stages were also counted up to today. Repeat rows are now collapsed and only finished stints count; in the test set, one stage went from 254 days to 12.5.</li>
       <li><b>Rep revenue</b> included lost deals, and reps were grouped by display name, which merged two different people. Revenue now counts won deals only and reps are grouped by owner ID.</li>
     </ul>
-    <p>Table and column names stayed the same, so nothing downstream had to change.</p>
+    <p>Those cases are now committed as dbt unit tests, and table and column names stayed the same, so nothing downstream had to change.</p>
+    <p>A later review of the whole repo found more:</p>
+    <ul class="bullets">
+      <li><b>The stage list didn't match the org.</b> Five standard Salesforce stages were missing from the seed, so they dropped out of the funnel and got a hard-coded weight in the forecast. The seed now lists all ten stages with Salesforce's default probabilities.</li>
+      <li><b>Old deals went stale.</b> Extraction only pulled deals created in the last 90 days, so deals that closed later never updated. It now pulls every open opportunity plus those closed in the last 180 days.</li>
+      <li><b>The failure alert couldn't carry the error.</b> It referenced an expression Kestra doesn't have. It now uses <code>errorLogs()</code>, and one failure leaves one Asana comment instead of up to four across retries.</li>
+    </ul>
 
     <h2>Limits</h2>
     <ul class="bullets">
-      <li>Extraction filters on opportunity creation date, so deals older than the 90-day window stop updating after they close. Incremental extraction on last-modified time is the next change.</li>
+      <li>CI parses the dbt project but has no warehouse, so the data and unit tests run inside the pipeline against Snowflake rather than on every pull request.</li>
+      <li>Deleted opportunities stay in the raw tables; there's no periodic reconciliation against Salesforce yet.</li>
       <li>The weighted pipeline has no time horizon, so it is not a quarterly forecast.</li>
-      <li>CI checks that the dbt project parses but doesn't run its data tests, and pipeline runs skip them too. The metric fixes above were verified against hand-built test data before merging.</li>
       <li>LLM commentary is not checked against the SQL numbers, so it is presented as narrative only.</li>
     </ul>
   </div>
@@ -103,5 +114,6 @@
     <a href="../fraud/">Next: Fraud model leakage study →</a>
   </nav>
 </main>
+<script src="../../assets/site.js"></script>
 </body>
 </html>
