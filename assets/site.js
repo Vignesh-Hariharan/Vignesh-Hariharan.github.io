@@ -216,3 +216,21 @@
     requestAnimationFrame(loop);
   })();
 })();
+
+/* Standalone synthetic example; no network, credentials or company data. */
+(function(){
+ var out=document.getElementById('report-demo-output'),chart=document.getElementById('report-demo-chart');
+ if(!out||!chart)return;
+ var source=[{id:'A01',channel:'Display',spend:120,impressions:12000},{id:'A02',channel:'Video',spend:180,impressions:9000},{id:'A03',channel:'Display',spend:80,impressions:8000},{id:'A04',channel:'Native',spend:100,impressions:10000}];
+ function total(rows,key){return rows.reduce(function(s,r){return s+r[key];},0);}
+ document.querySelectorAll('[data-report-mode]').forEach(function(btn){btn.addEventListener('click',function(){
+  var rows=source.slice();if(btn.dataset.reportMode==='duplicate')rows.push(source[0]);
+  var spend=total(rows,'spend'),impressions=total(rows,'impressions'),unique=new Set(rows.map(function(x){return x.id;})).size;
+  var passed=unique===rows.length&&rows.length===source.length&&spend===total(source,'spend')&&impressions===total(source,'impressions');
+  out.dataset.state=passed?'passed':'failed';
+  out.innerHTML='';var label=document.createElement('strong'),detail=document.createElement('p');label.textContent=passed?'Validation passed — report available':'Validation failed — report withheld';detail.textContent=passed?'4 unique records · $480 spend · 39,000 impressions. Source and extract reconcile.':(rows.length-unique)+' duplicate key · $'+spend+' spend · '+impressions.toLocaleString('en-US')+' impressions. Investigate A01 before delivery.';out.append(label,detail);
+  chart.innerHTML='';chart.hidden=!passed;if(!passed)return;
+  var sums={};rows.forEach(function(x){sums[x.channel]=(sums[x.channel]||0)+x.spend;});
+  Object.keys(sums).forEach(function(k){var row=document.createElement('div'),name=document.createElement('span'),track=document.createElement('span'),bar=document.createElement('span'),amount=document.createElement('strong');name.textContent=k;track.className='demo-track';bar.className='demo-fill';bar.style.width=(sums[k]/spend*100)+'%';amount.textContent='$'+sums[k];track.append(bar);row.append(name,track,amount);chart.append(row);});
+ });});
+})();
