@@ -1,26 +1,37 @@
 (function () {
   var root = document.documentElement;
-  var saved = null;
-  try { saved = localStorage.getItem('portfolio-theme'); } catch (e) {}
-  if (saved !== 'light' && saved !== 'dark') saved = null;
-
-  function apply() {
-    var dark = saved ? saved === 'dark' : false;
-    root.setAttribute('data-theme', dark ? 'dark' : 'light');
-    document.querySelectorAll('.theme').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(dark));
-      b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-    });
+  var system = window.matchMedia('(prefers-color-scheme: dark)');
+  var theme = 'system', layout = 'studio';
+  try { theme=localStorage.getItem('portfolio-theme')||'system'; layout=localStorage.getItem('portfolio-layout')||'studio'; } catch(e){}
+  if(['system','light','dark'].indexOf(theme)<0)theme='system';
+  if(['studio','editorial','minimal'].indexOf(layout)<0)layout='studio';
+  function apply(){
+    var effective=theme==='system'?(system.matches?'dark':'light'):theme;
+    root.setAttribute('data-theme',effective);
+    root.setAttribute('data-layout',layout);
+    document.querySelectorAll('.theme-choice').forEach(function(s){s.value=theme;});
+    document.querySelectorAll('.layout-choice').forEach(function(s){s.value=layout;});
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.content=effective==='dark'?'#101a29':'#f8fafc';
+    window.dispatchEvent(new Event('resize'));
   }
-  apply();
-  document.querySelectorAll('.theme').forEach(function (b) {
-    b.addEventListener('click', function () {
-      saved = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('portfolio-theme', saved); } catch (e) {}
-      apply();
-    });
+  function store(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  document.querySelectorAll('.theme-choice').forEach(function(s){s.addEventListener('change',function(){theme=s.value;store('portfolio-theme',theme);apply();});});
+  document.querySelectorAll('.layout-choice').forEach(function(s){s.addEventListener('change',function(){layout=s.value;store('portfolio-layout',layout);apply();});});
+  if(system.addEventListener)system.addEventListener('change',function(){if(theme==='system')apply();});else if(system.addListener)system.addListener(function(){if(theme==='system')apply();});
+  window.addEventListener('storage',function(e){if(e.key==='portfolio-theme'||e.key==='portfolio-layout'||e.key===null){try{theme=localStorage.getItem('portfolio-theme')||'system';layout=localStorage.getItem('portfolio-layout')||'studio';}catch(err){}if(['system','light','dark'].indexOf(theme)<0)theme='system';if(['studio','editorial','minimal'].indexOf(layout)<0)layout='studio';apply();}});
+  document.querySelectorAll('.nav').forEach(function(nav){
+    var menu=nav.querySelector('.nav-menu'), appearance=nav.querySelector('.appearance');
+    if(!menu)return;
+    function close(){nav.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');}
+    menu.addEventListener('click',function(){var open=nav.classList.toggle('menu-open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');if(open&&appearance)appearance.open=false;});
+    nav.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',close);});
+    if(appearance)appearance.addEventListener('toggle',function(){if(appearance.open)close();});
+    document.addEventListener('click',function(e){if(!nav.contains(e.target)){close();if(appearance)appearance.open=false;}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(appearance&&appearance.open){appearance.open=false;appearance.querySelector('summary').focus();}else if(nav.classList.contains('menu-open')){close();menu.focus();}}});
   });
-  
+  root.classList.add('nav-ready');
+  apply();
 
   document.querySelectorAll('.copy').forEach(function (b) {
     b.addEventListener('click', function () {
