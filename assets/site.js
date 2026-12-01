@@ -2,7 +2,7 @@
   var root = document.documentElement;
   var system = window.matchMedia('(prefers-color-scheme: dark)');
   var theme = 'system', layout = 'studio';
-  try { theme=localStorage.getItem('portfolio-theme')||'system'; layout=localStorage.getItem('portfolio-layout')||'studio'; } catch(e){}
+  try { theme=localStorage.getItem('portfolio-theme-v2')||'system'; layout=localStorage.getItem('portfolio-layout-v2')||'studio'; } catch(e){}
   if(['system','light','dark'].indexOf(theme)<0)theme='system';
   if(['studio','editorial','minimal'].indexOf(layout)<0)layout='studio';
   function apply(){
@@ -16,10 +16,10 @@
     window.dispatchEvent(new Event('resize'));
   }
   function store(k,v){try{localStorage.setItem(k,v);}catch(e){}}
-  document.querySelectorAll('.theme-choice').forEach(function(s){s.addEventListener('change',function(){theme=s.value;store('portfolio-theme',theme);apply();});});
-  document.querySelectorAll('.layout-choice').forEach(function(s){s.addEventListener('change',function(){layout=s.value;store('portfolio-layout',layout);apply();});});
+  document.querySelectorAll('.theme-choice').forEach(function(s){s.addEventListener('change',function(){theme=s.value;store('portfolio-theme-v2',theme);apply();});});
+  document.querySelectorAll('.layout-choice').forEach(function(s){s.addEventListener('change',function(){layout=s.value;store('portfolio-layout-v2',layout);apply();});});
   if(system.addEventListener)system.addEventListener('change',function(){if(theme==='system')apply();});else if(system.addListener)system.addListener(function(){if(theme==='system')apply();});
-  window.addEventListener('storage',function(e){if(e.key==='portfolio-theme'||e.key==='portfolio-layout'||e.key===null){try{theme=localStorage.getItem('portfolio-theme')||'system';layout=localStorage.getItem('portfolio-layout')||'studio';}catch(err){}if(['system','light','dark'].indexOf(theme)<0)theme='system';if(['studio','editorial','minimal'].indexOf(layout)<0)layout='studio';apply();}});
+  window.addEventListener('storage',function(e){if(e.key==='portfolio-theme-v2'||e.key==='portfolio-layout-v2'||e.key===null){try{theme=localStorage.getItem('portfolio-theme-v2')||'system';layout=localStorage.getItem('portfolio-layout-v2')||'studio';}catch(err){}if(['system','light','dark'].indexOf(theme)<0)theme='system';if(['studio','editorial','minimal'].indexOf(layout)<0)layout='studio';apply();}});
   document.querySelectorAll('.nav').forEach(function(nav){
     var menu=nav.querySelector('.nav-menu'), appearance=nav.querySelector('.appearance');
     if(!menu)return;
