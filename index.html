@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261201c">
+<link rel="stylesheet" href="assets/site.css?v=20261201d">
 <script>try{var t=localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -53,6 +53,15 @@
   </div>
 </header>
 
+<div class="read-progress" aria-hidden="true"></div>
+<nav class="page-dots" aria-label="Sections">
+  <a href="#main" data-dot="top"><span>Intro</span></a>
+  <a href="#experience" data-dot="experience"><span>Experience</span></a>
+  <a href="#professional-work" data-dot="professional-work"><span>Work</span></a>
+  <a href="#projects" data-dot="projects"><span>Projects</span></a>
+  <a href="#about" data-dot="about"><span>About</span></a>
+  <a href="#contact" data-dot="contact"><span>Contact</span></a>
+</nav>
 <main id="main">
 
 <section class="hero"><div class="wrap">
@@ -119,6 +128,29 @@
       </div></div>
     </article>
     </div>
+
+    <div class="lifecycle" aria-labelledby="lc-h">
+      <h3 id="lc-h">Experience across the data lifecycle</h3>
+      <div class="lc-sources">
+        <a class="lc-src lc-amazon" href="#amazon" data-open="amazon"><span class="lc-co">Amazon</span><strong>Operational intelligence</strong><span class="lc-sub">Catalog quality<br>Process automation</span></a>
+        <a class="lc-src lc-stackadapt" href="#stackadapt" data-open="stackadapt"><span class="lc-co">StackAdapt</span><strong>Commercial analytics</strong><span class="lc-sub">Measurement<br>Data architecture</span></a>
+        <a class="lc-src lc-instacart" href="#instacart" data-open="instacart"><span class="lc-co">Instacart</span><strong>Enterprise commerce</strong><span class="lc-sub">Platform integration<br>Data integrity</span></a>
+      </div>
+      <svg class="lc-merge" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true">
+        <path class="lc-line lc-l-amazon" d="M100 0 C100 50 300 40 300 90"/>
+        <path class="lc-line lc-l-stackadapt" d="M300 0 V90"/>
+        <path class="lc-line lc-l-instacart" d="M500 0 C500 50 300 40 300 90"/>
+      </svg>
+      <div class="lc-core">
+        <strong>Core capabilities</strong>
+        <ul><li>Data integrity &amp; governance</li><li>Analytics &amp; business intelligence</li><li>Automation &amp; analytical products</li><li>Cross-functional problem solving</li></ul>
+      </div>
+      <svg class="lc-down" viewBox="0 0 10 56" preserveAspectRatio="none" aria-hidden="true"><path class="lc-line lc-l-core" d="M5 0 V56"/></svg>
+      <div class="lc-out">
+        <strong>Business outcomes</strong>
+        <span>Commercial decisions · Operational efficiency · Reliable enterprise systems</span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -158,33 +190,7 @@
 </section>
 
 <section class="sec" id="about">
-  <div class="wrap career-flow-wrap">
-  <figure class="career-flow" aria-labelledby="career-flow-heading">
-    <figcaption class="career-flow-caption">
-      <h2 id="career-flow-heading">From source data to business decisions</h2>
-      <p>Three kinds of data, the same steps each time: check it, model it, monitor it, and get it to the person making the decision.</p>
-      
-    </figcaption>
-    <div class="career-flow-graph" aria-label="Career-wide data and decision flow">
-      <div class="career-flow-sources">
-        <a class="career-node source-node" href="#amazon"><strong>Catalog data</strong><small>Amazon</small></a>
-        <a class="career-node source-node" href="#stackadapt"><strong>Campaign data</strong><small>StackAdapt</small></a>
-        <a class="career-node source-node" href="#instacart"><strong>Storefront launches</strong><small>Instacart</small></a>
-      </div>
-      <svg class="career-merge" viewBox="0 0 600 58" preserveAspectRatio="none" aria-hidden="true">
-        <g class="career-line-base"><path d="M100 0 C100 26 300 28 300 58"/><path d="M300 0 V58"/><path d="M500 0 C500 26 300 28 300 58"/></g>
-        <g class="career-line-motion"><path d="M100 0 C100 26 300 28 300 58"/><path d="M300 0 V58"/><path d="M500 0 C500 26 300 28 300 58"/></g>
-      </svg>
-      <div class="career-node core-node"><strong>Validation gates</strong><small>Quality checks · reconciliation</small></div>
-      <div class="career-connector" aria-hidden="true"></div>
-      <div class="career-node core-node"><strong>Data models &amp; automation</strong><small>SQL · Python · Snowflake</small></div>
-      <div class="career-connector" aria-hidden="true"></div>
-      <div class="career-node"><strong>Metrics and service reliability</strong><small>Business KPIs · SLA/SLO monitoring</small></div>
-      <div class="career-connector" aria-hidden="true"></div>
-      <div class="career-node decision-node"><strong>Business decisions</strong><small>Campaign investment · launch readiness · process improvement</small></div>
-    </div>
-  </figure>
-</div>
+
 
   <div class="wrap split">
     <div>
@@ -235,6 +241,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261201c"></script>
+<script src="assets/site.js?v=20261201d"></script>
 </body>
 </html>

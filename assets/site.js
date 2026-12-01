@@ -109,3 +109,95 @@
   window.addEventListener('hashchange', fromHash);
   fromHash();
 })();
+
+/* Motion layer: custom cursor, page reveals, section dots, reading progress. */
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* reading progress */
+  var bar = document.querySelector('.read-progress');
+  function progress() {
+    if (!bar) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+  }
+
+  /* pages: each top-level section rises into place as it enters */
+  var pages = [].slice.call(document.querySelectorAll('main > section, body > footer.foot-cta'));
+  pages.forEach(function (p, i) { p.classList.add('page'); if (i === 0) p.style.setProperty('--p', 1); });
+  function reveal() {
+    if (reduce) return;
+    var vh = window.innerHeight;
+    pages.forEach(function (p, i) {
+      if (i === 0) return;
+      var top = p.getBoundingClientRect().top;
+      var t = Math.max(0, Math.min(1, (vh - top) / (vh * 0.75)));
+      p.style.setProperty('--p', t.toFixed(3));
+    });
+  }
+
+  /* section dots */
+  var dots = [].slice.call(document.querySelectorAll('.page-dots a'));
+  function spy() {
+    if (!dots.length) return;
+    var mid = window.innerHeight * 0.4, current = 'top';
+    dots.forEach(function (d) {
+      var id = d.getAttribute('data-dot');
+      var el = id === 'top' ? document.querySelector('.hero') : document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= mid) current = id;
+    });
+    dots.forEach(function (d) { d.classList.toggle('on', d.getAttribute('data-dot') === current); });
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { progress(); reveal(); spy(); ticking = false; });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* case-note sections and lifecycle graphic fade in once */
+  var once = [].slice.call(document.querySelectorAll('.note-sec, .lifecycle, .wcard, .xp-item'));
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    once.forEach(function (el) { el.classList.add('will-in'); io.observe(el); });
+  }
+
+  /* once someone opens a panel, stop the toggles glowing */
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.xp-head, [data-open]')) root.classList.add('xp-seen');
+  });
+
+  /* custom cursor: a dot that tracks the pointer and a ring that follows and grows over links */
+  if (!fine || reduce) return;
+  var dot = document.createElement('div'), ring = document.createElement('div');
+  dot.className = 'cur-dot'; ring.className = 'cur-ring';
+  document.body.appendChild(ring); document.body.appendChild(dot);
+  root.classList.add('has-cursor');
+  var x = -100, y = -100, rx = -100, ry = -100;
+  window.addEventListener('mousemove', function (e) {
+    x = e.clientX; y = e.clientY;
+    dot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    root.classList.add('cur-live');
+  }, { passive: true });
+  document.addEventListener('mouseleave', function () { root.classList.remove('cur-live'); });
+  document.addEventListener('mouseover', function (e) {
+    var t = e.target.closest ? e.target.closest('a, button, summary, [data-open], .xp-head, .wcard, label, input, select, textarea') : null;
+    root.classList.toggle('cur-hover', !!t);
+    root.classList.toggle('cur-text', !!(t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)));
+  });
+  window.addEventListener('mousedown', function () { root.classList.add('cur-down'); });
+  window.addEventListener('mouseup', function () { root.classList.remove('cur-down'); });
+  (function loop() {
+    rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
+    ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+    requestAnimationFrame(loop);
+  })();
+})();
