@@ -282,7 +282,7 @@ main.wrap { padding-bottom: 8px; }
 .facts a:hover { text-decoration: underline; }
 .fig { margin: 0 0 44px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--figure); box-shadow: var(--shadow); }
 .fig:not(.pad) { max-width: 700px; }
-.fig a { display: block; cursor: zoom-in; }
+.fig a { display: block; cursor: pointer; }
 .fig img { width: 100%; height: auto; }
 .fig.pad img { padding: clamp(6px, 1.2vw, 14px); }
 .fig figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 11px 16px; border-top: 1px solid var(--line); background: var(--paper); }
@@ -1026,3 +1026,48 @@ html:not(.xp-ready) .xp-control{display:none}
 /* StackAdapt PNG has a baked grey background: blend it into the card in light theme */
 :root:not([data-theme="dark"]) .stackadapt-crop{background:transparent;isolation:auto}
 :root:not([data-theme="dark"]) .stackadapt-crop img{mix-blend-mode:multiply;filter:brightness(1.08) contrast(1.05)}
+
+/* Keep reading and navigating immediate, even on long case studies. */
+html {scroll-behavior:auto; scroll-snap-type:none}
+.hero .hero-text, .hero-index .current, .status-dot, .availability-dot, .xp-toggle {animation:none}
+.hero .intro {max-width:40em}
+.experience-case-link {display:flex;gap:12px 22px;flex-wrap:wrap}
+.xp-role small {line-height:1.6}
+.related {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.related a {border-top:1px solid var(--line);padding:14px 0;color:var(--ink);font-weight:600;font-size:15px;line-height:1.45}
+.related small {display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+.related a:hover {color:var(--accent);text-decoration:underline}
+.sample {padding:clamp(14px,3vw,26px);border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.sample .sample-label {display:block;color:var(--accent);font-size:12px;font-weight:650;margin-bottom:10px}
+.sample .table-wrap {margin:15px 0}
+.sample table,.demo-source table {min-width:0;width:100%;table-layout:fixed}
+.sample td,.sample th,.demo-source td,.demo-source th {white-space:normal;overflow-wrap:anywhere;padding:10px 7px}
+.sample td {font-variant-numeric:tabular-nums}
+.sample p {margin-bottom:0}
+.demo-actions {display:flex;flex-wrap:wrap;gap:8px}
+.demo-actions button[aria-pressed=true] {color:var(--on-accent);background:var(--accent)}
+.demo-chart[hidden]{display:none}
+.demo-chart>div{grid-template-columns:80px minmax(0,1fr) auto}
+.case-head .lede {max-width:44em}
+.prose a {text-decoration:underline;text-underline-offset:3px}
+.career-story .note-sec h2 {margin-top:0}
+.career-note-page .career-facts {margin-bottom:36px}
+@media(max-width:760px){
+.related {grid-template-columns:1fr;gap:0}
+.sample td,.sample th,.demo-source td,.demo-source th {font-size:12px;padding:8px 3px;letter-spacing:0}
+.demo-source table{table-layout:auto}
+.demo-actions button {flex:1 1 105px;white-space:normal}
+.demo-source .table-wrap{overflow-x:auto}
+.case-head h1, .card h3, .hero h1 {overflow-wrap:anywhere}
+}
+
+body {background:var(--paper)}
+main.wrap:not(.career-note-page) {max-width:990px}
+main.wrap:not(.career-note-page) .prose {max-width:800px;margin-inline:auto}
+main.wrap:not(.career-note-page) .fig:not(.pad) {max-width:800px;margin-inline:auto}
+main.wrap:not(.career-note-page) .models {margin-inline:auto}
+.demo-actions .btn.quiet[aria-pressed="true"] {background:var(--accent);color:var(--on-accent)}
+@media(min-width:960px){
+#about .split{align-items:start}
+#about .recognition {margin-top:30px}
+}

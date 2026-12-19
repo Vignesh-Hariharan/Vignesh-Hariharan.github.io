@@ -4,46 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salesforce pipeline analytics | Vignesh Hariharan</title>
-<meta name="description" content="Case study: request-driven pipeline reporting. A tagged Asana task runs a Kestra flow that extracts from Salesforce, builds dbt marts in Snowflake and delivers charts to Slack and Asana.">
+<meta name="description" content="I built a reporting prototype for sales teams around three questions. Where do opportunities stall? Which reps close deals? How much open pipeline is likely to convert?">
 <link rel="canonical" href="https://vignesh-hariharan.github.io/projects/salesforce/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vignesh-hariharan.github.io/projects/salesforce/">
 <meta property="og:title" content="Salesforce pipeline analytics | Vignesh Hariharan">
-<meta property="og:description" content="Pipeline, rep and win-rate reporting on request: Kestra, Salesforce API, Snowflake and dbt.">
-<meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og.png?v=3">
+<meta property="og:description" content="I built a reporting prototype for sales teams around three questions. Where do opportunities stall? Which reps close deals? How much open pipeline is likely to convert?">
+<meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og.png?v=20261219">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Schibsted+Grotesk:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="../../assets/site.css?v=career-evidence-2">
-<script>(function(){var r=document.documentElement,t='system',l='studio';try{t=localStorage.getItem('portfolio-theme-v2')||'system';l=localStorage.getItem('portfolio-layout-v2')||'studio';}catch(e){}if(['system','light','dark'].indexOf(t)<0)t='system';if(['studio','editorial','minimal'].indexOf(l)<0)l='studio';r.setAttribute('data-theme',t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t);r.setAttribute('data-layout',l);})();</script>
-<link rel="stylesheet" href="../../assets/analytics.css?v=1">
+<link rel="stylesheet" href="../../assets/site.css?v=20261219-v4">
+<script>(function(){var r=document.documentElement,t='system',l='studio';try{t=localStorage.getItem('portfolio-theme-v2')||'system';}catch(e){}if(['system','light','dark'].indexOf(t)<0)t='system';if(['studio','editorial','minimal'].indexOf(l)<0)l='studio';r.setAttribute('data-theme',t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t);r.setAttribute('data-layout',l);})();</script>
+<link rel="stylesheet" href="../../assets/analytics.css?v=20261219-v4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="../../">Vignesh Hariharan</a>
-    <nav class="nav" aria-label="Primary"><div class="nav-links" id="primary-links"><a href="../../#experience">Experience</a><a href="../../#professional-work">Case studies</a><a href="../../#projects">Projects</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></div><a class="btn solid nav-resume" href="../../assets/Vignesh-Hariharan-Resume.pdf">Résumé <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><details class="appearance"><summary aria-label="Appearance settings" title="Appearance settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="var(--card)"/><circle cx="15" cy="17" r="3" fill="var(--card)"/></svg></summary><div class="appearance-panel"><label>Theme<select class="theme-choice" aria-label="Colour theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Layout<select class="layout-choice" aria-label="Page layout"><option value="studio">Studio — balanced</option><option value="editorial">Editorial — structured</option><option value="minimal">Minimal — focused</option></select></label></div></details><button class="nav-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-links"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></nav>
+    <nav class="nav" aria-label="Primary"><div class="nav-links" id="primary-links"><a href="../../#experience">Experience</a><a href="../../#professional-work">Case studies</a><a href="../../#projects">Projects</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></div><a class="btn solid nav-resume" href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261219">Résumé <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><details class="appearance"><summary aria-label="Appearance settings" title="Appearance settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"></path><circle cx="9" cy="7" r="3" fill="var(--card)"></circle><circle cx="15" cy="17" r="3" fill="var(--card)"></circle></svg></summary><div class="appearance-panel"><label>Theme<select class="theme-choice" aria-label="Colour theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></details><button class="nav-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-links"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button></nav>
   </div>
 </header>
 
 <main id="main" class="wrap">
-<div class="read-progress" aria-hidden="true"></div>
+
   <p class="crumb"><a href="../../#projects">← All projects</a></p>
 
   <div class="case-head">
-    <span class="tag">Commercial reporting</span>
+    <span class="tag">Sales analytics · Proof of concept</span>
     <h1>Salesforce pipeline analytics</h1>
-    <p class="lede">Can a sales leader get pipeline, rep and win-rate reporting by tagging a task, and trust the numbers without checking them by hand?</p>
+    <p class="lede">I built a reporting prototype for sales teams around three questions. Where do opportunities stall? Which reps close deals? How much open pipeline is likely to convert?</p>
   </div>
 
   <dl class="facts">
-    <div><dt>Data</dt><dd>Salesforce Opportunity, Task and OpportunityHistory via the REST API</dd></div>
+    <div><dt>Data</dt><dd>Salesforce Developer Edition sample data</dd></div>
     <div><dt>Stack</dt><dd>Kestra, Python, Snowflake, dbt, matplotlib, Slack, Asana</dd></div>
-    <div><dt>Workflows</dt><dd>Pipeline health · rep performance · revenue forecast (weighted pipeline)</dd></div>
-    <div><dt>Links</dt><dd><a href="https://github.com/Vignesh-Hariharan/salesforce-analytics-pipeline">Code</a></dd></div>
+    <div><dt>Workflows</dt><dd>Pipeline health · rep performance · weighted pipeline</dd></div>
+    <div><dt>Links</dt><dd><a href="https://github.com/Vignesh-Hariharan/salesforce-analytics-pipeline">Code</a> · <a href="https://github.com/Vignesh-Hariharan/salesforce-analytics-pipeline#demo">Workflow demo ↗</a></dd></div>
   </dl>
 
   <figure class="fig pad">
@@ -51,65 +51,28 @@
     <figcaption>Request to delivery in seven steps. Failures route to one handler that alerts Slack and comments on the task.</figcaption>
   </figure>
 
-  <div class="prose">
-    <h2>The question</h2>
-    <p>Sales teams ask the same questions every week: where deals stall, which reps convert, how much open pipeline is likely to close. Each request usually waits for an analyst. This pipeline answers three standard requests on demand, with the metric logic in tested SQL rather than in a spreadsheet.</p>
-
-    <h2>How it works</h2>
-    <p>Tagging an Asana task with a workflow name queues a run. A Kestra schedule picks it up within six hours, or a user starts it from the Kestra UI. The run extracts opportunities, activities and stage history from the Salesforce API, MERGEs them into raw tables in Snowflake, builds the dbt marts, renders the applicable charts, and posts them to Slack and back to the Asana task.</p>
-    <div class="table-wrap">
+  <div class="prose"><h2>From an Asana request to a sales report</h2><p>A tagged Asana task queues a report. Kestra checks for requests every six hours, with a manual trigger for urgent requests. Python extracts data from Salesforce, Snowflake stores the records, and dbt builds the reporting tables. The workflow sends charts to Slack and attaches them to the original task.</p><p><a href="https://github.com/Vignesh-Hariharan/salesforce-analytics-pipeline#demo">Watch the recorded Asana, Kestra and Slack workflow →</a></p><div class="table-wrap">
       <table>
         <thead><tr><th>Workflow</th><th>Charts</th></tr></thead>
         <tbody>
           <tr><td>Pipeline health</td><td>Open pipeline by stage · forward progression by stage · time in stage · weekly new opportunities</td></tr>
           <tr><td>Rep performance</td><td>Close rate · average won deal · activity vs outcome</td></tr>
-          <tr><td>Revenue forecast</td><td>Probability-weighted open pipeline by stage · stage win probability · closed revenue trend · pipeline age</td></tr>
+          <tr><td>Weighted pipeline</td><td>Probability-weighted open pipeline by stage · stage win probability · closed revenue trend · pipeline age</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>Design decisions</h2>
-    <ul class="bullets">
-      <li><b>Request-driven, not scheduled reporting.</b> Reports run when someone asks, from the tool they already use. Polling Asana avoids a public webhook endpoint; the trade-off is up to six hours of latency, and the manual trigger covers urgent requests.</li>
-      <li><b>Python extracts and loads; dbt transforms.</b> Every metric lives in versioned SQL with tests defined alongside it, so a definition change is a reviewed diff.</li>
-      <li><b>MERGE on natural keys.</b> Reruns and retries update rows instead of duplicating them.</li>
-      <li><b>One parameterized subflow.</b> The poller and manual trigger call the same flow, and failures go to one handler. After a recorded failure, scheduled polling waits for a newer explicit retry comment. Asana delivery reports count successfully uploaded charts.</li>
-      <li><b>Win rates with a minimum sample.</b> A stage uses its own historical won / closed rate once it has ten closed opportunities; below that it falls back to a documented default, and every output row says which one was used.</li>
-      <li><b>Tests gate delivery.</b> Each run executes the dbt data and unit tests after loading. A failed test stops report delivery and routes the workflow to its failure handler.</li>
-      <li><b>Business rules as seeds.</b> The stage order and Salesforce's default stage probabilities live in seed files, and a stage that isn't listed fails the build instead of silently dropping out.</li>
-      <li><b>LLM commentary is optional.</b> It runs after the numbers are final, adds narrative only, and never blocks delivery.</li>
-    </ul>
-
-    <h2>What I found and fixed</h2>
-    <p>Before relying on the marts, I rebuilt them against a small hand-built set of opportunities where every answer was worked out on paper. Three metrics were wrong:</p>
-    <ul class="bullets">
-      <li><b>Funnel progression</b> divided independent stage counts, which can exceed 100%; the test set showed 400% for one stage. It is now a cohort: of the opportunities that reached a stage, the share that later moved to any stage further down the funnel.</li>
-      <li><b>Time in stage</b> treated every OpportunityHistory row as a stage change, but Salesforce also writes rows when amount or close date changes. Closed stages were also counted up to today. Repeat rows are now collapsed and only finished stints count; in the test set, one stage went from 254 days to 12.5.</li>
-      <li><b>Rep revenue</b> included lost deals, and reps were grouped by display name, which merged two different people. Revenue now counts won deals only and reps are grouped by owner ID.</li>
-    </ul>
-    <p>Those cases are now committed as dbt unit tests, and table and column names stayed the same, so nothing downstream had to change.</p>
-    <p>A later review of the whole repo found more:</p>
-    <ul class="bullets">
-      <li><b>The stage list didn't match the org.</b> Five standard Salesforce stages were missing from the seed, so they dropped out of the funnel and got a hard-coded weight in the forecast. The seed now lists all ten stages with Salesforce's default probabilities.</li>
-      <li><b>Old deals went stale.</b> Extraction only pulled deals created in the last 90 days, so deals that closed later never updated. It now pulls every open opportunity plus those closed in the last 180 days.</li>
-      <li><b>The failure alert couldn't carry the error.</b> It referenced an expression Kestra doesn't have. It now uses <code>errorLogs()</code>, and one failure leaves one Asana comment instead of up to four across retries.</li>
-    </ul>
-
-    <h2>Limits</h2>
-    <ul class="bullets">
-      <li>CI parses the dbt project without a warehouse. Data and unit tests are configured to run inside the Snowflake pipeline; authenticated end-to-end execution remains to be verified.</li>
-      <li>Deleted opportunities stay in the raw tables; there's no periodic reconciliation against Salesforce yet.</li>
-      <li>The weighted pipeline has no time horizon, so it is not a quarterly forecast.</li>
-      <li>LLM commentary is not checked against the SQL numbers, so it is presented as narrative only.</li>
-    </ul>
-  </div>
+    <h2>Why a stage showed 400% progression</h2><p>I tested the logic on a small set of deals with known outcomes. Dividing counts at adjacent stages gave me 400% progression because the two counts represented different groups. I changed the calculation to follow the same opportunities forward from each stage. Deals still waiting there are excluded until they move or close.</p>
+  <h2>How 254 days became 12.5</h2><p>Salesforce also writes history when an amount or close date changes. I collapsed consecutive entries for the same stage and measured completed intervals. In the test data, one stage’s average fell from 254 days to 12.5. I also grouped reps by owner ID and restricted booked revenue to won deals.</p>
+  <h2>What the weighted pipeline means</h2><p>Each stage uses the share of closed deals won among opportunities that reached it. Below ten closed opportunities, the model uses a documented default and flags the fallback. The estimate has no closing horizon, so it cannot answer how much revenue will land this quarter.</p>
+  <h2>Validation and delivery</h2><p>The workflow uses dbt build to stop delivery on failed tests. Optional AI commentary runs after the SQL metrics are calculated and requires review. The repository includes a recorded demo and unit tests for the metric corrections. Continuous integration runs Python tests and parses dbt. The latest changes still need an authenticated end-to-end run against Snowflake.</p></div>
 
   <nav class="next" aria-label="More projects">
     <a href="../attribution/">← Multi-touch attribution</a>
-    <a href="../fraud/">Next: Fraud detection: feature leakage &amp; model validation →</a>
+    <a href="../fraud/">Next: Fraud detection and model validation →</a>
   </nav>
 </main>
-<script src="../../assets/site.js?v=career-evidence-1"></script>
-<script src="../../assets/analytics.js?v=1" defer></script>
+<footer class="career-footer wrap"><p>© 2026 Vignesh Hariharan · <a href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261219">Résumé</a> · <a href="../../#contact">Contact</a></p></footer><script src="../../assets/site.js?v=20261219-v4"></script>
+<script src="../../assets/analytics.js?v=20261219-v4" defer></script>
 </body>
 </html>

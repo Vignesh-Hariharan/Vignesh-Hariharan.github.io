@@ -3,40 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fraud detection: feature leakage &amp; model validation | Vignesh Hariharan</title>
-<meta name="description" content="Audit of a fraud classification pipeline: four modeling and evaluation issues, followed by a temporal-feature experiment on 1.05M simulated transactions.">
+<title>Fraud detection and model validation | Vignesh Hariharan</title>
+<meta name="description" content="My six-feature fraud model outperformed a 15-feature version. Investigating the difference exposed a more important problem. Some features used information that would arrive after the transaction.">
 <link rel="canonical" href="https://vignesh-hariharan.github.io/projects/fraud/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vignesh-hariharan.github.io/projects/fraud/">
-<meta property="og:title" content="Fraud detection: feature leakage &amp; model validation | Vignesh Hariharan">
-<meta property="og:description" content="Four modeling and evaluation issues identified; temporal-feature experiment with mixed results.">
-<meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og.png?v=3">
+<meta property="og:title" content="Fraud detection and model validation | Vignesh Hariharan">
+<meta property="og:description" content="My six-feature fraud model outperformed a 15-feature version. Investigating the difference exposed a more important problem. Some features used information that would arrive after the transaction.">
+<meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og.png?v=20261219">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Schibsted+Grotesk:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="../../assets/site.css?v=career-evidence-2">
-<script>(function(){var r=document.documentElement,t='system',l='studio';try{t=localStorage.getItem('portfolio-theme-v2')||'system';l=localStorage.getItem('portfolio-layout-v2')||'studio';}catch(e){}if(['system','light','dark'].indexOf(t)<0)t='system';if(['studio','editorial','minimal'].indexOf(l)<0)l='studio';r.setAttribute('data-theme',t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t);r.setAttribute('data-layout',l);})();</script>
-<link rel="stylesheet" href="../../assets/analytics.css?v=1">
+<link rel="stylesheet" href="../../assets/site.css?v=20261219-v4">
+<script>(function(){var r=document.documentElement,t='system',l='studio';try{t=localStorage.getItem('portfolio-theme-v2')||'system';}catch(e){}if(['system','light','dark'].indexOf(t)<0)t='system';if(['studio','editorial','minimal'].indexOf(l)<0)l='studio';r.setAttribute('data-theme',t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t);r.setAttribute('data-layout',l);})();</script>
+<link rel="stylesheet" href="../../assets/analytics.css?v=20261219-v4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="../../">Vignesh Hariharan</a>
-    <nav class="nav" aria-label="Primary"><div class="nav-links" id="primary-links"><a href="../../#experience">Experience</a><a href="../../#professional-work">Case studies</a><a href="../../#projects">Projects</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></div><a class="btn solid nav-resume" href="../../assets/Vignesh-Hariharan-Resume.pdf">Résumé <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><details class="appearance"><summary aria-label="Appearance settings" title="Appearance settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="var(--card)"/><circle cx="15" cy="17" r="3" fill="var(--card)"/></svg></summary><div class="appearance-panel"><label>Theme<select class="theme-choice" aria-label="Colour theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Layout<select class="layout-choice" aria-label="Page layout"><option value="studio">Studio — balanced</option><option value="editorial">Editorial — structured</option><option value="minimal">Minimal — focused</option></select></label></div></details><button class="nav-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-links"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></nav>
+    <nav class="nav" aria-label="Primary"><div class="nav-links" id="primary-links"><a href="../../#experience">Experience</a><a href="../../#professional-work">Case studies</a><a href="../../#projects">Projects</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></div><a class="btn solid nav-resume" href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261219">Résumé <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><details class="appearance"><summary aria-label="Appearance settings" title="Appearance settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"></path><circle cx="9" cy="7" r="3" fill="var(--card)"></circle><circle cx="15" cy="17" r="3" fill="var(--card)"></circle></svg></summary><div class="appearance-panel"><label>Theme<select class="theme-choice" aria-label="Colour theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></details><button class="nav-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-links"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button></nav>
   </div>
 </header>
 
 <main id="main" class="wrap">
-<div class="read-progress" aria-hidden="true"></div>
+
   <p class="crumb"><a href="../../#projects">← All projects</a></p>
 
   <div class="case-head">
     <span class="tag">Model validation</span>
-    <h1>Fraud detection: feature leakage &amp; model validation</h1>
-    <p class="lede">I audited a production-style fraud pipeline and found two forms of leakage, identifier memorization risk and an invalid test window. I then measured the effect of reconstructing features over time, using 1.05M simulated transactions.</p>
+    <h1>Fraud detection and model validation</h1>
+    <p class="lede">My six-feature fraud model outperformed a 15-feature version. Investigating the difference exposed a more important problem. Some features used information that would arrive after the transaction.</p>
   </div>
 
   <dl class="facts">
@@ -52,8 +52,8 @@
   </figure>
 
   <div class="prose">
-    <h2>The question</h2>
-    <p>A larger model can underperform for several reasons, including noise, redundancy and overfitting. Reviewing the feature code turned up a more serious one: several features were aggregates computed over the full dataset before the train/test split, so a training row could see information from later transactions.</p>
+    <h2>What could the model know at scoring time?</h2>
+    <p>I audited the feature SQL and evaluation window before drawing conclusions from the model rankings. Both models shared suspect inputs, which made it impossible to attribute the performance difference to a particular feature.</p>
 
     <h2>Four findings from the audit</h2>
     <ul class="bullets">
@@ -63,8 +63,8 @@
       <li><b>A test window with nothing in it.</b> The original date split started after the last transaction in the training file, so the first comparison relied on Cortex's own evaluation holdout. The split now trains before March 2020 and scores from March 2020 on.</li>
     </ul>
 
-    <h2>Experiment: does temporal reconstruction change model performance?</h2>
-    <p>The study rebuilds the suspect features two ways on 1.05M transactions: once over the full dataset, as in the original pipeline, and once with temporally reconstructed aggregates using prior-row windows with transaction-ID tie-breaking for applicable features. The same gradient-boosting model is trained on each, with an 80/20 time-based split, and scored on the later 20%.</p>
+    <h2>A controlled comparison on 1.05 million transactions</h2>
+    <p>I used the same gradient-boosting model and an 80/20 chronological split for both runs. One used full-history aggregates. The other rebuilt customer and merchant measures from prior records. The dataset mirror ends at 1,048,575 rows, so both runs use the same subset of the original 1.3 million simulated transactions.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Metric (held-out later period)</th><th class="num">Full-history features</th><th class="num">Temporal features</th></tr></thead>
@@ -76,32 +76,16 @@
         </tbody>
       </table>
     </div>
-    <p style="margin-top:14px">The result is mixed and small. ROC-AUC and precision and recall at the top 1% are slightly lower with temporal features, while average precision is slightly higher. One likely reason the merchant leak has little effect is density: the data has about 700 merchants with roughly 1,500 transactions each, so one row's own label barely moves its merchant's rate. That is a hypothesis; the study doesn't test it.</p>
+    <p style="margin-top:14px">At a fixed review budget of 1% of transactions, the temporal model identified 71.7% of fraud cases, compared with 73.9% using full-history features. Average precision improved slightly. I would use the temporal approach for further evaluation because it better reflects the information available at scoring time.</p>
 
-    <figure class="audit-results"><h2>What changed in the held-out period</h2><div class="audit-legend"><span><i></i>Full-history features</span><span><i></i>Temporal features</span></div><div class="audit-row"><strong>ROC-AUC</strong><div class="audit-bars"><div><span style="width:93.2%"></span><small>93.2%</small></div><div><span style="width:92.4%"></span><small>92.4%</small></div></div></div><div class="audit-row"><strong>Average precision</strong><div class="audit-bars"><div><span style="width:47.1%"></span><small>47.1%</small></div><div><span style="width:48%"></span><small>48.0%</small></div></div></div><div class="audit-row"><strong>Precision · top 1%</strong><div class="audit-bars"><div><span style="width:40.3%"></span><small>40.3%</small></div><div><span style="width:39.2%"></span><small>39.2%</small></div></div></div><div class="audit-row"><strong>Recall · top 1%</strong><div class="audit-bars"><div><span style="width:73.9%"></span><small>73.9%</small></div><div><span style="width:71.7%"></span><small>71.7%</small></div></div></div><figcaption>Metrics scaled to 0–100% for display. Improvements in feature validity matter even when predictive performance changes little; the observed effects are mixed. The experiment does not isolate each issue’s individual effect.</figcaption></figure><h2>Design decisions</h2>
-    <ul class="bullets">
-      <li><b>Features in dbt, model in Cortex.</b> Features are versioned SQL with tests, next to the data, and nothing is exported to train. The trade-off is limited tuning.</li>
-      <li><b>Time-based split.</b> Fraud patterns drift, and a random split lets the model learn from the future.</li>
-      <li><b>Fail-fast runner.</b> A failed dbt test, duplicate transaction IDs or an empty prediction table stops the run before anything reaches Slack.</li>
-      <li><b>High alert threshold.</b> Only scores of 0.9 and above are posted, favoring precision for a channel a person reads.</li>
-      <li><b>A study anyone can rerun.</b> The comparison runs on DuckDB with no accounts and reproduces the committed results exactly.</li>
-    </ul>
-
-    <h2>Limits</h2>
-    <ul class="bullets">
-      <li>The data is simulated, so fraud patterns may differ from real transactions.</li>
-      <li>The temporal rebuild assumes a fraud label is known as soon as the next transaction happens. Timestamp-based range windows also require additional same-timestamp checks for strict point-in-time correctness. In practice chargebacks take days or weeks, so a production merchant rate should use only labels old enough to have settled.</li>
-      <li>The Snowflake pipeline and the study differ in engine, model, features and split, so their numbers aren't directly comparable.</li>
-      <li>The corrected Snowflake SQL remains pending an authenticated warehouse rerun; the local DuckDB experiment is a separate validation.</li>
-    </ul>
-  </div>
+    <figure class="audit-results"><h2>What changed in the held-out period</h2><div class="audit-legend"><span><i></i>Full-history features</span><span><i></i>Temporal features</span></div><div class="audit-row"><strong>ROC-AUC</strong><div class="audit-bars"><div><span style="width:93.2%"></span><small>93.2%</small></div><div><span style="width:92.4%"></span><small>92.4%</small></div></div></div><div class="audit-row"><strong>Average precision</strong><div class="audit-bars"><div><span style="width:47.1%"></span><small>47.1%</small></div><div><span style="width:48%"></span><small>48.0%</small></div></div></div><div class="audit-row"><strong>Precision · top 1%</strong><div class="audit-bars"><div><span style="width:40.3%"></span><small>40.3%</small></div><div><span style="width:39.2%"></span><small>39.2%</small></div></div></div><div class="audit-row"><strong>Recall · top 1%</strong><div class="audit-bars"><div><span style="width:73.9%"></span><small>73.9%</small></div><div><span style="width:71.7%"></span><small>71.7%</small></div></div></div><figcaption>Metrics scaled to 0–100% for display. Improvements in feature validity matter even when predictive performance changes little; the observed effects are mixed. The experiment does not isolate each issue’s individual effect.</figcaption></figure><h2>What still affects the comparison</h2><p>The local DuckDB experiment assumes a fraud label is available by the next transaction. In practice, chargebacks can arrive weeks later. I would delay labels until settlement and check records that share a timestamp before using these features for live scoring.</p><p>The original Snowflake Cortex pipeline and this scikit-learn experiment use different models and splits. The table compares only the two local runs. The corrected Snowflake queries still need a warehouse rerun.</p><p><a href="https://github.com/Vignesh-Hariharan/fraud-detection-pipeline/tree/main/v2">Inspect the experiment and results →</a></p></div>
 
   <nav class="next" aria-label="More projects">
     <a href="../salesforce/">← Salesforce pipeline analytics</a>
     <a href="../../#projects">All projects →</a>
   </nav>
 </main>
-<script src="../../assets/site.js?v=career-evidence-1"></script>
-<script src="../../assets/analytics.js?v=1" defer></script>
+<footer class="career-footer wrap"><p>© 2026 Vignesh Hariharan · <a href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261219">Résumé</a> · <a href="../../#contact">Contact</a></p></footer><script src="../../assets/site.js?v=20261219-v4"></script>
+<script src="../../assets/analytics.js?v=20261219-v4" defer></script>
 </body>
 </html>

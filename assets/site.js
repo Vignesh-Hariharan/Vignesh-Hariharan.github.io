@@ -2,7 +2,7 @@
   var root = document.documentElement;
   var system = window.matchMedia('(prefers-color-scheme: dark)');
   var theme = 'system', layout = 'studio';
-  try { theme=localStorage.getItem('portfolio-theme-v2')||'system'; layout=localStorage.getItem('portfolio-layout-v2')||'studio'; } catch(e){}
+  try { theme=localStorage.getItem('portfolio-theme-v2')||'system';  } catch(e){}
   if(['system','light','dark'].indexOf(theme)<0)theme='system';
   if(['studio','editorial','minimal'].indexOf(layout)<0)layout='studio';
   function apply(){
@@ -10,16 +10,14 @@
     root.setAttribute('data-theme',effective);
     root.setAttribute('data-layout',layout);
     document.querySelectorAll('.theme-choice').forEach(function(s){s.value=theme;});
-    document.querySelectorAll('.layout-choice').forEach(function(s){s.value=layout;});
     var meta=document.querySelector('meta[name="theme-color"]');
     if(meta)meta.content=effective==='dark'?'#101a29':'#f8fafc';
     window.dispatchEvent(new Event('resize'));
   }
   function store(k,v){try{localStorage.setItem(k,v);}catch(e){}}
   document.querySelectorAll('.theme-choice').forEach(function(s){s.addEventListener('change',function(){theme=s.value;store('portfolio-theme-v2',theme);apply();});});
-  document.querySelectorAll('.layout-choice').forEach(function(s){s.addEventListener('change',function(){layout=s.value;store('portfolio-layout-v2',layout);apply();});});
   if(system.addEventListener)system.addEventListener('change',function(){if(theme==='system')apply();});else if(system.addListener)system.addListener(function(){if(theme==='system')apply();});
-  window.addEventListener('storage',function(e){if(e.key==='portfolio-theme-v2'||e.key==='portfolio-layout-v2'||e.key===null){try{theme=localStorage.getItem('portfolio-theme-v2')||'system';layout=localStorage.getItem('portfolio-layout-v2')||'studio';}catch(err){}if(['system','light','dark'].indexOf(theme)<0)theme='system';if(['studio','editorial','minimal'].indexOf(layout)<0)layout='studio';apply();}});
+  window.addEventListener('storage',function(e){if(e.key==='portfolio-theme-v2'||e.key===null){try{theme=localStorage.getItem('portfolio-theme-v2')||'system';}catch(err){}if(['system','light','dark'].indexOf(theme)<0)theme='system';if(['studio','editorial','minimal'].indexOf(layout)<0)layout='studio';apply();}});
   document.querySelectorAll('.nav').forEach(function(nav){
     var menu=nav.querySelector('.nav-menu'), appearance=nav.querySelector('.appearance');
     if(!menu)return;
@@ -97,7 +95,7 @@
     var target = null;
     items.forEach(function (it) { if (it.id === id) { set(it, true); target = it; } });
     if (target && scroll) {
-      setTimeout(function () { target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }, reduce ? 0 : 60);
+      setTimeout(function () { target.scrollIntoView({ behavior: 'instant', block: 'start' }); }, 0);
     }
   }
   items.forEach(function (it) {
@@ -105,7 +103,7 @@
     it.querySelector('.xp-head').addEventListener('click', function () {
       var wasOpen = it.classList.contains('open');
       set(it, !wasOpen);
-      if (!wasOpen) history.replaceState(null, '', '#' + it.id);
+      history.replaceState(null, '', wasOpen ? '#experience' : '#' + it.id);
     });
   });
   document.querySelectorAll('[data-open]').forEach(function (a) {
@@ -125,87 +123,41 @@
   fromHash();
 })();
 
-/* Motion layer: page reveals, section dots, reading progress. */
-(function () {
-  var root = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* reading progress */
-  var bar = document.querySelector('.read-progress');
-  function progress() {
-    if (!bar) return;
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
-  }
-
-  /* pages: each top-level section rises into place as it enters */
-  var pages = [].slice.call(document.querySelectorAll('main > section, body > footer.foot-cta'));
-  pages.forEach(function (p, i) { p.classList.add('page'); if (i === 0) p.style.setProperty('--p', 1); });
-  function reveal() {
-    if (reduce) return;
-    var vh = window.innerHeight;
-    pages.forEach(function (p, i) {
-      if (i === 0) return;
-      var top = p.getBoundingClientRect().top;
-      var t = Math.max(0, Math.min(1, (vh - top) / (vh * 0.38)));
-      p.style.setProperty('--p', t.toFixed(3));
-    });
-  }
-
-  /* section dots */
-  var dots = [].slice.call(document.querySelectorAll('.page-dots a'));
-  function spy() {
-    if (!dots.length) return;
-    var mid = window.innerHeight * 0.4, current = 'top';
-    dots.forEach(function (d) {
-      var id = d.getAttribute('data-dot');
-      var el = id === 'top' ? document.querySelector('.hero') : document.getElementById(id);
-      if (el && el.getBoundingClientRect().top <= mid) current = id;
-    });
-    dots.forEach(function (d) { d.classList.toggle('on', d.getAttribute('data-dot') === current); });
-  }
-
-  var ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { progress(); reveal(); spy(); ticking = false; });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  onScroll();
-
-  /* case-note sections and lifecycle graphic fade in once */
-  var once = [].slice.call(document.querySelectorAll('.note-sec, .lifecycle, .case-index-link, .case-viz, .xp-item'));
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -5% 0px' });
-    once.forEach(function (el) { el.classList.add('will-in'); io.observe(el); });
-  }
-
-  /* once someone opens a panel, stop the toggles glowing */
-  document.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('.xp-head, [data-open]')) root.classList.add('xp-seen');
-  });
-
-
-})();
-
 /* Standalone synthetic example; no network, credentials or company data. */
 (function(){
  var out=document.getElementById('report-demo-output'),chart=document.getElementById('report-demo-chart');
  if(!out||!chart)return;
- var source=[{id:'A01',channel:'Display',spend:120,impressions:12000},{id:'A02',channel:'Video',spend:180,impressions:9000},{id:'A03',channel:'Display',spend:80,impressions:8000},{id:'A04',channel:'Native',spend:100,impressions:10000}];
- function total(rows,key){return rows.reduce(function(s,r){return s+r[key];},0);}
- document.querySelectorAll('[data-report-mode]').forEach(function(btn){btn.addEventListener('click',function(){
-  var rows=source.slice();if(btn.dataset.reportMode==='duplicate')rows.push(source[0]);
-  var spend=total(rows,'spend'),impressions=total(rows,'impressions'),unique=new Set(rows.map(function(x){return x.id;})).size;
-  var passed=unique===rows.length&&rows.length===source.length&&spend===total(source,'spend')&&impressions===total(source,'impressions');
-  out.dataset.state=passed?'passed':'failed';
-  out.innerHTML='';var label=document.createElement('strong'),detail=document.createElement('p');label.textContent=passed?'Validation passed — report available':'Validation failed — report withheld';detail.textContent=passed?'4 unique records · $480 spend · 39,000 impressions. Source and extract reconcile.':(rows.length-unique)+' duplicate key · $'+spend+' spend · '+impressions.toLocaleString('en-US')+' impressions. Investigate A01 before delivery.';out.append(label,detail);
-  chart.innerHTML='';chart.hidden=!passed;if(!passed)return;
-  var sums={};rows.forEach(function(x){sums[x.channel]=(sums[x.channel]||0)+x.spend;});
-  Object.keys(sums).forEach(function(k){var row=document.createElement('div'),name=document.createElement('span'),track=document.createElement('span'),bar=document.createElement('span'),amount=document.createElement('strong');name.textContent=k;track.className='demo-track';bar.className='demo-fill';bar.style.width=(sums[k]/spend*100)+'%';amount.textContent='$'+sums[k];track.append(bar);row.append(name,track,amount);chart.append(row);});
- });});
+ const source=[{id:'A01',channel:'Display',spend:120,impressions:12000},{id:'A02',channel:'Video',spend:180,impressions:9000},{id:'A03',channel:'Display',spend:80,impressions:8000},{id:'A04',channel:'Native',spend:100,impressions:10000}];
+ const total=(rows,key)=>rows.reduce((sum,r)=>sum+r[key],0);
+ const base=total(source,'spend');
+ const buttons=document.querySelectorAll('[data-report-mode]');
+ const money=value=>value.toLocaleString('en-US',{style:'currency',currency:'USD'});
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+   const mode=btn.dataset.reportMode;
+   const rows=source.map(row=>({...row}));
+   if(mode==='duplicate') rows.push(rows[0]);
+   if(mode==='major'||mode==='minor') rows[1].spend+=base*(mode==='major' ? .04 : .02);
+   const spend=total(rows,'spend'), impressions=total(rows,'impressions');
+   const duplicate=new Set(rows.map(r=>r.id)).size!==rows.length;
+   const variance=Math.abs(spend-base)/base;
+   const pass=!duplicate&&rows.length===source.length&&impressions===total(source,'impressions')&&variance<=.03;
+   out.dataset.state=pass?'passed':'failed';
+   const label=document.createElement('strong'),detail=document.createElement('p');
+   label.textContent=pass?'Validation passed — report available':'Validation failed — report withheld';
+   const reason=duplicate?'Duplicate key A01. Check the source join.':variance>.03?'Spend variance exceeds 3%. Investigate the video record.':variance?'Within the 3% spend tolerance.':'All records match the source.';
+   detail.textContent=money(spend)+' spend · '+impressions.toLocaleString('en-US')+' impressions · '+Math.round(variance*100)+'% spend variance. '+reason;
+   out.replaceChildren(label,detail);
+   chart.replaceChildren();
+   chart.hidden=!pass;
+   if(!pass)return;
+   const sums={};
+   rows.forEach(x=>sums[x.channel]=(sums[x.channel]||0)+x.spend);
+   for(const [channel,value] of Object.entries(sums)){
+     const row=document.createElement('div'),name=document.createElement('span'),track=document.createElement('span'),bar=document.createElement('span'),amount=document.createElement('strong');
+     name.textContent=channel;track.className='demo-track';bar.className='demo-fill';
+     bar.style.width=value/spend*100+'%';amount.textContent=money(value);
+     track.append(bar);row.append(name,track,amount);chart.append(row);
+   }
+ }));
 })();

@@ -4,39 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multi-touch attribution | Vignesh Hariharan</title>
-<meta name="description" content="Case study: the same 277 synthetic purchases scored under four attribution models in Snowflake and dbt, with a DuckDB parity check in CI and a Tableau Public dashboard.">
+<meta name="description" content="The same 277 purchases generated $38,492 in revenue under every model. Changing the rule moved paid media’s share from 0% under last-touch to 30% under position-based and 54% under first-touch.">
 <link rel="canonical" href="https://vignesh-hariharan.github.io/projects/attribution/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vignesh-hariharan.github.io/projects/attribution/">
 <meta property="og:title" content="Multi-touch attribution | Vignesh Hariharan">
-<meta property="og:description" content="How much does the attribution rule change which channels get credit? Four models, one set of purchases.">
-<meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og.png?v=3">
+<meta property="og:description" content="The same 277 purchases generated $38,492 in revenue under every model. Changing the rule moved paid media’s share from 0% under last-touch to 30% under position-based and 54% under first-touch.">
+<meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og.png?v=20261219">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Schibsted+Grotesk:wght@500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="../../assets/site.css?v=career-evidence-2">
-<script>(function(){var r=document.documentElement,t='system',l='studio';try{t=localStorage.getItem('portfolio-theme-v2')||'system';l=localStorage.getItem('portfolio-layout-v2')||'studio';}catch(e){}if(['system','light','dark'].indexOf(t)<0)t='system';if(['studio','editorial','minimal'].indexOf(l)<0)l='studio';r.setAttribute('data-theme',t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t);r.setAttribute('data-layout',l);})();</script>
-<link rel="stylesheet" href="../../assets/analytics.css?v=1">
+<link rel="stylesheet" href="../../assets/site.css?v=20261219-v4">
+<script>(function(){var r=document.documentElement,t='system',l='studio';try{t=localStorage.getItem('portfolio-theme-v2')||'system';}catch(e){}if(['system','light','dark'].indexOf(t)<0)t='system';if(['studio','editorial','minimal'].indexOf(l)<0)l='studio';r.setAttribute('data-theme',t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t);r.setAttribute('data-layout',l);})();</script>
+<link rel="stylesheet" href="../../assets/analytics.css?v=20261219-v4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="../../">Vignesh Hariharan</a>
-    <nav class="nav" aria-label="Primary"><div class="nav-links" id="primary-links"><a href="../../#experience">Experience</a><a href="../../#professional-work">Case studies</a><a href="../../#projects">Projects</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></div><a class="btn solid nav-resume" href="../../assets/Vignesh-Hariharan-Resume.pdf">Résumé <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><details class="appearance"><summary aria-label="Appearance settings" title="Appearance settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="var(--card)"/><circle cx="15" cy="17" r="3" fill="var(--card)"/></svg></summary><div class="appearance-panel"><label>Theme<select class="theme-choice" aria-label="Colour theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Layout<select class="layout-choice" aria-label="Page layout"><option value="studio">Studio — balanced</option><option value="editorial">Editorial — structured</option><option value="minimal">Minimal — focused</option></select></label></div></details><button class="nav-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-links"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></nav>
+    <nav class="nav" aria-label="Primary"><div class="nav-links" id="primary-links"><a href="../../#experience">Experience</a><a href="../../#professional-work">Case studies</a><a href="../../#projects">Projects</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></div><a class="btn solid nav-resume" href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261219">Résumé <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><details class="appearance"><summary aria-label="Appearance settings" title="Appearance settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"></path><circle cx="9" cy="7" r="3" fill="var(--card)"></circle><circle cx="15" cy="17" r="3" fill="var(--card)"></circle></svg></summary><div class="appearance-panel"><label>Theme<select class="theme-choice" aria-label="Colour theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></details><button class="nav-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-links"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button></nav>
   </div>
 </header>
 
 <main id="main" class="wrap">
-<div class="read-progress" aria-hidden="true"></div>
+
   <p class="crumb"><a href="../../#projects">← All projects</a></p>
 
   <div class="case-head">
     <span class="tag">Marketing measurement</span>
     <h1>Multi-touch attribution</h1>
-    <p class="lede">How much does the attribution rule change which channels get credit, when the purchases themselves don't change?</p>
+    <p class="lede">The same 277 purchases generated $38,492 in revenue under every model. Changing the rule moved paid media’s share from 0% under last-touch to 30% under position-based and 54% under first-touch.</p>
   </div>
 
   <dl class="facts">
@@ -48,15 +48,15 @@
 
   <figure class="fig">
     <a href="../../assets/img/attribution-dashboard.jpg"><img src="../../assets/img/attribution-dashboard.jpg" alt="Tableau dashboard: 277 purchases, $38,492 revenue, and revenue by channel under last-touch and position-based attribution" width="1024" height="682"></a>
-    <figcaption>Tableau Public dashboard, last-touch vs position-based credit by channel. The $0 paid-media last-touch result applies to this seeded run, rather than every possible simulated event history.</figcaption>
+    <figcaption>The Tableau dashboard compares last-touch ($0 for paid media) with position-based credit ($11,600). Try all four rules below.</figcaption>
   </figure>
 
   <div class="prose">
-    <h2>The question</h2>
-    <p>Rule-based attribution decides how much credit each channel gets for a sale. Teams often pick a rule once and then read its output as if it measured channel value. I wanted to show how far the answer moves when only the rule changes.</p>
+    <h2>Would I move budget on this evidence?</h2>
+    <p>I’d use the difference to decide which channels to test. In this simulation, ads have no effect on the probability of buying, yet first-touch assigns them $20,603. An experiment with a holdout group would help determine how much revenue depends on the ads.</p>
 
-    <h2>Result</h2>
-    <p>277 purchases, $38,491.99 in revenue. 162 of them (58.5%) had at least one viewable paid impression in the 30 days before checkout.</p>
+    <h2>Compare the rules</h2>
+    <p>Of 277 purchases, 162 (58.5%) followed a viewable paid impression within 30 days. In this run, every checkout had a site visit as its last touch.</p>
     <div class="try">
       <p class="label">Pick an attribution rule</p>
       <p class="note">Same 277 purchases and $38,492 revenue under every rule</p>
@@ -86,10 +86,10 @@
       </table>
     </div>
     </noscript>
-    <p style="margin-top:14px">Moving from last-touch to position-based takes $4,568 from direct and gives $4,118 to prospecting video. In this run no impression landed inside a purchase session, so the last touch before every purchase was a site visit and last-touch gave paid media nothing.</p>
+    <p style="margin-top:14px">Switching to position-based attribution reduces credit for direct visits by $4,568 and adds $4,118 to prospecting video. The rules change the allocation while the purchase total stays fixed.</p>
 
     <h2>The four models</h2>
-    <p>All four are computed in one dbt model at conversion x touchpoint grain. The example below is a four-touch path ending in a purchase.</p>
+    <p>Each model distributes the value of an order among the touchpoints on its path. Here is how a four-touch journey looks under each rule.</p>
   </div>
   <div class="models">
     <figure><img src="../../assets/img/model-first-touch.svg" alt="First-touch: 100% to the first touch" width="420" height="250" loading="lazy"><figcaption>First-touch</figcaption></figure>
@@ -105,37 +105,14 @@
     <a href="../../assets/img/attribution-architecture.svg"><img src="../../assets/img/attribution-architecture.svg" alt="Architecture: Python generators, Snowflake load, dbt staging, intermediate and marts on Snowflake or DuckDB, CSV export, Tableau Public" width="1400" height="760" loading="lazy"></a>
   </figure>
 
-  <div class="prose">
-    <h2>Design decisions</h2>
-    <ul class="bullets">
-      <li><b>Synthetic, seeded data.</b> Generating consistent user-level site and ad histories from a fixed seed makes every number reproducible and lets the limits be stated exactly. The cost is that results describe the method, not a market.</li>
-      <li><b>Raw lands as text; typing happens in staging.</b> The loader copies files and reconciles row counts, so a bad value surfaces in dbt instead of breaking the load.</li>
-      <li><b>Two grains, kept apart.</b> The touch-level fact repeats revenue on every touch, so revenue figures come only from the one-row-per-purchase fact.</li>
-      <li><b>One dbt project, two engines.</b> CI builds the same models on DuckDB without warehouse credentials and checks the marts against the committed Snowflake exports: revenue within a cent, counts exactly.</li>
-      <li><b>Versioned extracts for the dashboard.</b> Tableau Public can't connect to Snowflake, so the three reporting marts are committed as CSVs and any change in the numbers shows up in a diff.</li>
-    </ul>
-
-    <h2>What I found and fixed</h2>
-    <ul class="bullets">
-      <li><b>A revenue total of $110K that should have been $38.5K.</b> An early version of the dashboard summed revenue from the touch-level table, where revenue repeats on every touch. Splitting the purchase-level fact out fixed it, and a dbt test checks that each model's credit sums to purchase revenue.</li>
-      <li><b>An overstated guarantee.</b> The first write-up said last-touch could never credit paid media. Retargeting runs until the first purchase, so an impression could in principle land inside the purchase session. The docs now describe $0 as this run's result.</li>
-      <li><b>A looser check than documented.</b> The export comparison applied a relative tolerance on top of the one-cent limit. It now uses absolute tolerances only.</li>
-    </ul>
-
-    <h2>Limits</h2>
-    <ul class="bullets">
-      <li>Ads have no causal effect in the generator, so this shows how each rule splits credit, not what media caused. That needs a holdout or geo test.</li>
-      <li>Clicks don't create sessions, so paid media only appears as view-through.</li>
-      <li>One device per user and no seasonality across a window that includes Black Friday.</li>
-    </ul>
-  </div>
+  <div class="prose"><h2>Why the dashboard showed $110K instead of $38.5K</h2><p>My first dashboard summed order value on every row of a touchpoint table. A purchase with three touches contributed its full value three times. That pushed revenue to about $110,000 when the orders actually totalled $38,491.99.</p><p>I separated the purchase table from the attribution table and added dbt tests to check that each model allocates exactly the purchase value. The Tableau revenue KPI now reads one row per order.</p><h2>Reproducing the analysis</h2><p>A fixed seed generates synthetic ad impressions and site events. The same dbt models run on Snowflake and DuckDB. Continuous integration checks the local outputs against committed Snowflake extracts, matching counts exactly and revenue within a cent.</p><p>The simulation uses a single device per user and models ad exposure through impressions. Clicks do not start sessions, which limits what the comparison says about paid traffic.</p><p><a href="https://github.com/Vignesh-Hariharan/multi-touch-attribution#tests">Review the reconciliation tests →</a></p></div>
 
   <nav class="next" aria-label="More projects">
     <a href="../../#projects">← All projects</a>
     <a href="../salesforce/">Next: Salesforce pipeline analytics →</a>
   </nav>
 </main>
-<script src="../../assets/site.js?v=career-evidence-1"></script>
-<script src="../../assets/analytics.js?v=1" defer></script>
+<footer class="career-footer wrap"><p>© 2026 Vignesh Hariharan · <a href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261219">Résumé</a> · <a href="../../#contact">Contact</a></p></footer><script src="../../assets/site.js?v=20261219-v4"></script>
+<script src="../../assets/analytics.js?v=20261219-v4" defer></script>
 </body>
 </html>
