@@ -125,11 +125,10 @@
   fromHash();
 })();
 
-/* Motion layer: custom cursor, page reveals, section dots, reading progress. */
+/* Motion layer: page reveals, section dots, reading progress. */
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* reading progress */
   var bar = document.querySelector('.read-progress');
@@ -190,31 +189,7 @@
     if (e.target.closest && e.target.closest('.xp-head, [data-open]')) root.classList.add('xp-seen');
   });
 
-  /* custom cursor: a dot that tracks the pointer and a ring that follows and grows over links */
-  if (!fine || reduce) return;
-  var dot = document.createElement('div'), ring = document.createElement('div');
-  dot.className = 'cur-dot'; ring.className = 'cur-ring';
-  document.body.appendChild(ring); document.body.appendChild(dot);
-  root.classList.add('has-cursor');
-  var x = -100, y = -100, rx = -100, ry = -100;
-  window.addEventListener('mousemove', function (e) {
-    x = e.clientX; y = e.clientY;
-    dot.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-    root.classList.add('cur-live');
-  }, { passive: true });
-  document.addEventListener('mouseleave', function () { root.classList.remove('cur-live'); });
-  document.addEventListener('mouseover', function (e) {
-    var t = e.target.closest ? e.target.closest('a, button, summary, [data-open], .xp-head, .case-index-link, label, input, select, textarea') : null;
-    root.classList.toggle('cur-hover', !!t);
-    root.classList.toggle('cur-text', !!(t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)));
-  });
-  window.addEventListener('mousedown', function () { root.classList.add('cur-down'); });
-  window.addEventListener('mouseup', function () { root.classList.remove('cur-down'); });
-  (function loop() {
-    rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
-    ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
-    requestAnimationFrame(loop);
-  })();
+
 })();
 
 /* Standalone synthetic example; no network, credentials or company data. */
