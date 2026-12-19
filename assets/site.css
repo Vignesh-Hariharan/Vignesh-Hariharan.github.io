@@ -727,18 +727,6 @@ ol.steps li::before{content:counter(step);position:absolute;left:0;top:-2px;widt
 .skill-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .skill-chips span{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--ink);background:var(--card)}
 
-/* custom cursor */
-.has-cursor,.has-cursor *{cursor:none!important}
-.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;opacity:0;transition:opacity .2s}
-.cur-live .cur-dot,.cur-live .cur-ring{opacity:1}
-.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--accent)}
-.cur-ring{width:34px;height:34px;margin:-17px 0 0 -17px}
-.cur-ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--accent);opacity:.55;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s,opacity .25s}
-.cur-hover .cur-ring::before{transform:scale(1.6);background:rgba(57,79,196,.10);opacity:.9}
-.cur-down .cur-ring::before{transform:scale(.8)}
-.cur-text .cur-ring::before{transform:scale(.6)}
-.cur-hover .cur-dot{transform-origin:center}
-
 @media(prefers-reduced-motion:reduce){
   .page{clip-path:none!important}.page > .wrap{opacity:1!important;transform:none!important}
   .will-in{opacity:1;transform:none}.lc-line{animation:none}
@@ -746,7 +734,7 @@ ol.steps li::before{content:counter(step);position:absolute;left:0;top:-2px;widt
 }
 @media(max-width:760px){.page{min-height:auto}.hero.page{min-height:auto}html{scroll-snap-type:none}}
 
-/* Recruiter-first refinements. Existing page/cursor/scroll motion is intentionally retained. */
+/* Recruiter-first refinements. Existing page/scroll motion is intentionally retained. */
 .current-assignment{font-size:13px;color:var(--current-ink);margin:4px 0 10px}
 .employer-item .brand-lockup{height:auto;min-height:32px}
 .xp-preview{padding:0 14px 20px 248px}
