@@ -1,35 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+      <path d="M0,0 L10,5 L0,10 z" fill="#596d73"/>
     </marker>
     <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#cf222e"/>
     </marker>
     <style>
-      .panel { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1; }
-      .panel-title { font-size: 13.5px; font-weight: 700; fill: #57606a; letter-spacing: 0.06em; }
-      .lane-title { font-size: 13px; font-weight: 700; fill: #1f2328; letter-spacing: 0.06em; }
-      .box { fill: #ffffff; stroke: #57606a; stroke-width: 1.2; }
-      .ext { fill: #ddf4ff; stroke: #54aeff; stroke-width: 1.2; }
-      .wh { fill: #eef6ff; stroke: #54aeff; stroke-width: 1.2; }
+      .panel { fill: #f7f9f8; stroke: #d9e4e2; stroke-width: 1; }
+      .panel-title { font-size: 13.5px; font-weight: 700; fill: #596d73; letter-spacing: 0.06em; }
+      .lane-title { font-size: 13px; font-weight: 700; fill: #142b32; letter-spacing: 0.06em; }
+      .box { fill: #ffffff; stroke: #596d73; stroke-width: 1.2; }
+      .ext { fill: #e1f2ee; stroke: #3fa99b; stroke-width: 1.2; }
+      .wh { fill: #eef7f5; stroke: #3fa99b; stroke-width: 1.2; }
       .leak { fill: #fff1e5; stroke: #fb8f44; stroke-width: 1.2; }
       .pit { fill: #dafbe1; stroke: #4ac26b; stroke-width: 1.2; }
       .fail { fill: #ffebe9; stroke: #ff8182; stroke-width: 1.2; }
-      .h { font-size: 15.5px; font-weight: 700; fill: #1f2328; }
-      .t { font-size: 13.5px; fill: #57606a; }
-      .code { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2328; }
-      .line { stroke: #57606a; stroke-width: 1.4; fill: none; }
+      .h { font-size: 15.5px; font-weight: 700; fill: #142b32; }
+      .t { font-size: 13.5px; fill: #596d73; }
+      .code { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; fill: #142b32; }
+      .line { stroke: #596d73; stroke-width: 1.4; fill: none; }
       .line-red { stroke: #cf222e; stroke-width: 1.4; fill: none; stroke-dasharray: 6 4; }
-      .step { fill: #0969da; }
+      .step { fill: #006e65; }
       .step-t { font-size: 11px; font-weight: 700; fill: #ffffff; }
-      .lbl { font-size: 12.5px; fill: #57606a; font-style: italic; }
+      .lbl { font-size: 12.5px; fill: #596d73; font-style: italic; }
     </style>
   </defs>
 
   <rect x="0" y="0" width="1400" height="780" rx="14" fill="#ffffff"/>
 
-  <text x="32" y="44" font-size="20" font-weight="700" fill="#1f2328">Fraud detection: architecture and the leakage study</text>
+  <text x="32" y="44" font-size="20" font-weight="700" fill="#142b32">Fraud detection: architecture and the leakage study</text>
   <text x="32" y="66" class="t">V1: Snowflake Cortex ML scoring and Slack alerting · V2: point-in-time feature rebuild and leakage measurement</text>
   <g transform="translate(830,82)">
     <rect x="0" y="0" width="16" height="12" rx="3" class="box"/><text x="22" y="10" class="t">pipeline code</text>
