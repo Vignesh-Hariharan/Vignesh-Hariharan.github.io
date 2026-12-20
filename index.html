@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Martian+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261220">
+<link rel="stylesheet" href="assets/site.css?v=20261220c">
 <script>(function(){var r=document.documentElement,t='system',l='studio';try{t=localStorage.getItem('portfolio-theme-v2')||'system';}catch(e){}if(['system','light','dark'].indexOf(t)<0)t='system';if(['studio','editorial','minimal'].indexOf(l)<0)l='studio';r.setAttribute('data-theme',t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t);r.setAttribute('data-layout',l);})();</script>
 <script type="application/ld+json">
 {
@@ -114,28 +114,28 @@
     </div>
     <div class="grid">
 
-      <article class="card feature-card"><a class="thumb tableau-thumb" href="projects/commerce/" aria-label="Explore e-commerce marketplace case study"><span class="visual-caption">Power BI report · Real marketplace orders</span><img src="assets/img/commerce-customers.webp" alt="Power BI report comparing late and on-time orders by fulfillment stage and review score" width="2000" height="1139" loading="eager"><span class="visual-arrow" aria-hidden="true">→</span></a><div class="card-content"><p class="cat">Commerce analytics · Power BI</p>
+      <article class="card feature-card"><a class="thumb tableau-thumb" href="projects/commerce/" aria-label="Explore e-commerce marketplace case study"><span class="visual-caption">Power BI report · Real marketplace orders</span><img class="morph-commerce" src="assets/img/commerce-customers.webp" alt="Power BI report comparing late and on-time orders by fulfillment stage and review score" width="2000" height="1139" loading="eager"><span class="visual-arrow" aria-hidden="true">→</span></a><div class="card-content"><p class="cat">Commerce analytics · Power BI</p>
         <h3><a href="projects/commerce/">E-commerce marketplace performance</a></h3>
         <p>Where do late orders lose their time? I modeled 96,478 delivered orders in dbt and built a four-page Power BI report. Most of the delay is in transit, not with the seller.</p>
         <p class="result">53.8% vs. 6.6%<span>One-star reviews · late vs. on-time orders</span></p>
         <p class="stack">Power BI · DAX · dbt · DuckDB · SQL</p>
         <div class="links"><a href="projects/commerce/">Case study →</a><a href="https://github.com/Vignesh-Hariharan/ecommerce-analytics-platform" target="_blank" rel="noopener">Code ↗</a></div></div></article>
 
-      <article class="card feature-card"><a class="thumb tableau-thumb" href="projects/attribution/" aria-label="Explore attribution case study"><span class="visual-caption">Tableau dashboard · Synthetic data</span><img src="assets/img/attribution-dashboard.jpg" alt="Tableau dashboard comparing revenue by channel under last-touch and position-based attribution" width="1024" height="682" loading="lazy"><span class="visual-arrow" aria-hidden="true">→</span></a><div class="card-content"><p class="cat">Marketing measurement · Tableau</p>
+      <article class="card feature-card"><a class="thumb tableau-thumb" href="projects/attribution/" aria-label="Explore attribution case study"><span class="visual-caption">Tableau dashboard · Synthetic data</span><img class="morph-attribution" src="assets/img/attribution-dashboard.jpg" alt="Tableau dashboard comparing revenue by channel under last-touch and position-based attribution" width="1024" height="682" loading="lazy"><span class="visual-arrow" aria-hidden="true">→</span></a><div class="card-content"><p class="cat">Marketing measurement · Tableau</p>
         <h3><a href="projects/attribution/">Multi-touch attribution</a></h3>
         <p>How much credit should paid media receive for 277 synthetic purchases? I compared four attribution rules and reconciled every dollar back to the same orders.</p>
         <p class="result">$0 → $11.6K<span>Paid-media credit in Tableau · last-touch vs. position-based</span></p>
         <p class="stack">Python · Snowflake · dbt · DuckDB · Tableau</p>
         <div class="links"><a href="projects/attribution/">Case study →</a><a href="https://public.tableau.com/views/Multi-TouchAttributionAnalysis/Multi-TouchAttributionAnalysis" target="_blank" rel="noopener">Dashboard ↗</a><a href="https://github.com/Vignesh-Hariharan/multi-touch-attribution" target="_blank" rel="noopener">Code ↗</a></div></div></article>
 
-      <article class="card workflow-card"><a class="thumb workflow-thumb repository-architecture" href="projects/salesforce/" aria-label="Explore salesforce case study"><span class="visual-caption">Pipeline architecture</span><img src="assets/img/salesforce-architecture.svg?v=2" alt="Salesforce opportunity analytics architecture: request intake, Kestra orchestration, Python extraction and Snowflake/dbt transformation, report delivery and failure handling" width="1400" height="800" loading="lazy"><span class="visual-arrow" aria-hidden="true">→</span></a><div class="card-content"><p class="cat">Sales analytics · Automation</p>
+      <article class="card workflow-card"><a class="thumb workflow-thumb repository-architecture" href="projects/salesforce/" aria-label="Explore salesforce case study"><span class="visual-caption">Pipeline architecture</span><img class="morph-salesforce" src="assets/img/salesforce-architecture.svg?v=2" alt="Salesforce opportunity analytics architecture: request intake, Kestra orchestration, Python extraction and Snowflake/dbt transformation, report delivery and failure handling" width="1400" height="800" loading="lazy"><span class="visual-arrow" aria-hidden="true">→</span></a><div class="card-content"><p class="cat">Sales analytics · Automation</p>
         <h3><a href="projects/salesforce/">Salesforce pipeline analytics</a></h3>
         <p>I built a proof of concept that turns tagged Asana requests into Salesforce reports for Slack. The analysis covers stage progression, sales performance and weighted pipeline.</p>
         <p class="result">3 reporting workflows<span>Sample Salesforce data · Kestra, dbt and Snowflake</span></p>
         <p class="stack">Kestra · Python · Salesforce API · Snowflake · dbt</p>
         <div class="links"><a href="projects/salesforce/">Case study →</a><a href="https://github.com/Vignesh-Hariharan/salesforce-analytics-pipeline#demo" target="_blank" rel="noopener">Demo ↗</a><a href="https://github.com/Vignesh-Hariharan/salesforce-analytics-pipeline" target="_blank" rel="noopener">Code ↗</a></div></div></article>
 
-      <article class="card research-card"><a class="thumb fraud-thumb repository-architecture" href="projects/fraud/" aria-label="Explore fraud case study"><span class="visual-caption">Pipeline architecture</span><img src="assets/img/fraud-architecture.svg?v=2" alt="Fraud detection project architecture: Snowflake scoring pipeline and separate DuckDB temporal-feature evaluation experiment" width="1400" height="780" loading="lazy"><span class="visual-arrow" aria-hidden="true">→</span></a><div class="card-content"><p class="cat">Model validation · Machine learning</p>
+      <article class="card research-card"><a class="thumb fraud-thumb repository-architecture" href="projects/fraud/" aria-label="Explore fraud case study"><span class="visual-caption">Pipeline architecture</span><img class="morph-fraud" src="assets/img/fraud-architecture.svg?v=2" alt="Fraud detection project architecture: Snowflake scoring pipeline and separate DuckDB temporal-feature evaluation experiment" width="1400" height="780" loading="lazy"><span class="visual-arrow" aria-hidden="true">→</span></a><div class="card-content"><p class="cat">Model validation · Machine learning</p>
         <h3><a href="projects/fraud/">Fraud detection and model validation</a></h3>
         <p>I rebuilt customer and merchant features using prior transactions to test how much future information affected fraud scores.</p>
         <p class="result">1.05M transactions<span>Simulated card activity · time-based evaluation</span></p>
@@ -195,7 +195,7 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=20261219-v8"></script>
+<script src="assets/site.js?v=20261220c"></script>
 <script src="assets/analytics.js?v=20261220b" defer></script>
 </body>
 </html>
