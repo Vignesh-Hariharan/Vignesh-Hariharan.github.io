@@ -4,7 +4,7 @@
 var ID='G-Y94KTLZ9HV',KEY='portfolio-analytics-v1',DISABLE='ga-disable-'+ID;
 var blocked=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||window.doNotTrack==='1';
 var enabled=false,loaded=false,observer=null,seen=new Set(),choice=null;
-var paths=['/','/projects/attribution/','/projects/salesforce/','/projects/fraud/','/work/retailer-launches/','/work/reporting-automation/','/work/campaign-measurement/','/work/brand-lift/','/work/operational-bi/','/work/catalog-automation/','/work/defect-prevention/'];
+var paths=['/','/projects/commerce/','/projects/attribution/','/projects/salesforce/','/projects/fraud/','/work/retailer-launches/','/work/reporting-automation/','/work/campaign-measurement/','/work/brand-lift/','/work/operational-bi/','/work/catalog-automation/','/work/defect-prevention/'];
 var raw=location.pathname.replace(/index\.html$/,'');
 if(raw!=='/'&&!raw.endsWith('/'))raw+='/';
 var path=paths.includes(raw)?raw:'/404.html';

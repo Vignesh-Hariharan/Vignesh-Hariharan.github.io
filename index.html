@@ -31,7 +31,7 @@
   "email": "mailto:vignesh.h.haran@gmail.com",
   "address": { "@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA" },
   "sameAs": ["https://www.linkedin.com/in/h-vignesh/", "https://github.com/Vignesh-Hariharan"],
-  "knowsAbout": ["SQL", "Python", "Snowflake", "dbt", "Tableau", "Business intelligence", "Marketing attribution", "Data modeling"]
+  "knowsAbout": ["SQL", "Python", "Snowflake", "dbt", "Tableau", "Power BI", "Business intelligence", "Marketing attribution", "Data modeling"]
 }
 </script>
 <link rel="stylesheet" href="assets/analytics.css?v=20261220">
@@ -114,7 +114,14 @@
     </div>
     <div class="grid">
 
-      <article class="card feature-card"><a class="thumb tableau-thumb" href="projects/attribution/" aria-label="Explore attribution case study"><span class="visual-caption">Tableau dashboard · Synthetic data</span><img src="assets/img/attribution-dashboard.jpg" alt="Tableau dashboard comparing revenue by channel under last-touch and position-based attribution" width="1024" height="682" loading="eager"><span class="visual-arrow" aria-hidden="true">→</span></a><div class="card-content"><p class="cat">Marketing measurement · Tableau</p>
+      <article class="card feature-card"><a class="thumb tableau-thumb" href="projects/commerce/" aria-label="Explore e-commerce marketplace case study"><span class="visual-caption">Power BI report · Real marketplace orders</span><img src="assets/img/commerce-customers.webp" alt="Power BI report comparing late and on-time orders by fulfillment stage and review score" width="2000" height="1139" loading="eager"><span class="visual-arrow" aria-hidden="true">→</span></a><div class="card-content"><p class="cat">Commerce analytics · Power BI</p>
+        <h3><a href="projects/commerce/">E-commerce marketplace performance</a></h3>
+        <p>Where do late orders lose their time? I modeled 96,478 delivered orders in dbt and built a four-page Power BI report. Most of the delay is in transit, not with the seller.</p>
+        <p class="result">53.8% vs. 6.6%<span>One-star reviews · late vs. on-time orders</span></p>
+        <p class="stack">Power BI · DAX · dbt · DuckDB · SQL</p>
+        <div class="links"><a href="projects/commerce/">Case study →</a><a href="https://github.com/Vignesh-Hariharan/ecommerce-analytics-platform" target="_blank" rel="noopener">Code ↗</a></div></div></article>
+
+      <article class="card feature-card"><a class="thumb tableau-thumb" href="projects/attribution/" aria-label="Explore attribution case study"><span class="visual-caption">Tableau dashboard · Synthetic data</span><img src="assets/img/attribution-dashboard.jpg" alt="Tableau dashboard comparing revenue by channel under last-touch and position-based attribution" width="1024" height="682" loading="lazy"><span class="visual-arrow" aria-hidden="true">→</span></a><div class="card-content"><p class="cat">Marketing measurement · Tableau</p>
         <h3><a href="projects/attribution/">Multi-touch attribution</a></h3>
         <p>How much credit should paid media receive for 277 synthetic purchases? I compared four attribution rules and reconciled every dollar back to the same orders.</p>
         <p class="result">$0 → $11.6K<span>Paid-media credit in Tableau · last-touch vs. position-based</span></p>
@@ -161,7 +168,7 @@
       <div class="skills">
         <div><b>Work</b><p class="chips"><span>SQL</span><span>Python</span><span>Snowflake</span><span>Redshift</span><span>MySQL</span><span>Tableau</span><span>ThoughtSpot</span><span>Kestra</span><span>AWS</span><span>GCP</span><span>Firebase</span><span>Datadog</span><span>Braze</span><span>Git and GitHub</span></p></div>
         <div><b>Methods</b><p class="chips"><span>Attribution</span><span>Reach and frequency</span><span>Audience overlap</span><span>Brand lift</span><span>Data validation</span><span>SLA/SLO monitoring</span></p></div>
-        <div class="ind"><b>Independent projects</b><p class="chips"><span>dbt</span><span>DuckDB</span><span>Snowflake Cortex ML</span><span>scikit-learn</span><span>Salesforce API</span></p></div>
+        <div class="ind"><b>Independent projects</b><p class="chips"><span>Power BI</span><span>dbt</span><span>DuckDB</span><span>Snowflake Cortex ML</span><span>scikit-learn</span><span>Salesforce API</span></p></div>
       </div>
     </div>
   </div>
@@ -189,6 +196,6 @@
 </footer>
 
 <script src="assets/site.js?v=20261219-v8"></script>
-<script src="assets/analytics.js?v=20261220" defer></script>
+<script src="assets/analytics.js?v=20261220b" defer></script>
 </body>
 </html>

@@ -108,11 +108,11 @@
   <div class="prose"><h2>Why the dashboard showed $110K instead of $38.5K</h2><p>My first dashboard summed order value on every row of a touchpoint table. A purchase with three touches contributed its full value three times. That pushed revenue to about $110,000 when the orders actually totalled $38,491.99.</p><p>I separated the purchase table from the attribution table and added dbt tests to check that each model allocates exactly the purchase value. The Tableau revenue KPI now reads one row per order.</p><h2>Reproducing the analysis</h2><p>A fixed seed generates synthetic ad impressions and site events. The same dbt models run on Snowflake and DuckDB. Continuous integration checks the local outputs against committed Snowflake extracts, matching counts exactly and revenue within a cent.</p><p>The simulation uses a single device per user and models ad exposure through impressions. Clicks do not start sessions, which limits what the comparison says about paid traffic.</p><p><a href="https://github.com/Vignesh-Hariharan/multi-touch-attribution#tests">Review the reconciliation tests →</a></p></div>
 
   <nav class="next" aria-label="More projects">
-    <a href="../../#projects">← All projects</a>
+    <a href="../commerce/">← E-commerce marketplace performance</a>
     <a href="../salesforce/">Next: Salesforce pipeline analytics →</a>
   </nav>
 </main>
 <footer class="career-footer wrap"><p>© 2026 Vignesh Hariharan · <a href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261219b" target="_blank" rel="noopener">Résumé</a> · <a href="../../#contact">Contact</a></p></footer><script src="../../assets/site.js?v=20261219-v8"></script>
-<script src="../../assets/analytics.js?v=20261220" defer></script>
+<script src="../../assets/analytics.js?v=20261220b" defer></script>
 </body>
 </html>
