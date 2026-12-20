@@ -1048,3 +1048,5 @@ html.theme-changing body,html.theme-changing .top,html.theme-changing .hero,html
  @view-transition{navigation:none}
  .click-mark,.nav-bars,.nav-line{display:none}
 }
+@media(min-width:761px){.case-index-link:last-child:nth-child(odd){grid-column:1/-1}}
+.prose .bullets + p{margin-top:16px}
