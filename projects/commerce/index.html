@@ -36,7 +36,7 @@
   <div class="case-head">
     <span class="tag">Commerce analytics</span>
     <h1>E-commerce marketplace performance</h1>
-    <p class="lede">I designed an end-to-end marketplace analytics platform using dbt, DuckDB and Power BI, modeling 96,478 delivered orders into a validated reporting layer for merchant performance, customer retention and fulfillment SLA. The analysis identifies transit as the largest component of delivery delays and shows a striking relationship with review outcomes: 53.8% of late orders receive one star versus 6.6% of on-time orders.</p>
+    <p class="lede">I built a reproducible dimensional analytics platform for the Olist marketplace, transforming real transaction data into a four-page Power BI report. The data model supports seller concentration, buyer retention and fulfillment SLA across 96,478 delivered orders. The analysis isolates transit as the largest contributor to the observed delivery-time gap and quantifies the association between late delivery and poor reviews.</p>
   </div>
 
   <dl class="facts">
@@ -52,8 +52,11 @@
   </figure>
 
   <div class="prose">
+    <h2>From source transactions to a Power BI semantic model</h2>
+    <p>Python loads the public marketplace dataset into DuckDB; dbt models separate source staging, intermediate business logic and reporting marts. Order-level and item-level facts preserve their respective grains, with reusable buyer, seller, product and date dimensions. The cohort mart maintains a separate buyer-retention grain so repeat purchases are not inflated by item-level joins.</p>
+    <p>The report is version-controlled as a Power BI Project (PBIP), including DAX measures and report layouts. A reproducible CSV export connects the dbt marts to Power BI Desktop in Import mode; this avoids a warehouse dependency for readers opening the project locally. GitHub Actions builds and tests dbt against a small committed sample without warehouse credentials. The full dataset is required to reproduce the published figures.</p>
     <h2>Fulfillment bottleneck analysis</h2>
-    <p>Late orders take 22.9 days longer than on-time ones, and 87% of that gap is transit. Sellers are slower on late orders too, but by about three days.</p>
+    <p>Late orders took 22.9 additional days on average, with 87% of the observed difference attributable to carrier transit time. Seller-to-carrier handoff added approximately three days. The stage-level decomposition makes the delay measurable rather than relying on a single end-to-end delivery metric.</p>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Average days</th><th class="num">On time</th><th class="num">Late</th></tr></thead>
@@ -77,7 +80,7 @@
   </figure>
 
   <div class="prose">
-    <p>Opening the largest seller shows the same thing up close. They hand orders over in 2.4 days, faster than the 2.9-day average. They still run late on 10.5% of orders, against 6.8% overall, because transit takes 12.3 days instead of 9.4. In Rio, 18.9% of their orders are late.</p>
+    <p>The largest seller provides a useful diagnostic: its average handoff is 2.4 days versus 2.9 marketplace-wide, while transit averages 12.3 days versus 9.4. Its late-delivery rate is 10.5% versus 6.8% overall, rising to 18.9% for Rio orders. This is evidence for investigating the delivery path, not proof of carrier fault.</p>
   </div>
 
   <figure class="fig" style="margin-top:32px">
@@ -87,7 +90,7 @@
 
   <div class="prose">
     <h2>Marketplace concentration and buyer retention</h2>
-    <p>The top 10% of sellers bring in 67% of merchandise value. Buyers rarely return: 2.16% ordered again on a later day, and 0.48% came back the month after their first order.</p>
+    <p>The top 10% of sellers account for approximately 67% of delivered merchandise value. Only 2.16% of buyers purchased again on a later day, and month-one retention was 0.48% within the defined cohort window. Low repeat purchasing and concentration suggest different questions for retention strategy and marketplace exposure.</p>
 
     <h2>Metric governance, semantic modeling and validation</h2>
     <p>The reliability of the report depends on consistent business definitions. I defined three key metrics in the dbt transformation layer rather than embedding conflicting interpretations in individual report visuals:</p>
@@ -96,7 +99,7 @@
       <li>A returning buyer ordered on a later day. Counting a second order on the same day would raise the rate from 2.16% to 3.0%.</li>
       <li>Sales are delivered item prices, called GMV. The data doesn’t include Olist’s own revenue.</li>
     </ul>
-    <p>The dbt build runs 82 tests, including row counts and order totals to the cent. I checked the report’s headline figures against separate SQL on the same tables.</p>
+    <p>The full dbt build runs 82 tests, including key integrity, relationships, row counts and monetary reconciliation. Headline report metrics were checked against independent SQL queries: 96,478 delivered orders, 96,470 with valid delivery dates, and 6,534 late orders (6.77% of the valid-delivery population).</p>
   </div>
 
   <figure class="fig" style="margin-top:32px">
