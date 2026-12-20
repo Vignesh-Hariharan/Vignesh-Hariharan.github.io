@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Salesforce pipeline analytics | Vignesh Hariharan</title>
-<meta name="description" content="I built a reporting prototype for sales teams around three questions. Where do opportunities stall? Which reps close deals? How much open pipeline is likely to convert?">
+<title>Request-driven Salesforce analytics | Vignesh Hariharan</title>
+<meta name="description" content="Request-driven Salesforce reporting with Kestra, Snowflake, dbt, Asana and Slack, verified through end-to-end testing.">
 <link rel="canonical" href="https://vignesh-hariharan.github.io/projects/salesforce/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vignesh-hariharan.github.io/projects/salesforce/">
-<meta property="og:title" content="Salesforce pipeline analytics | Vignesh Hariharan">
-<meta property="og:description" content="I built a reporting prototype for sales teams around three questions. Where do opportunities stall? Which reps close deals? How much open pipeline is likely to convert?">
+<meta property="og:title" content="Request-driven Salesforce analytics | Vignesh Hariharan">
+<meta property="og:description" content="Request-driven Salesforce reporting with Kestra, Snowflake, dbt, Asana and Slack, verified through end-to-end testing.">
 <meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og/salesforce.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -35,8 +35,8 @@
 
   <div class="case-head">
     <span class="tag">Sales analytics · Proof of concept</span>
-    <h1>Salesforce pipeline analytics</h1>
-    <p class="lede">I built a reporting prototype for sales teams around three questions. Where do opportunities stall? Which reps close deals? How much open pipeline is likely to convert?</p>
+    <h1>Request-driven Salesforce analytics</h1>
+    <p class="lede">A request-driven analytics solution that connects business intake in Asana with Salesforce extraction, Snowflake storage, dbt transformations, Kestra orchestration and Slack delivery. The proof of concept demonstrates how validated analytical outputs can be delivered through the workflow where a sales team requests them: pipeline health, sales performance and probability-weighted open opportunities.</p>
   </div>
 
   <dl class="facts">
@@ -51,7 +51,7 @@
     <figcaption>Request to delivery in seven steps. Failures route to one handler that alerts Slack and comments on the task.</figcaption>
   </figure>
 
-  <div class="prose"><h2>From an Asana request to a sales report</h2><p>A tagged Asana task queues a report. Kestra checks for requests every six hours, with a manual trigger for urgent requests. Python extracts data from Salesforce, Snowflake stores the records, and dbt builds the reporting tables. The workflow sends charts to Slack and attaches them to the original task.</p><p><a href="https://github.com/Vignesh-Hariharan/salesforce-analytics-pipeline#demo">Watch the recorded Asana, Kestra and Slack workflow →</a></p><div class="table-wrap">
+  <div class="prose"><h2>Request intake, orchestration and report delivery</h2><p>A tagged Asana task initiates the reporting request. Kestra polls for eligible requests every six hours and supports manual execution when a report is urgent. Python extracts Salesforce data; records are loaded into Snowflake, transformed through dbt models and rendered as charts. Slack delivery and attachment to the original task close the workflow, while failure handling provides a clear path for investigation.</p><p><a href="https://github.com/Vignesh-Hariharan/salesforce-analytics-pipeline#demo">Watch the recorded Asana, Kestra and Slack workflow →</a></p><div class="table-wrap">
       <table>
         <thead><tr><th>Workflow</th><th>Charts</th></tr></thead>
         <tbody>
@@ -62,14 +62,14 @@
       </table>
     </div>
 
-    <h2>Why a stage showed 400% progression</h2><p>I tested the logic on a small set of deals with known outcomes. Dividing counts at adjacent stages gave me 400% progression because the two counts represented different groups. I changed the calculation to follow the same opportunities forward from each stage. Deals still waiting there are excluded until they move or close.</p>
-  <h2>How 254 days became 12.5</h2><p>Salesforce also writes history when an amount or close date changes. I collapsed consecutive entries for the same stage and measured completed intervals. In the test data, one stage’s average fell from 254 days to 12.5. I also grouped reps by owner ID and restricted booked revenue to won deals.</p>
-  <h2>What the weighted pipeline means</h2><p>Each stage uses the share of closed deals won among opportunities that reached it. Below ten closed opportunities, the model uses a documented default and flags the fallback. The estimate has no closing horizon, so it cannot answer how much revenue will land this quarter.</p>
-  <h2>Validation and delivery</h2><p>The workflow uses dbt build to stop delivery on failed tests. In Slack, each chart sits under a short finding with its impact and a next step. That commentary comes from Gemini, runs after the SQL metrics, and is optional; the numbers never depend on it. In December 2026 I ran the whole loop on a Developer Edition org, from a tagged Asana task to a closed one. That run turned up two more data problems. Stage ages came out at minus one day because UTC timestamps were compared with a Pacific-time current date, and 41 sample deals had closed before they were created. dbt now uses the UTC date and keeps those deals out of days-to-close, flagging them instead. Continuous integration runs the Python tests and parses dbt.</p></div>
+    <h2>Correcting opportunity-grain progression logic</h2><p>I tested the logic on a small set of deals with known outcomes. Dividing counts at adjacent stages gave me 400% progression because the two counts represented different groups. I changed the calculation to follow the same opportunities forward from each stage. Deals still waiting there are excluded until they move or close.</p>
+  <h2>Reconstructing time-in-stage from Salesforce history</h2><p>Salesforce also writes history when an amount or close date changes. I collapsed consecutive entries for the same stage and measured completed intervals. In the test data, one stage’s average fell from 254 days to 12.5. I also grouped reps by owner ID and restricted booked revenue to won deals.</p>
+  <h2>Probability-weighted pipeline: definition and boundaries</h2><p>Each stage uses the share of closed deals won among opportunities that reached it. Below ten closed opportunities, the model uses a documented default and flags the fallback. The estimate has no closing horizon, so it cannot answer how much revenue will land this quarter.</p>
+  <h2>Data quality gates, optional commentary and end-to-end validation</h2><p>The workflow uses dbt build to stop delivery on failed tests. In Slack, each chart sits under a short finding with its impact and a next step. That commentary comes from Gemini, runs after the SQL metrics, and is optional; the numbers never depend on it. In December 2026 I ran the whole loop on a Developer Edition org, from a tagged Asana task to a closed one. That run turned up two more data problems. Stage ages came out at minus one day because UTC timestamps were compared with a Pacific-time current date, and 41 sample deals had closed before they were created. dbt now uses the UTC date and keeps those deals out of days-to-close, flagging them instead. Continuous integration runs the Python tests and parses dbt.</p></div>
 
   <nav class="next" aria-label="More projects">
     <a href="../attribution/">← Multi-touch attribution</a>
-    <a href="../fraud/">Next: Fraud detection and model validation →</a>
+    <a href="../fraud/">Next: Fraud detection &amp; point-in-time validation →</a>
   </nav>
 </main>
 <footer class="career-footer wrap"><p>© 2026 Vignesh Hariharan · <a href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261220f" target="_blank" rel="noopener">Résumé</a> · <a href="../../#contact">Contact</a></p></footer><script src="../../assets/site.js?v=20261220c"></script>

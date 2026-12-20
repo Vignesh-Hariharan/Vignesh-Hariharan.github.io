@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multi-touch attribution | Vignesh Hariharan</title>
-<meta name="description" content="The same 277 purchases generated $38,492 in revenue under every model. Changing the rule moved paid media’s share from 0% under last-touch to 30% under position-based and 54% under first-touch.">
+<meta name="description" content="Four attribution models over the same synthetic customer journeys, with Snowflake, dbt, Tableau and revenue reconciliation.">
 <link rel="canonical" href="https://vignesh-hariharan.github.io/projects/attribution/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vignesh-hariharan.github.io/projects/attribution/">
 <meta property="og:title" content="Multi-touch attribution | Vignesh Hariharan">
-<meta property="og:description" content="The same 277 purchases generated $38,492 in revenue under every model. Changing the rule moved paid media’s share from 0% under last-touch to 30% under position-based and 54% under first-touch.">
+<meta property="og:description" content="Four attribution models over the same synthetic customer journeys, with Snowflake, dbt, Tableau and revenue reconciliation.">
 <meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og/attribution.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -36,7 +36,7 @@
   <div class="case-head">
     <span class="tag">Marketing measurement</span>
     <h1>Multi-touch attribution</h1>
-    <p class="lede">The same 277 purchases generated $38,492 in revenue under every model. Changing the rule moved paid media’s share from 0% under last-touch to 30% under position-based and 54% under first-touch.</p>
+    <p class="lede">An end-to-end, reproducible attribution pipeline modeling synthetic GA4-schema events and programmatic impressions in Snowflake and dbt, with four attribution methods and Tableau visualization. Total revenue stays fixed at $38,492 across 277 purchases, while paid-media credit ranges from 0% under last-touch to 54% under first-touch. The project demonstrates why measurement design and revenue integrity matter as much as the dashboard.</p>
   </div>
 
   <dl class="facts">
@@ -52,8 +52,8 @@
   </figure>
 
   <div class="prose">
-    <h2>What the evidence supports</h2>
-    <p>I’d use the difference to decide which channels to test. In this simulation, ads have no effect on the probability of buying, yet first-touch assigns them $20,603. An experiment with a holdout group would help determine how much revenue depends on the ads.</p>
+    <h2>Interpreting attribution without confusing it with causality</h2>
+    <p>The difference is useful for generating hypotheses rather than claiming incremental revenue. In this simulation, ads have no effect on purchase probability, yet first-touch assigns them $20,603. A randomized holdout or other credible incrementality design would be needed to estimate the revenue attributable to advertising itself.</p>
 
     <h2>Compare the rules</h2>
     <p>Of 277 purchases, 162 (58.5%) followed a viewable paid impression within 30 days. In this run, every checkout had a site visit as its last touch.</p>
@@ -105,11 +105,11 @@
     <a href="../../assets/img/attribution-architecture.svg?v=2"><img src="../../assets/img/attribution-architecture.svg?v=2" alt="Architecture: Python generators, Snowflake load, dbt staging, intermediate and marts on Snowflake or DuckDB, CSV export, Tableau Public" width="1400" height="760" loading="lazy"></a>
   </figure>
 
-  <div class="prose"><h2>Why the dashboard showed $110K instead of $38.5K</h2><p>My first dashboard summed order value on every row of a touchpoint table. A purchase with three touches contributed its full value three times. That pushed revenue to about $110,000 when the orders actually totalled $38,491.99.</p><p>I separated the purchase table from the attribution table and added dbt tests to check that each model allocates exactly the purchase value. The Tableau revenue KPI now reads one row per order.</p><h2>Reproducing the analysis</h2><p>A fixed seed generates synthetic ad impressions and site events. The same dbt models run on Snowflake and DuckDB. Continuous integration checks the local outputs against committed Snowflake extracts, matching counts exactly and revenue within a cent.</p><p>The simulation uses a single device per user and models ad exposure through impressions. Clicks do not start sessions, which limits what the comparison says about paid traffic.</p><p><a href="https://github.com/Vignesh-Hariharan/multi-touch-attribution#tests">Review the reconciliation tests →</a></p></div>
+  <div class="prose"><h2>Discovering and resolving a grain mismatch</h2><p>My first dashboard summed order value on every row of a touchpoint table. A purchase with three touches contributed its full value three times. That pushed revenue to about $110,000 when the orders actually totalled $38,491.99.</p><p>I separated the purchase table from the attribution table and added dbt tests to check that each model allocates exactly the purchase value. The Tableau revenue KPI now reads one row per order.</p><h2>Reproducibility, cross-warehouse validation and limitations</h2><p>A fixed seed generates synthetic ad impressions and site events. The same dbt models run on Snowflake and DuckDB. Continuous integration checks the local outputs against committed Snowflake extracts, matching counts exactly and revenue within a cent.</p><p>The simulation uses a single device per user and models ad exposure through impressions. Clicks do not start sessions, which limits what the comparison says about paid traffic.</p><p><a href="https://github.com/Vignesh-Hariharan/multi-touch-attribution#tests">Review the reconciliation tests →</a></p></div>
 
   <nav class="next" aria-label="More projects">
     <a href="../commerce/">← E-commerce marketplace performance</a>
-    <a href="../salesforce/">Next: Salesforce pipeline analytics →</a>
+    <a href="../salesforce/">Next: Request-driven Salesforce analytics →</a>
   </nav>
 </main>
 <footer class="career-footer wrap"><p>© 2026 Vignesh Hariharan · <a href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261220f" target="_blank" rel="noopener">Résumé</a> · <a href="../../#contact">Contact</a></p></footer><script src="../../assets/site.js?v=20261220c"></script>

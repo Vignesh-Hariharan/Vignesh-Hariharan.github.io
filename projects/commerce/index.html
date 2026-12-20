@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E-commerce marketplace performance | Vignesh Hariharan</title>
-<meta name="description" content="Late orders get a one-star review 53.8% of the time, against 6.6% when they arrive on time. Most of the extra days are in transit, not with the seller.">
+<meta name="description" content="End-to-end Olist marketplace analytics with dbt, DuckDB and Power BI: 96,478 orders, seller performance, retention and delivery SLA.">
 <link rel="canonical" href="https://vignesh-hariharan.github.io/projects/commerce/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vignesh-hariharan.github.io/projects/commerce/">
 <meta property="og:title" content="E-commerce marketplace performance | Vignesh Hariharan">
-<meta property="og:description" content="Late orders get a one-star review 53.8% of the time, against 6.6% when they arrive on time. Most of the extra days are in transit, not with the seller.">
+<meta property="og:description" content="End-to-end Olist marketplace analytics with dbt, DuckDB and Power BI: 96,478 orders, seller performance, retention and delivery SLA.">
 <meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og/commerce.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -36,7 +36,7 @@
   <div class="case-head">
     <span class="tag">Commerce analytics</span>
     <h1>E-commerce marketplace performance</h1>
-    <p class="lede">Late orders get a one-star review 53.8% of the time, against 6.6% when they arrive on time. I built a Power BI report on 96,478 delivered orders to find where the delay happens. Most of it is in transit, not with the seller.</p>
+    <p class="lede">I designed an end-to-end marketplace analytics platform using dbt, DuckDB and Power BI, modeling 96,478 delivered orders into a validated reporting layer for merchant performance, customer retention and fulfillment SLA. The analysis identifies transit as the largest component of delivery delays and shows a striking relationship with review outcomes: 53.8% of late orders receive one star versus 6.6% of on-time orders.</p>
   </div>
 
   <dl class="facts">
@@ -52,7 +52,7 @@
   </figure>
 
   <div class="prose">
-    <h2>Where the days go</h2>
+    <h2>Fulfillment bottleneck analysis</h2>
     <p>Late orders take 22.9 days longer than on-time ones, and 87% of that gap is transit. Sellers are slower on late orders too, but by about three days.</p>
     <div class="table-wrap">
       <table>
@@ -66,8 +66,8 @@
     </div>
     <p style="margin-top:14px">Location shows the same pattern. Sellers hand orders over in about three days whether the buyer is in São Paulo or Bahia. Transit averages 5.6 days to São Paulo, 12.0 to Rio de Janeiro and 16.1 to Bahia. Rio and Bahia orders are late about 12% of the time, against 4.5% for São Paulo.</p>
 
-    <h2>What I’d do with it</h2>
-    <p>I’d start with carriers and delivery estimates on the Rio and Bahia routes. The report flags 207 sellers with at least five orders and more than 15% late, but they touch only 14% of late orders. Working through that list alone would leave most of the problem in place.</p>
+    <h2>Prioritizing operational interventions</h2>
+    <p>The evidence suggests prioritizing investigation of carrier performance and delivery estimates on the Rio and Bahia routes. The report identifies 207 sellers with at least five orders and a late rate above 15%, but those sellers account for only 14% of late orders. A seller-only intervention would therefore miss most of the observed delivery problem.</p>
     <p>Olist has no carrier names and no experiment, so this shows where the time goes and not what caused it.</p>
   </div>
 
@@ -86,11 +86,11 @@
   </figure>
 
   <div class="prose">
-    <h2>Sellers and repeat buyers</h2>
+    <h2>Marketplace concentration and buyer retention</h2>
     <p>The top 10% of sellers bring in 67% of merchandise value. Buyers rarely return: 2.16% ordered again on a later day, and 0.48% came back the month after their first order.</p>
 
-    <h2>How the numbers are defined</h2>
-    <p>Three choices move the headline figures, so I made them in dbt before the data reached Power BI:</p>
+    <h2>Metric governance, semantic modeling and validation</h2>
+    <p>The reliability of the report depends on consistent business definitions. I defined three key metrics in the dbt transformation layer rather than embedding conflicting interpretations in individual report visuals:</p>
     <ul class="bullets">
       <li>Late compares calendar dates. Comparing timestamps marks orders delivered on the promised day as late, and the rate goes from 6.77% to 8.11%.</li>
       <li>A returning buyer ordered on a later day. Counting a second order on the same day would raise the rate from 2.16% to 3.0%.</li>

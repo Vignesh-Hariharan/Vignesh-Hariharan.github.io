@@ -1050,3 +1050,12 @@ html.theme-changing body,html.theme-changing .top,html.theme-changing .hero,html
 }
 @media(min-width:761px){.case-index-link:last-child:nth-child(odd){grid-column:1/-1}}
 .prose .bullets + p{margin-top:16px}
+
+/* About: experience-led narrative and readable capability groups */
+.about-narrative{display:grid;gap:15px;max-width:65ch}
+.about-narrative p{font-size:16px;line-height:1.75;margin:0;color:var(--muted)}
+.about-narrative .about-lead{font-family:var(--sans);font-size:clamp(20px,2vw,25px);font-weight:650;letter-spacing:-.025em;line-height:1.4;color:var(--ink);padding-left:16px;border-left:3px solid var(--accent);margin-bottom:3px}
+.expertise .expertise-summary{font-size:13.5px;line-height:1.55;color:var(--muted);margin:6px 0 11px}
+.expertise>div:first-child{padding-top:0;border-top:0}
+.expertise b{font-size:15px;color:var(--ink)}
+@media(max-width:640px){.about-narrative p{font-size:15px}.about-narrative .about-lead{font-size:21px}}
