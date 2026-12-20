@@ -1221,3 +1221,100 @@ h2{letter-spacing:-.045em;font-weight:700}h3{letter-spacing:-.035em;font-weight:
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
 }
+
+/* ===== Motion language: deliberate, finite, tied to the content ===== */
+.hero h1 .name-word{display:inline-block;white-space:nowrap}
+.case-index-link{position:relative;isolation:isolate}
+.case-index-link::before{
+ content:"";position:absolute;left:0;top:17%;bottom:17%;width:3px;border-radius:0 3px 3px 0;
+ background:var(--case-color);transform:scaleY(.25);opacity:0;pointer-events:none;
+ transition:transform .3s var(--ease),opacity .2s ease;
+}
+.case-index-link:is(:hover,:focus-visible)::before{transform:scaleY(1);opacity:1}
+.hero-index .current-stats{position:relative;overflow:hidden}
+.hero-index .current-stats::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(110deg,transparent 30%,color-mix(in srgb,var(--accent) 12%,transparent) 50%,transparent 70%);
+ transform:translateX(-120%);opacity:0;
+}
+#projects .thumb::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+ background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.23) 51%,transparent 64%);
+ transform:translateX(-115%);opacity:0;
+}
+#projects .visual-arrow{z-index:3}
+.case-index-icon svg{overflow:visible}
+.xp-control .xp-toggle{transition:transform .32s var(--ease)}
+/* A theme change is a crossfade of the existing surface colors, not a screen overlay. */
+html.theme-changing body,html.theme-changing .top,html.theme-changing .hero,html.theme-changing .sec,
+html.theme-changing .card,html.theme-changing .case-index-link,html.theme-changing .xp-item,
+html.theme-changing .current,html.theme-changing .employer-showcase,html.theme-changing .foot-cta,
+html.theme-changing .case-viz,html.theme-changing .demo-lab,html.theme-changing .facts,
+html.theme-changing .appearance-panel{
+ transition:background-color .28s ease,color .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+@keyframes signature-in{from{opacity:0;transform:translateY(21px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes element-rise{from{opacity:.25;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes count-settle{from{opacity:.2;transform:translateY(12px) scale(.91)}to{opacity:1;transform:none}}
+@keyframes ribbon-draw{from{stroke-dashoffset:490}to{stroke-dashoffset:0}}
+@keyframes data-sweep{0%{opacity:0;transform:translateX(-120%)}20%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(120%)}}
+@keyframes icon-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes arrow-pop{0%{transform:translateX(0)}45%{transform:translateX(5px)}100%{transform:translateX(3px)}}
+@keyframes bar-fill-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes diagram-node{from{opacity:.45;transform:translateY(9px);border-color:var(--accent)}to{opacity:1;transform:none;border-color:var(--line)}}
+@keyframes connector-in{from{opacity:.1}to{opacity:1}}
+@keyframes page-in-polish{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ /* A short opening sequence: identity, role, story and actions. */
+ .hero .hero-text{animation:none}
+ .hero .loc{animation:element-rise .42s var(--ease) backwards}
+ .hero h1 .name-word{animation:signature-in .64s var(--ease) .045s backwards}
+ .hero h1 .name-word:nth-child(2){animation-delay:.13s}
+ .hero .role{animation:element-rise .50s var(--ease) .18s backwards}
+ .hero .intro{animation:element-rise .5s var(--ease) .24s backwards}
+ .hero .availability{animation:element-rise .5s var(--ease) .29s backwards}
+ .hero .cta{animation:element-rise .5s var(--ease) .34s backwards}
+ .hero .textlinks{animation:element-rise .45s var(--ease) .4s backwards}
+ .hero-index .current{animation:element-rise .62s var(--ease) .12s backwards}
+ .hero-index .current-stats strong{display:inline-block;animation:count-settle .60s var(--ease) .36s backwards}
+ .hero-index .current-stats>div:nth-child(2) strong{animation-delay:.46s}
+ .hero-index .employer-showcase{animation:element-rise .56s var(--ease) .28s backwards}
+ .hero-index .ribbon-art{opacity:.12;animation:none}
+ .hero-index .ribbon-art path{stroke-dasharray:490 490;animation:ribbon-draw 1.25s var(--ease) .18s backwards}
+ .hero-index .ribbon-art path:nth-child(2){animation-delay:.3s}
+ .hero-index .current-stats::after{animation:data-sweep 1.15s ease-in-out .7s both}
+ /* One-time cascades never block reading; hover is still live after the animation. */
+ .motion-cascade{animation:element-rise .53s var(--ease) var(--motion-delay,0ms) backwards}
+ .case-head .tag,.case-head h1,.case-head .lede{animation:element-rise .48s var(--ease) backwards}
+ .case-head h1{animation-delay:.06s}
+ .case-head .lede{animation-delay:.12s}
+ .facts>div{animation:element-rise .52s var(--ease) .16s backwards}
+ .facts>div:nth-child(2){animation-delay:.23s}
+ .facts>div:nth-child(3){animation-delay:.30s}
+ .case-index-link:is(:hover,:focus-visible) .case-index-icon svg [pathLength="1"]{
+  stroke-dasharray:1;animation:icon-draw .48s var(--ease) both;
+ }
+ .case-index-link:is(:hover,:focus-visible) .case-index-arrow{animation:arrow-pop .36s var(--ease) both}
+ #projects .thumb:is(:hover,:focus-visible)::after{animation:data-sweep .72s var(--ease) both}
+ .xp-item.open .xp-inner .scope,.xp-item.open .xp-inner .job-highlights{animation:element-rise .35s var(--ease) .06s backwards}
+ .case-viz.motion-diagram .case-viz-node{animation:diagram-node .47s var(--ease) var(--motion-delay,0ms) backwards}
+ .case-viz.motion-diagram .case-viz-arrow,.case-viz.motion-diagram .case-viz-branch-lines,.case-viz.motion-diagram .case-viz-merge{
+  animation:connector-in .42s ease var(--motion-delay,0ms) backwards
+ }
+ .demo-chart:not([hidden]) .demo-fill{
+  transform-origin:left center;animation:bar-fill-in .65s var(--ease) var(--motion-delay,0ms) backwards;
+ }
+ .audit-results.motion-bars .audit-bars span{transform-origin:left center;animation:bar-fill-in .72s var(--ease) var(--motion-delay,0ms) backwards}
+ ::view-transition-old(root){animation:vt-out .15s ease both}
+ ::view-transition-new(root){animation:page-in-polish .30s var(--ease) both}
+}
+/* Touch interactions are brief, and reduced motion remains authoritative. */
+@media(hover:none){
+ .case-index-link:hover::before{opacity:0}
+ #projects .thumb:hover::after{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .case-index-link::before{transform:none}
+ ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
