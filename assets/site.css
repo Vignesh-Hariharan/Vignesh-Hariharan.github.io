@@ -1013,3 +1013,38 @@ html.theme-changing body,html.theme-changing .top,html.theme-changing .hero,html
  .case-index-link::before{transform:none}
 }
 .models{margin-bottom:40px}
+
+.click-mark{position:fixed;z-index:200;display:flex;align-items:flex-end;gap:3px;height:22px;pointer-events:none;transform:translate(-50%,-115%)}
+.click-mark i,.nav-bars i{display:block;width:4px;border-radius:1.5px;background:var(--accent);transform-origin:bottom}
+.click-mark i:nth-child(1){height:8px}.click-mark i:nth-child(2){height:14px}.click-mark i:nth-child(3){height:11px}.click-mark i:nth-child(4){height:20px}
+.nav-bars{display:inline-flex;align-items:flex-end;gap:.09em;height:.72em;margin-left:.32em;vertical-align:baseline}
+.nav-bars i{width:.13em}
+.nav-bars i:nth-child(1){height:35%}.nav-bars i:nth-child(2){height:62%}.nav-bars i:nth-child(3){height:48%}.nav-bars i:nth-child(4){height:100%}
+.nav-line{position:fixed;left:0;right:0;top:var(--nav-line-top,64px);z-index:60;width:100%;height:64px;pointer-events:none;overflow:visible}
+.nav-line path{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+@keyframes bar-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes mark-out{0%,55%{opacity:1}100%{opacity:0;transform:translate(-50%,-165%)}}
+@keyframes bars-out{to{opacity:0}}
+@keyframes line-reveal{from{clip-path:inset(-10px 100% -10px 0)}to{clip-path:inset(-10px 0 -10px 0)}}
+@media(prefers-reduced-motion:no-preference){
+ .top{view-transition-name:site-header}
+ .morph-commerce{view-transition-name:morph-commerce}
+ .morph-attribution{view-transition-name:morph-attribution}
+ .morph-salesforce{view-transition-name:morph-salesforce}
+ .morph-fraud{view-transition-name:morph-fraud}
+ ::view-transition-old(root){animation:vt-out .18s ease both}
+ ::view-transition-new(root){animation:vt-in .36s var(--ease,ease) both}
+ ::view-transition-group(*){animation-duration:.46s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+ .click-mark{animation:mark-out .52s ease-out both}
+ .click-mark i{animation:bar-rise .22s var(--ease) both}
+ .nav-bars{animation:bars-out .35s ease 1.15s both}
+ .nav-bars i{animation:bar-rise .42s var(--ease) .12s both}
+ :is(.click-mark,.nav-bars) i:nth-child(2){animation-delay:.05s}
+ :is(.click-mark,.nav-bars) i:nth-child(3){animation-delay:.1s}
+ :is(.click-mark,.nav-bars) i:nth-child(4){animation-delay:.15s}
+ .nav-line{animation:line-reveal .75s cubic-bezier(.4,0,.2,1) both,bars-out .4s ease .8s forwards}
+}
+@media(prefers-reduced-motion:reduce){
+ @view-transition{navigation:none}
+ .click-mark,.nav-bars,.nav-line{display:none}
+}

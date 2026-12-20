@@ -232,3 +232,45 @@
   observer.observe(el);
  });
 })();
+
+/* Click and navigation cues: bars at the pointer, bars beside the section heading,
+   and a chart line under the header after a page change. */
+(function(){
+ var motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ var KEY='portfolio-nav-line';
+ function bars(cls){var el=document.createElement('span');el.className=cls;el.setAttribute('aria-hidden','true');for(var i=0;i<4;i++)el.appendChild(document.createElement('i'));return el;}
+ function later(el,ms){setTimeout(function(){el.remove();},ms);}
+ function heading(id){
+  var section=document.getElementById(id),h=section&&section.querySelector('h2');
+  if(!h)return;
+  var old=h.querySelector('.nav-bars');if(old)old.remove();
+  var el=bars('nav-bars');h.appendChild(el);later(el,1600);
+ }
+ document.addEventListener('click',function(e){
+  if(motion.matches||e.defaultPrevented&&!e.target.closest('[data-open]'))return;
+  var hit=e.target.closest('a,button,summary');
+  if(!hit)return;
+  if(e.clientX||e.clientY){
+   var mark=bars('click-mark');
+   mark.style.left=Math.min(Math.max(e.clientX,20),window.innerWidth-20)+'px';
+   mark.style.top=Math.max(e.clientY,46)+'px';
+   document.body.appendChild(mark);later(mark,560);
+  }
+  if(hit.tagName!=='A'||hit.target==='_blank'||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  var url=new URL(hit.href,location.href);
+  if(url.origin!==location.origin)return;
+  if(url.pathname===location.pathname){if(url.hash)heading(url.hash.slice(1));return;}
+  try{sessionStorage.setItem(KEY,url.hash.slice(1)||'page');}catch(err){}
+ });
+ var from=null;
+ try{from=sessionStorage.getItem(KEY);sessionStorage.removeItem(KEY);}catch(err){}
+ if(!from||motion.matches)return;
+ var top=document.querySelector('.top');
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+ svg.setAttribute('class','nav-line');svg.setAttribute('viewBox','0 0 1000 64');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+ path.setAttribute('d','M0 54 L110 44 L210 50 L330 30 L440 38 L560 20 L670 30 L790 12 L890 20 L1000 4');
+ svg.appendChild(path);
+ if(top)svg.style.setProperty('--nav-line-top',Math.round(top.getBoundingClientRect().height+4)+'px');
+ document.body.appendChild(svg);later(svg,1300);
+ if(from!=='page')heading(from);
+})();
