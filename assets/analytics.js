@@ -20,7 +20,7 @@ var content=type==='case_study'||type==='project'?path.split('/')[2]:type;
 var footer=document.createElement('div');footer.className='analytics-footer';
 var settings=document.createElement('button');settings.type='button';settings.className='analytics-settings';settings.textContent='Analytics privacy';footer.appendChild(settings);(document.querySelector('footer .wrap')||document.body).appendChild(footer);
 var panel=document.createElement('section');panel.className='analytics-panel';panel.hidden=true;panel.setAttribute('aria-label','Optional website analytics');
-panel.innerHTML='<strong>Optional website analytics</strong><p>Google Analytics uses cookies to measure visits, device type, approximate location and interactions. You can decline or change your choice later. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy policy</a>.</p><div class="analytics-actions"><button type="button" data-consent="no">Decline</button><button type="button" data-consent="yes">Allow analytics</button></div><p class="analytics-status" role="status"></p>';
+panel.innerHTML='<p>May I use Google Analytics cookies to count visits? You can change this later. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a></p><div class="analytics-actions"><button type="button" data-consent="no">Decline</button><button type="button" data-consent="yes">Allow</button></div><p class="analytics-status" role="status"></p>';
 document.body.appendChild(panel);
 function read(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
 function save(v){choice=v;try{localStorage.setItem(KEY,v);}catch(e){}}
@@ -45,7 +45,7 @@ function employer(id){return ['instacart','stackadapt','amazon'].includes(id)?id
 document.addEventListener('click',function(e){if(!enabled||!e.target.closest)return;
 var xp=e.target.closest('.xp-head');if(xp){var id=employer(xp.closest('.xp-item')?.id);if(id&&xp.getAttribute('aria-expanded')==='false')event('experience_expand',{employer_id:id});return;}
 var open=e.target.closest('[data-open]');if(open){var emp=employer(open.dataset.open);if(emp&&!document.getElementById(emp)?.classList.contains('open'))event('experience_expand',{employer_id:emp});return;}
-var demo=e.target.closest('[data-report-mode]');if(demo){var mode=demo.dataset.reportMode;if(['clean','duplicate'].includes(mode))event('demo_interaction',{demo_id:'report_validation',scenario:mode});return;}
+var demo=e.target.closest('[data-report-mode]');if(demo){var mode=demo.dataset.reportMode;if(['clean','minor','major','duplicate'].includes(mode))event('demo_interaction',{demo_id:'report_validation',scenario:mode});return;}
 var model=e.target.closest('.choice button');if(model){var values=[].slice.call(model.closest('.choice').querySelectorAll('button'));var i=values.indexOf(model);if(i>=0&&i<4)event('demo_interaction',{demo_id:'attribution_picker',option_index:i+1});return;}
 if(e.target.closest('.copy')){event('contact_click',{contact_method:'copy_email'});return;}
 var a=e.target.closest('a[href]');if(!a)return;var href=a.getAttribute('href');
