@@ -1,0 +1,64 @@
+.commerce [hidden]{display:none!important}
+.commerce .crumb{padding-top:24px}
+.commerce .case-head{padding:14px 0 22px}
+.commerce .case-head h1{font-size:clamp(34px,4.2vw,54px);text-wrap:balance}
+.commerce .case-head .tag{margin-bottom:10px}
+.commerce .lede{margin-top:12px;font-size:clamp(17px,1.6vw,19px)}
+.jump,.gallery-head,.compare-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.jump{justify-content:flex-start;gap:8px 24px;margin-top:14px}
+.jump a,.sources a{color:var(--accent);font-weight:650}
+.jump a{font-size:14px;text-decoration:none}
+.jump a:hover{text-decoration:underline}
+#model,#report,#destinations{scroll-margin-top:94px}
+.gallery{margin:0 0 46px;padding:0;border:1px solid var(--line);background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.gallery-head{padding:10px 16px}
+.gallery-head h2{font-size:16px;letter-spacing:-.02em}
+.report-options{display:flex;gap:4px}
+.report-options button{font-size:14px;color:var(--body);font-weight:600;border:0;border-radius:6px;padding:9px 13px;background:none}
+.report-options button:hover{color:var(--accent);background:var(--soft)}
+.report-options button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.gallery figure,.pipeline{margin:0}
+.gallery figure a{display:block;cursor:zoom-in;text-decoration:none}
+.gallery img{width:100%;height:auto;aspect-ratio:2000/1140;border-block:1px solid var(--line);object-fit:contain}
+.gallery figure a span{float:right;font-weight:650;color:var(--accent);font-size:13px;margin:14px 18px 10px 12px}
+.gallery figure a:hover span{text-decoration:underline}
+.gallery figcaption{padding:12px 18px;font-size:15px;color:var(--body)}
+.commerce .prose h2{margin-top:42px;line-height:1.15;text-wrap:balance}
+.commerce .prose p.method,.pipeline figcaption{font-size:13px;line-height:1.55;color:var(--muted);margin-top:12px}
+.compare{padding:clamp(14px,3vw,28px);border:1px solid var(--line);background:var(--card);border-radius:10px;margin:26px 0}
+.compare h3,.sources h3{font-size:20px;letter-spacing:-.03em;line-height:1.2}
+.compare label{font-size:13px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--muted)}
+.compare select{font:inherit;font-size:15px;border-radius:6px;background:var(--paper);color:var(--ink);border:1px solid var(--line);padding:9px;cursor:pointer}
+#breakdown>p{margin-top:12px;font-size:15px}
+.pair{margin-top:16px;font-size:14px}
+.pair h4{margin:0 0 5px}
+.series{display:grid;align-items:center;grid-template-columns:46px 1fr 86px;gap:12px;font-size:13px;color:var(--body)}
+.series b{text-align:right;font-variant-numeric:tabular-nums}
+.track{height:10px;background:var(--soft);overflow:hidden;border-radius:3px}
+.track i{height:100%;display:block;background:var(--accent);border-radius:3px}
+.series+.series .track i{background:var(--muted)}
+.pipeline ol{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;padding:0;margin:24px 0 0}
+.pipeline li{position:relative;padding:14px 12px;background:var(--soft);border-top:3px solid var(--accent);border-radius:3px}
+.pipeline li+li:before{content:'→';position:absolute;left:-23px;color:var(--accent);top:calc(50% - 14px)}
+.pipeline strong{font-size:15px;line-height:1.3;display:block}
+.pipeline span{font-size:14px;display:block;line-height:1.45;margin-top:7px;color:var(--body)}
+.sources{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.sources h3{margin-bottom:10px}
+.sources p{font-size:15px;line-height:1.8}
+.commerce tbody th{background:none;color:var(--ink);font:inherit;text-transform:none;letter-spacing:0}
+@media(max-width:760px){
+  .gallery-head{padding:12px}
+  .report-options{display:grid;width:100%;grid-template-columns:repeat(2,1fr)}
+  .report-options button{padding:10px 3px;background:var(--paper);font-size:13px}
+  .gallery figcaption{font-size:14px;padding:12px}
+  .gallery figure a span{margin:12px 12px 6px}
+  .pipeline ol{grid-template-columns:1fr;gap:24px}
+  .pipeline li{border:0;border-left:3px solid var(--accent)}
+  .pipeline li+li:before{content:'↓';left:12px;top:-26px}
+  .pipeline span{margin-top:3px}
+  .commerce th,.commerce td{font-size:12px;letter-spacing:0;padding:10px 4px;white-space:normal}
+  .commerce thead th{font:600 12px var(--sans);text-transform:none}
+  .series{gap:6px;grid-template-columns:36px 1fr 78px}
+  .jump{gap:8px 16px}
+}
+#drill{background:none;color:var(--accent);font-weight:650;border:none;text-decoration:underline;text-underline-offset:3px;padding:0}

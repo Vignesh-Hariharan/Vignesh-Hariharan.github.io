@@ -36,7 +36,7 @@
   <div class="case-head">
     <span class="tag">Marketing measurement</span>
     <h1>Multi-touch attribution</h1>
-    <p class="lede">I built a reproducible attribution pipeline using synthetic GA4-schema events and programmatic impressions. Four attribution models allocate the same $38,492 across 277 purchases, while paid-media credit varies from 0% under last-touch to 54% under first-touch. The implementation preserves conversion grain, reconciles revenue across models and exposes measurement tradeoffs in Tableau.</p>
+    <p class="lede">How much credit should paid media get for the same 277 purchases? In my simulation, the answer ranges from $0 to $20,603. I built four attribution models in dbt and a Tableau dashboard to show which channels gain credit when the rule changes.</p>
   </div>
 
   <dl class="facts">
@@ -52,8 +52,8 @@
   </figure>
 
   <div class="prose">
-    <h2>Interpreting attribution without confusing it with causality</h2>
-    <p>The difference is useful for generating hypotheses rather than claiming incremental revenue. In this simulation, ads have no effect on purchase probability, yet first-touch assigns them $20,603. A randomized holdout or other credible incrementality design would be needed to estimate the revenue attributable to advertising itself.</p>
+    <h2>Would I move budget on this evidence?</h2>
+    <p>No. I designed the simulation so seeing an ad had no effect on purchase probability. First-touch still awarded paid media 54% of revenue. I’d use the model comparison to pick a channel for a randomized holdout test before recommending additional spend.</p>
 
     <h2>Compare the rules</h2>
     <p>Of 277 purchases, 162 (58.5%) followed a viewable paid impression within 30 days. In this run, every checkout had a site visit as its last touch.</p>
@@ -105,10 +105,10 @@
     <a href="../../assets/img/attribution-architecture.svg?v=2"><img src="../../assets/img/attribution-architecture.svg?v=2" alt="Architecture: Python generators, Snowflake load, dbt staging, intermediate and marts on Snowflake or DuckDB, CSV export, Tableau Public" width="1400" height="760" loading="lazy"></a>
   </figure>
 
-  <div class="prose"><h2>Preserving revenue at the correct grain</h2><p>The initial dashboard aggregated order value at touchpoint grain, so a purchase with three touches contributed its full value three times. This inflated revenue to approximately $110,000 versus the actual $38,491.99. I separated <code>fct_conversions</code> (one row per purchase) from <code>fct_attribution</code> (one row per conversion and touchpoint), using the former for total revenue and the latter for allocated channel credit. dbt tests enforce reconciliation under each attribution rule.</p><p>I separated the purchase table from the attribution table and added dbt tests to check that each model allocates exactly the purchase value. The Tableau revenue KPI now reads one row per order.</p><h2>Reproducibility, cross-warehouse validation and limitations</h2><p>A fixed seed generates synthetic ad impressions and site events. The same dbt project runs on Snowflake and DuckDB with 49 dbt tests. GitHub Actions builds locally and checks the resulting marts against committed Snowflake extracts, matching counts and reconciling revenue within a cent. Tableau Public uses exported reporting marts rather than a live Snowflake connection.</p><p>The simulation uses a single device per user and models ad exposure through impressions. Clicks do not start sessions, which limits what the comparison says about paid traffic.</p><p><a href="https://github.com/Vignesh-Hariharan/multi-touch-attribution#tests">Review the reconciliation tests →</a></p></div>
+  <div class="prose"><h2>Why my first dashboard showed $110,000</h2><p>A purchase with three touchpoints appeared three times in the original revenue total. That pushed the dashboard to roughly $110,000 on $38,491.99 of purchases.</p><p>I moved the Tableau revenue KPI to <code>fct_conversions</code>, which has one row per purchase. I kept channel credit in <code>fct_attribution</code>, where each purchase can have several touchpoints. A dbt test checks that each rule allocates exactly the purchase amount.</p><h2>Checking the same model in two warehouses</h2><p>A fixed seed generates synthetic ad impressions and site events. The same dbt project runs on Snowflake and DuckDB with 49 dbt tests. GitHub Actions builds locally and checks the resulting marts against committed Snowflake extracts, matching counts and reconciling revenue within a cent. Tableau Public uses exported reporting marts rather than a live Snowflake connection.</p><p>The simulation uses a single device per user and models ad exposure through impressions. Clicks do not start sessions, which limits what the comparison says about paid traffic.</p><p><a href="https://github.com/Vignesh-Hariharan/multi-touch-attribution#tests">Review the reconciliation tests →</a></p></div>
 
   <nav class="next" aria-label="More projects">
-    <a href="../commerce/">← E-commerce marketplace performance</a>
+    <a href="../commerce/">← Where Olist orders lost time</a>
     <a href="../salesforce/">Next: Request-driven Salesforce analytics →</a>
   </nav>
 </main>

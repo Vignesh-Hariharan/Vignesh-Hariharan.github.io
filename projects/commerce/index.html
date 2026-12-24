@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E-commerce marketplace performance | Vignesh Hariharan</title>
-<meta name="description" content="End-to-end Olist marketplace analytics with dbt, DuckDB and Power BI: 96,478 orders, seller performance, retention and delivery SLA.">
+<title>Where Olist orders lost time | Vignesh Hariharan</title>
+<meta name="description" content="Explore 96,478 delivered orders by destination, compare seller handoff and transit time, and see the four Power BI pages behind the analysis.">
 <link rel="canonical" href="https://vignesh-hariharan.github.io/projects/commerce/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vignesh-hariharan.github.io/projects/commerce/">
-<meta property="og:title" content="E-commerce marketplace performance | Vignesh Hariharan">
-<meta property="og:description" content="End-to-end Olist marketplace analytics with dbt, DuckDB and Power BI: 96,478 orders, seller performance, retention and delivery SLA.">
+<meta property="og:title" content="Where Olist orders lost time | Vignesh Hariharan">
+<meta property="og:description" content="Explore 96,478 delivered orders by destination, compare seller handoff and transit time, and see the four Power BI pages behind the analysis.">
 <meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og/commerce.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -19,8 +19,11 @@
 <link rel="stylesheet" href="../../assets/site.css?v=20261220d">
 <script>(function(){var r=document.documentElement,t='system',l='studio';try{t=localStorage.getItem('portfolio-theme-v2')||'system';}catch(e){}if(['system','light','dark'].indexOf(t)<0)t='system';if(['studio','editorial','minimal'].indexOf(l)<0)l='studio';r.setAttribute('data-theme',t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t);r.setAttribute('data-layout',l);})();</script>
 <link rel="stylesheet" href="../../assets/analytics.css?v=20261220">
+<link rel="stylesheet" href="commerce.css?v=1">
+<script src="metrics.js?v=1" defer></script>
+<script src="commerce.js?v=1" defer></script>
 </head>
-<body>
+<body class="commerce">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
@@ -34,79 +37,87 @@
   <p class="crumb"><a href="../../#projects">← All projects</a></p>
 
   <div class="case-head">
-    <span class="tag">Commerce analytics</span>
-    <h1>E-commerce marketplace performance</h1>
-    <p class="lede">I built a reproducible dimensional analytics platform for the Olist marketplace, transforming real transaction data into a four-page Power BI report. The data model supports seller concentration, buyer retention and fulfillment SLA across 96,478 delivered orders. The analysis isolates transit as the largest contributor to the observed delivery-time gap and quantifies the association between late delivery and poor reviews.</p>
+    <span class="tag">Olist · Brazil · Independent analysis of public data</span>
+    <h1>Where Olist orders lost time</h1>
+    <p class="lede">Should a marketplace start with sellers when orders arrive late? I analyzed 96,478 orders in Power BI. Among 95,082 complete timelines, transit accounted for <strong>87% of the gap</strong> between late and on-time orders.</p>
+    <nav class="jump" aria-label="Explore the analysis"><a href="#destinations">Compare destinations ↓</a><a href="#model">Data model ↓</a><a href="https://github.com/Vignesh-Hariharan/ecommerce-analytics-platform">GitHub ↗</a></nav>
   </div>
+  <section class="gallery" id="report" aria-label="Power BI report screenshots">
+    <div class="gallery-head">
+      <h2>Power BI preview</h2>
+      <div class="report-options" role="group" aria-label="Choose a report screenshot" hidden></div>
+    </div>
+    <figure data-page="Fulfillment">
+      <a href="../../assets/img/commerce-customers.webp" target="_blank" rel="noopener"><img class="morph-commerce" src="../../assets/img/commerce-customers.webp" alt="Power BI page on customers and fulfillment: late orders spend 27.9 days in transit against 8.0 for on-time orders, and 53.78% of their reviews are one star" width="2000" height="1140"><span>Full size ↗</span></a>
+      <figcaption>One-star reviews made up 53.8% of reviews for late orders and 6.6% for on-time orders.</figcaption>
+    </figure>
+    <figure data-page="Sellers">
+      <a href="../../assets/img/commerce-sellers.webp" target="_blank" rel="noopener"><img src="../../assets/img/commerce-sellers.webp" alt="Power BI sellers page: the top 10% of sellers hold 67.11% of merchandise value, with a scatter of seller value against late-delivery rate and a seller table" width="2000" height="1140" loading="lazy"><span>Full size ↗</span></a>
+      <figcaption>The top 297 sellers accounted for 67.11% of delivered merchandise value. <button type="button" id="drill" hidden>See the largest seller →</button></figcaption>
+    </figure>
+    <figure data-page="Seller detail">
+      <a href="../../assets/img/commerce-seller-details.webp" target="_blank" rel="noopener"><img src="../../assets/img/commerce-seller-details.webp" alt="Power BI seller details page for the largest seller: 1,124 orders, 10.50% late, 2.4 days to hand over and 12.3 days in transit" width="2000" height="1139" loading="lazy"><span>Full size ↗</span></a>
+      <figcaption>The largest seller by merchandise value handed orders over in 2.4 days on average, yet 10.5% arrived late.</figcaption>
+    </figure>
+    <figure data-page="Overview">
+      <a href="../../assets/img/commerce-overview.webp" target="_blank" rel="noopener"><img src="../../assets/img/commerce-overview.webp" alt="Power BI overview page: R$13.22M delivered GMV, 96,478 orders, 93,358 buyers, 93.23% on time and a 4.16 average review" width="2000" height="1140" loading="lazy"><span>Full size ↗</span></a>
+      <figcaption>The marketplace recorded R$13.22 million in delivered merchandise across 93,358 buyers.</figcaption>
+    </figure>
 
-  <dl class="facts">
-    <div><dt>Data</dt><dd>Olist public dataset: real Brazilian marketplace orders, 2016 to 2018</dd></div>
-    <div><dt>Stack</dt><dd>Power BI, DAX, dbt, DuckDB, SQL, Python</dd></div>
-    <div><dt>Scale</dt><dd>96,478 delivered orders · 2,970 sellers · R$13.2M in merchandise</dd></div>
-    <div><dt>Links</dt><dd><a href="https://github.com/Vignesh-Hariharan/ecommerce-analytics-platform">Code</a></dd></div>
-  </dl>
-
-  <figure class="fig">
-    <a href="../../assets/img/commerce-customers.webp"><img class="morph-commerce" src="../../assets/img/commerce-customers.webp" alt="Power BI page on customers and fulfillment: late orders spend 27.9 days in transit against 8.0 for on-time orders, and 53.78% of their reviews are one star" width="2000" height="1139"></a>
-    <figcaption>Customers and fulfillment page. Late orders, 1-star share: 53.78%.</figcaption>
-  </figure>
+  </section>
 
   <div class="prose">
-    <h2>From source transactions to a Power BI semantic model</h2>
-    <p>Python loads the public marketplace dataset into DuckDB; dbt models separate source staging, intermediate business logic and reporting marts. Order-level and item-level facts preserve their respective grains, with reusable buyer, seller, product and date dimensions. The cohort mart maintains a separate buyer-retention grain so repeat purchases are not inflated by item-level joins.</p>
-    <p>The report is version-controlled as a Power BI Project (PBIP), including DAX measures and report layouts. A reproducible CSV export connects the dbt marts to Power BI Desktop in Import mode; this avoids a warehouse dependency for readers opening the project locally. GitHub Actions builds and tests dbt against a small committed sample without warehouse credentials. The full dataset is required to reproduce the published figures.</p>
-    <h2>Fulfillment bottleneck analysis</h2>
-    <p>Late orders took 22.9 additional days on average, with 87% of the observed difference attributable to carrier transit time. Seller-to-carrier handoff added approximately three days. The stage-level decomposition makes the delay measurable rather than relying on a single end-to-end delivery metric.</p>
+    <h2>How far would a seller watchlist get us?</h2>
+    <p>I flagged sellers with at least five dated deliveries and a late rate above 15%. The 207 sellers on that list were involved in just <strong>911 of 6,534 late orders</strong>. Even a perfect fix for those orders would leave 86% of late deliveries untouched.</p>
+    <p>I split each order’s timeline at payment approval and carrier pickup. Of the 22.9 extra days for late orders, 19.9 came after pickup. Seller handoff added 2.9 days, and payment approval added 0.1.</p>
+    <div id="destinations" class="compare" hidden>
+      <div class="compare-top"><h3>Compare delivery by destination</h3><label>Buyer state<select id="destination"></select></label></div>
+      <div id="breakdown" aria-live="polite" aria-atomic="true"></div>
+      <p class="method">Days are averages across orders with a complete timeline. Late rates use orders with valid delivery dates. Brazil includes the selected state.</p>
+    </div>
+    <p><strong>I’d start in Rio de Janeiro.</strong> Of 12,350 orders with valid dates, 1,495 were late. That’s nearly a quarter of all late orders in the marketplace. Seller handoff averaged about three days in both Rio and São Paulo, but transit averaged 12.05 days to Rio and 5.61 to São Paulo.</p>
+    <p>I’d compare actual transit times with the delivery promises for orders from the same origins, then check whether the gap persists for similar products. The dataset has no carrier names, so it can’t tell us which carrier, if any, was responsible.</p>
+
+    <h2>Where does losing one seller matter most?</h2>
+    <p>The top 10% of sellers accounted for 67.11% of merchandise value. To find where a disruption might hurt, I checked the two largest categories by sales. One seller accounted for <strong>17.0% of watches and gifts</strong>. The largest health and beauty seller accounted for just <strong>6.4%</strong> of that category.</p>
+    <p>I’d check the watches and gifts seller’s highest-selling products for alternative suppliers. Sales share tells us where to look. The number of comparable listings in stock would tell us whether to recruit another seller.</p>
+
+    <h2>Were buyers less likely to return after a late delivery?</h2>
+    <p>Across the full order history, 2.16% of buyers purchased on another day. Some buyers had much longer to come back than others, so I gave each buyer the same <strong>90 days after receipt</strong> to place another order.</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Average days</th><th class="num">On time</th><th class="num">Late</th></tr></thead>
+        <thead><tr><th scope="col">First delivery</th><th scope="col" class="num">Buyers</th><th scope="col" class="num">Returned</th><th scope="col" class="num">Rate</th></tr></thead>
         <tbody>
-          <tr><td>Payment approval</td><td class="num">0.4</td><td class="num">0.5</td></tr>
-          <tr><td>Seller to carrier</td><td class="num">2.7</td><td class="num">5.6</td></tr>
-          <tr><td>Transit</td><td class="num">8.0</td><td class="num">27.9</td></tr>
+          <tr><th scope="row">On time</th><td class="num">61,097</td><td class="num">691</td><td class="num">1.13%</td></tr>
+          <tr><th scope="row">Late</th><td class="num">4,804</td><td class="num">35</td><td class="num">0.73%</td></tr>
         </tbody>
       </table>
     </div>
-    <p style="margin-top:14px">Location shows the same pattern. Sellers hand orders over in about three days whether the buyer is in São Paulo or Bahia. Transit averages 5.6 days to São Paulo, 12.0 to Rio de Janeiro and 16.1 to Bahia. Rio and Bahia orders are late about 12% of the time, against 4.5% for São Paulo.</p>
+    <p class="method">For each buyer, I took the earliest purchase that was delivered. I included first orders received from January 2017 through April 2018 and counted buyers who placed another delivered order 1–90 days after receipt.</p>
+    <p>Only 35 buyers in the late group returned. Product mix and geography could explain some of the difference. Before funding a broad retention campaign, I’d test a follow-up message with a randomly selected group of late-delivery customers and compare repeat purchases against a holdout.</p>
+    <p class="method">The destination comparison, category breakdown and 90-day analysis use the exported data. The Power BI cohort matrix measures activity by calendar month, including 0.48% in month one.</p>
 
-    <h2>Prioritizing operational interventions</h2>
-    <p>The evidence suggests prioritizing investigation of carrier performance and delivery estimates on the Rio and Bahia routes. The report identifies 207 sellers with at least five orders and a late rate above 15%, but those sellers account for only 14% of late orders. A seller-only intervention would therefore miss most of the observed delivery problem.</p>
-    <p>Olist has no carrier names and no experiment, so this shows where the time goes and not what caused it.</p>
+    <h2 id="model">How the report counts an order once</h2>
+    <p>An order can include several items from different sellers. Joining every review to those items would give larger baskets more influence over the review score. I kept delivery and reviews at one row per order and summed merchandise value at one row per item.</p>
+    <figure class="pipeline">
+      <ol aria-label="Data flow from marketplace orders to the report">
+        <li><strong>Olist files</strong><span>Orders, items, reviews and dimensions</span></li>
+        <li><strong>Python &amp; DuckDB</strong><span>Load source tables and preserve IDs</span></li>
+        <li><strong>dbt &amp; SQL</strong><span>Build and test order, item and cohort tables</span></li>
+        <li><strong>Power BI</strong><span>Import CSVs and calculate DAX measures</span></li>
+      </ol>
+      <figcaption>GitHub Actions runs the build on a sample. Reproducing the figures requires the full dataset.</figcaption>
+    </figure>
+    <h2>Two definitions that changed the result</h2>
+    <p><strong>Delivery dates.</strong> Comparing timestamps would classify some orders delivered on the promised day as late, raising the rate from 6.77% to 8.11%. I compared calendar dates and excluded eight orders without a delivery date.</p>
+    <p><strong>Repeat purchases.</strong> Counting a second order on the same day raises the repeat rate to 3.0%. I used a later purchase date to avoid counting several orders placed together as a return visit.</p>
+    <p>The full build runs 82 dbt tests. I reconciled the totals against SQL, including 96,470 valid delivery dates and R$13,221,498.11 in delivered item prices. This excludes freight and measures merchandise value, not Olist’s revenue.</p>
+    <div class="sources">
+      <h3>Reproduce the analysis</h3>
+      <p><a href="https://github.com/Vignesh-Hariharan/ecommerce-analytics-platform">Power BI project and dbt models ↗</a> · <a href="https://github.com/Vignesh-Hariharan/ecommerce-analytics-platform/blob/main/docs/modeling_notes.md">Metric definitions ↗</a> · <a href="https://github.com/Vignesh-Hariharan/Vignesh-Hariharan.github.io/blob/main/projects/commerce/build_metrics.py">Follow-up analysis in Python ↗</a></p>
+      <p class="method">Adapted from the <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Brazilian E-Commerce Public Dataset by Olist</a> (2016–2018). Transformed tables and aggregates shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+    </div>
   </div>
-
-  <figure class="fig" style="margin-top:32px">
-    <a href="../../assets/img/commerce-sellers.webp"><img src="../../assets/img/commerce-sellers.webp" alt="Power BI sellers page: the top 10% of sellers hold 67.11% of merchandise value, with a scatter of seller value against late-delivery rate and a seller table" width="2000" height="1139" loading="lazy"></a>
-    <figcaption>Sellers page. Select a seller to open their detail page.</figcaption>
-  </figure>
-
-  <div class="prose">
-    <p>The largest seller provides a useful diagnostic: its average handoff is 2.4 days versus 2.9 marketplace-wide, while transit averages 12.3 days versus 9.4. Its late-delivery rate is 10.5% versus 6.8% overall, rising to 18.9% for Rio orders. This is evidence for investigating the delivery path, not proof of carrier fault.</p>
-  </div>
-
-  <figure class="fig" style="margin-top:32px">
-    <a href="../../assets/img/commerce-seller-details.webp"><img src="../../assets/img/commerce-seller-details.webp" alt="Power BI seller details page for the largest seller: 1,124 orders, 10.50% late, 2.4 days to hand over and 12.3 days in transit" width="2000" height="1139" loading="lazy"></a>
-    <figcaption>Seller details page, opened from the seller table.</figcaption>
-  </figure>
-
-  <div class="prose">
-    <h2>Marketplace concentration and buyer retention</h2>
-    <p>The top 10% of sellers account for approximately 67% of delivered merchandise value. Only 2.16% of buyers purchased again on a later day, and month-one retention was 0.48% within the defined cohort window. Low repeat purchasing and concentration suggest different questions for retention strategy and marketplace exposure.</p>
-
-    <h2>Metric governance, semantic modeling and validation</h2>
-    <p>The reliability of the report depends on consistent business definitions. I defined three key metrics in the dbt transformation layer rather than embedding conflicting interpretations in individual report visuals:</p>
-    <ul class="bullets">
-      <li>Late compares calendar dates. Comparing timestamps marks orders delivered on the promised day as late, and the rate goes from 6.77% to 8.11%.</li>
-      <li>A returning buyer ordered on a later day. Counting a second order on the same day would raise the rate from 2.16% to 3.0%.</li>
-      <li>Sales are delivered item prices, called GMV. The data doesn’t include Olist’s own revenue.</li>
-    </ul>
-    <p>The full dbt build runs 82 tests, including key integrity, relationships, row counts and monetary reconciliation. Headline report metrics were checked against independent SQL queries: 96,478 delivered orders, 96,470 with valid delivery dates, and 6,534 late orders (6.77% of the valid-delivery population).</p>
-  </div>
-
-  <figure class="fig" style="margin-top:32px">
-    <a href="../../assets/img/commerce-overview.webp"><img src="../../assets/img/commerce-overview.webp" alt="Power BI overview page: R$13.22M delivered GMV, 96,478 orders, 93,358 buyers, 93.23% on time and a 4.16 average review" width="2000" height="1139" loading="lazy"></a>
-    <figcaption>Overview page, filtered by month, buyer state and category.</figcaption>
-  </figure>
-
   <nav class="next" aria-label="More projects">
     <a href="../../#projects">← All projects</a>
     <a href="../attribution/">Next: Multi-touch attribution →</a>
