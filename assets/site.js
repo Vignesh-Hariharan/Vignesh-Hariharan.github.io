@@ -122,3 +122,52 @@ var picker = document.querySelector('.choice');
  }));
 })();
 
+// Keep direct file links available for new tabs and browsers without dialogs.
+function showDocument(link, image) {
+  const viewer = document.createElement('dialog');
+  viewer.className = image ? 'document-viewer image-viewer' : 'document-viewer';
+  viewer.setAttribute('aria-label', image ? 'Full-size image' : 'Résumé');
+  const toolbar = document.createElement('div');
+  const file = document.createElement('a');
+  file.href = link.href;
+  file.textContent = image ? 'Open full image' : 'Save résumé PDF';
+  if (image) {
+    file.target = '_blank';
+    file.rel = 'noopener';
+  } else {
+    file.download = 'Vignesh-Hariharan-Resume.pdf';
+  }
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = 'Close';
+  close.addEventListener('click', () => viewer.close());
+  toolbar.append(file, close);
+  viewer.append(toolbar);
+
+  const content = document.createElement(image ? 'img' : 'iframe');
+  if (image) {
+    content.alt = image.alt;
+    content.addEventListener('click', () => content.classList.toggle('zoomed'));
+  } else {
+    content.title = 'Vignesh Hariharan résumé';
+  }
+  content.src = link.href;
+  viewer.append(content);
+  viewer.addEventListener('close', () => viewer.remove(), {once:true});
+  document.body.append(viewer);
+  viewer.showModal();
+  close.focus();
+}
+
+if (window.HTMLDialogElement && HTMLDialogElement.prototype.showModal) {
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    const link = e.target.closest('a[href]');
+    if (!link || link.closest('dialog')) return;
+    const image = link.matches('a[href*="assets/img/"]') && link.querySelector('img');
+    const resume = link.pathname.endsWith('/Vignesh-Hariharan-Resume.pdf');
+    if (!image && !(resume && navigator.pdfViewerEnabled && innerWidth >= 800)) return;
+    e.preventDefault();
+    showDocument(link, image);
+  });
+}

@@ -58,7 +58,7 @@
   </figure>
 
   <div class="prose">
-<h2>From a tagged task to a report</h2>
+<h2 id="workflow">From a tagged task to a report</h2>
 <p>Kestra checks Asana every six hours for eligible tasks. For an urgent request, a manual trigger runs the same workflow. Python queries Salesforce through its REST API, loads the data into Snowflake and runs dbt. Once the checks pass, the workflow renders charts, posts them to Slack and attaches the report to the task.</p>
 <p><a href="https://github.com/Vignesh-Hariharan/salesforce-analytics-pipeline#demo">Watch the recorded Asana, Kestra and Slack workflow</a></p>
 <div class="table-wrap">
