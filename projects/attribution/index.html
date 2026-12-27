@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-layout="studio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,26 +12,32 @@
 <meta property="og:description" content="Four attribution models over the same synthetic customer journeys, with Snowflake, dbt, Tableau and revenue reconciliation.">
 <meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og/attribution.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Martian+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="../../assets/site.css?v=20261220d">
-<script>(function(){var r=document.documentElement,t='system',l='studio';try{t=localStorage.getItem('portfolio-theme-v2')||'system';}catch(e){}if(['system','light','dark'].indexOf(t)<0)t='system';if(['studio','editorial','minimal'].indexOf(l)<0)l='studio';r.setAttribute('data-theme',t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t);r.setAttribute('data-layout',l);})();</script>
-<link rel="stylesheet" href="../../assets/analytics.css?v=20261220">
+<meta name="theme-color" content="#faf6ef">
+<link rel="icon" href="../../assets/favicon.svg?v=20261227">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/editorial.css?v=20261227">
+<link rel="stylesheet" href="../../assets/analytics.css?v=20261227">
+<script defer src="../../assets/site.js?v=20261227"></script>
+<script defer src="../../assets/analytics.js?v=20261227"></script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="../../">Vignesh Hariharan</a>
-    <nav class="nav" aria-label="Primary"><div class="nav-links" id="primary-links"><a href="../../#experience">Experience</a><a href="../../#professional-work">Case studies</a><a href="../../#projects">Projects</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></div><a class="btn solid nav-resume" href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261220f" target="_blank" rel="noopener">Résumé <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><details class="appearance"><summary aria-label="Appearance settings" title="Appearance settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"></path><circle cx="9" cy="7" r="3" fill="var(--card)"></circle><circle cx="15" cy="17" r="3" fill="var(--card)"></circle></svg></summary><div class="appearance-panel"><label>Theme<select class="theme-choice" aria-label="Colour theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></details><button class="nav-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-links"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button></nav>
-  </div>
+<body class="inside" id="top"><a class="vh-skip" href="#main">Skip to content</a>
+<header class="masthead">
+ <div class="frame bar">
+ <a class="identity" href="../../"><span aria-hidden="true">VH</span>Vignesh Hariharan</a>
+ <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+ <nav id="links" aria-label="Main"><a href="../../#experience">Experience</a>
+<a href="../../#professional-work">Case studies</a>
+<a href="../../#projects">Projects</a>
+<a href="../../#about">About</a>
+<a href="../../#contact">Contact</a>
+<a class="resume" href="../../assets/Vignesh-Hariharan-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+</nav>
+ </div>
 </header>
 
 <main id="main" class="wrap">
 
-  <p class="crumb"><a href="../../#projects">← All projects</a></p>
+  <p class="crumb"><a href="../../#projects">All projects</a></p>
 
   <div class="case-head">
     <span class="tag">Marketing measurement</span>
@@ -70,7 +76,8 @@
         <div><small>Paid media</small><strong id="paid">$0</strong></div>
         <div><small>Site visits</small><strong id="other">$38,492</strong></div>
       </div>
-      <div class="meter" aria-hidden="true"><div id="paid-bar" style="width:0%"></div></div>
+      <div class="meter" aria-hidden="true">
+<div id="paid-bar" style="width:0%"></div></div>
       <p class="note" id="share">0% of revenue to paid media</p>
     </div>
     <noscript>
@@ -105,14 +112,22 @@
     <a href="../../assets/img/attribution-architecture.svg?v=2"><img src="../../assets/img/attribution-architecture.svg?v=2" alt="Architecture: Python generators, Snowflake load, dbt staging, intermediate and marts on Snowflake or DuckDB, CSV export, Tableau Public" width="1400" height="760" loading="lazy"></a>
   </figure>
 
-  <div class="prose"><h2>Why my first dashboard showed $110,000</h2><p>A purchase with three touchpoints appeared three times in the original revenue total. That pushed the dashboard to roughly $110,000 on $38,491.99 of purchases.</p><p>I moved the Tableau revenue KPI to <code>fct_conversions</code>, which has one row per purchase. I kept channel credit in <code>fct_attribution</code>, where each purchase can have several touchpoints. A dbt test checks that each rule allocates exactly the purchase amount.</p><h2>Checking the same model in two warehouses</h2><p>A fixed seed generates synthetic ad impressions and site events. The same dbt project runs on Snowflake and DuckDB with 49 dbt tests. GitHub Actions builds locally and checks the resulting marts against committed Snowflake extracts, matching counts and reconciling revenue within a cent. Tableau Public uses exported reporting marts rather than a live Snowflake connection.</p><p>The simulation uses a single device per user and models ad exposure through impressions. Clicks do not start sessions, which limits what the comparison says about paid traffic.</p><p><a href="https://github.com/Vignesh-Hariharan/multi-touch-attribution#tests">Review the reconciliation tests →</a></p></div>
+  <div class="prose">
+<h2>Why my first dashboard showed $110,000</h2>
+<p>A purchase with three touchpoints appeared three times in the original revenue total. That pushed the dashboard to roughly $110,000 on $38,491.99 of purchases.</p>
+<p>I moved the Tableau revenue KPI to <code>fct_conversions</code>, which has one row per purchase. I kept channel credit in <code>fct_attribution</code>, where each purchase can have several touchpoints. A dbt test checks that each rule allocates exactly the purchase amount.</p>
+<h2>Checking the same model in two warehouses</h2>
+<p>A fixed seed generates synthetic ad impressions and site events. The same dbt project runs on Snowflake and DuckDB with 49 dbt tests. GitHub Actions builds locally and checks the resulting marts against committed Snowflake extracts, matching counts and reconciling revenue within a cent. Tableau Public uses exported reporting marts rather than a live Snowflake connection.</p>
+<p>The simulation uses a single device per user and models ad exposure through impressions. Clicks do not start sessions, which limits what the comparison says about paid traffic.</p>
+<p><a href="https://github.com/Vignesh-Hariharan/multi-touch-attribution#tests">Review the reconciliation tests</a></p></div>
 
   <nav class="next" aria-label="More projects">
-    <a href="../commerce/">← Where Olist orders lost time</a>
-    <a href="../salesforce/">Next: Request-driven Salesforce analytics →</a>
+    <a href="../commerce/">Where Olist orders lost time</a>
+    <a href="../salesforce/">Next · Request-driven Salesforce analytics</a>
   </nav>
 </main>
-<footer class="career-footer wrap"><p>© 2026 Vignesh Hariharan · <a href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261220f" target="_blank" rel="noopener">Résumé</a> · <a href="../../#contact">Contact</a></p></footer><script src="../../assets/site.js?v=20261220c"></script>
-<script src="../../assets/analytics.js?v=20261220b" defer></script>
+<footer class="career-footer wrap">
+<p>© 2026 Vignesh Hariharan · <a href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261220f" target="_blank" rel="noopener">Résumé</a> · <a href="../../#contact">Contact</a></p></footer>
+
 </body>
 </html>

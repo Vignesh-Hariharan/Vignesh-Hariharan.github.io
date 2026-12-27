@@ -1,36 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-layout="studio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brand lift measurement &amp; survey integration | Vignesh Hariharan</title>
+<title>Brand lift and survey measurement | Vignesh Hariharan</title>
 <meta name="description" content="Survey API integration, exposure-linked data modeling and brand lift measurement in Snowflake, Python and R.">
 <link rel="canonical" href="https://vignesh-hariharan.github.io/work/brand-lift/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vignesh-hariharan.github.io/work/brand-lift/">
-<meta property="og:title" content="Brand lift measurement &amp; survey integration | Vignesh Hariharan">
+<meta property="og:title" content="Brand lift and survey measurement | Vignesh Hariharan">
 <meta property="og:description" content="Survey API integration, exposure-linked data modeling and brand lift measurement in Snowflake, Python and R.">
 <meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og.png?v=20261220c">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Martian+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="../../assets/site.css?v=20261220d">
-<script>(function(){var r=document.documentElement,t='system',l='studio';try{t=localStorage.getItem('portfolio-theme-v2')||'system';}catch(e){}if(['system','light','dark'].indexOf(t)<0)t='system';if(['studio','editorial','minimal'].indexOf(l)<0)l='studio';r.setAttribute('data-theme',t==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):t);r.setAttribute('data-layout',l);})();</script>
-<link rel="stylesheet" href="../../assets/analytics.css?v=20261220">
-</head><body><a class="skip" href="#main">Skip to content</a><header class="top">
-  <div class="wrap">
-    <a class="brand" href="../../">Vignesh Hariharan</a>
-    <nav class="nav" aria-label="Primary"><div class="nav-links" id="primary-links"><a href="../../#experience">Experience</a><a href="../../#professional-work">Case studies</a><a href="../../#projects">Projects</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></div><a class="btn solid nav-resume" href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261220f" target="_blank" rel="noopener">Résumé <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><details class="appearance"><summary aria-label="Appearance settings" title="Appearance settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 17h16"></path><circle cx="9" cy="7" r="3" fill="var(--card)"></circle><circle cx="15" cy="17" r="3" fill="var(--card)"></circle></svg></summary><div class="appearance-panel"><label>Theme<select class="theme-choice" aria-label="Colour theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div></details><button class="nav-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-links"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button></nav>
-  </div>
-</header><main id="main" class="wrap career-note-page">
+<meta name="theme-color" content="#faf6ef">
+<link rel="icon" href="../../assets/favicon.svg?v=20261227">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/editorial.css?v=20261227">
+<link rel="stylesheet" href="../../assets/analytics.css?v=20261227">
+<script defer src="../../assets/site.js?v=20261227"></script>
+<script defer src="../../assets/analytics.js?v=20261227"></script>
+</head>
+<body class="inside" id="top"><a class="vh-skip" href="#main">Skip to content</a>
+<header class="masthead">
+ <div class="frame bar">
+ <a class="identity" href="../../"><span aria-hidden="true">VH</span>Vignesh Hariharan</a>
+ <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+ <nav id="links" aria-label="Main"><a href="../../#experience">Experience</a>
+<a href="../../#professional-work">Case studies</a>
+<a href="../../#projects">Projects</a>
+<a href="../../#about">About</a>
+<a href="../../#contact">Contact</a>
+<a class="resume" href="../../assets/Vignesh-Hariharan-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+</nav>
+ </div>
+</header>
+<main id="main" class="wrap career-note-page">
 
-<p class="crumb"><a href="../../#stackadapt">← StackAdapt experience</a> <span aria-hidden="true">·</span> <a href="../../#professional-work">All case studies</a></p>
-<div class="case-head"><span class="tag">StackAdapt</span><h1>Brand lift measurement &amp; survey integration</h1><p class="lede">Clicks tell an account team little about whether people remember a brand. I joined survey responses to campaign exposure data so teams could compare how exposed and unexposed audiences answered the same question.</p></div>
-<dl class="facts career-facts"><div><dt>Source</dt><dd>Survey provider API</dd></div><div><dt>Data model</dt><dd>Survey and exposure records in Snowflake</dd></div><div><dt>Analysis</dt><dd>Python and R</dd></div></dl>
+<p class="crumb"><a href="../../#stackadapt">StackAdapt experience</a> <span aria-hidden="true">·</span> <a href="../../#professional-work">All 7 case studies</a><span class="locator">Case 4 of 7</span></p>
+<div class="case-head"><span class="tag">StackAdapt</span>
+<h1>Brand lift and survey measurement</h1>
+<p class="lede">Clicks tell an account team little about whether people remember a brand. I joined survey responses to campaign exposure data so teams could compare how exposed and unexposed audiences answered the same question.</p></div>
+<dl class="facts career-facts">
+<div><dt>Source</dt><dd>Survey provider API</dd></div>
+<div><dt>Data model</dt><dd>Survey and exposure records in Snowflake</dd></div>
+<div><dt>Analysis</dt><dd>Python and R</dd></div></dl>
 
-<div class="prose career-story"><section class="note-sec "><h2>Linking responses to campaign exposure</h2><p>I pulled responses through the survey provider’s API and linked them to exposure records in Snowflake. This let me compare awareness and perception responses across groups alongside campaign performance.</p></section><section class="note-sec "><h2>Counting the people who answered</h2><p>A respondent can skip a question. I used Python and R to calculate each positive response rate against the people in that group who answered that question. I kept the counts alongside the percentages so account teams could see what each comparison represented.</p></section><section class="note-sec sample"><span class="sample-label">Illustrative example · synthetic data</span><h2>Two ways to describe the same difference</h2><div class="table-wrap"><table><thead><tr><th scope="col">Audience</th><th scope="col">Positive answers</th><th scope="col">Positive rate</th></tr></thead><tbody><tr><td>Exposed</td><td>230 of 500</td><td>46%</td></tr><tr><td>Unexposed</td><td>200 of 500</td><td>40%</td></tr></tbody></table></div><p>The difference is <strong>6 percentage points</strong>, or <strong>15% relative lift</strong> against the unexposed rate. Establishing a causal effect would also require checking how the groups were assigned, how respondents were selected and the uncertainty around the difference.</p></section><section class="note-sec note-result"><h2>What I would tell an advertiser</h2><p>Account teams used these comparisons in planning and renewal discussions. In the example above, I’d report a six-point gap and check how respondents entered each group before attributing the difference to the campaign.</p></section><section class="note-sec"><h2>Skills used</h2><p class="skill-chips"><span>API ingestion</span><span>Python</span><span>R</span><span>Snowflake</span><span>Survey analysis</span><span>Ad effectiveness</span></p></section></div>
-<nav class="note-nav" aria-label="Case notes"><a class="prev" href="../campaign-measurement/"><small>Previous · StackAdapt</small><span>Enterprise campaign measurement &amp; benchmarking</span></a><a class="next" href="../operational-bi/"><small>Next · StackAdapt</small><span>Operational analytics &amp; SLA visibility</span></a></nav>
-</main><footer class="career-footer wrap"><p>© 2026 Vignesh Hariharan · <a href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261220f" target="_blank" rel="noopener">Résumé</a> · <a href="../../#contact">Contact</a></p></footer><script src="../../assets/site.js?v=20261220c"></script><script src="../../assets/analytics.js?v=20261220b" defer></script>
-</body></html>
+<div class="prose career-story">
+<section class="note-sec ">
+<h2>Linking responses to campaign exposure</h2>
+<p>I tested the survey provider’s API in Postman, added retries for failed requests and linked the responses to exposure records in Snowflake. This let me compare awareness and perception responses across groups alongside campaign performance.</p>
+</section>
+<section class="note-sec ">
+<h2>Counting the people who answered</h2>
+<p>A respondent can skip a question. I used Python and R to calculate each positive response rate against the people in that group who answered that question. I kept the counts alongside the percentages so account teams could see what each comparison represented.</p>
+</section>
+<section class="note-sec sample"><span class="sample-label">Illustrative example · synthetic data</span>
+<h2>Two ways to describe the same difference</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Audience</th><th scope="col">Positive answers</th><th scope="col">Positive rate</th></tr></thead><tbody><tr><td>Exposed</td><td>230 of 500</td><td>46%</td></tr><tr><td>Unexposed</td><td>200 of 500</td><td>40%</td></tr></tbody></table></div>
+<p>The difference is <strong>6 percentage points</strong>, or <strong>15% relative lift</strong> against the unexposed rate. Establishing a causal effect would also require checking how the groups were assigned, how respondents were selected and the uncertainty around the difference.</p>
+</section>
+<section class="note-sec note-result">
+<h2>What I would tell an advertiser</h2>
+<p>Account teams used these comparisons in planning and renewal discussions. In the example above, I’d report a six-point gap and check how respondents entered each group before attributing the difference to the campaign.</p>
+</section>
+<section class="note-sec">
+<h2>Skills used</h2>
+<p class="skill-chips"><span>API ingestion</span><span>Python</span><span>R</span><span>Snowflake</span><span>Survey analysis</span><span>Ad effectiveness</span></p>
+</section></div>
+<nav class="note-nav" aria-label="Case notes"><a class="prev" href="../campaign-measurement/"><small>Previous · StackAdapt</small><span>Campaign measurement and benchmarking</span></a>
+<a class="next" href="../operational-bi/"><small>Next · StackAdapt</small><span>Operational BI and missed deadlines</span></a>
+</nav>
+<p class="return"><a href="../../#case-brand-lift">Back to StackAdapt in the case study index</a></p>
+</main>
+<footer class="career-footer wrap">
+<p>© 2026 Vignesh Hariharan · <a href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261220f" target="_blank" rel="noopener">Résumé</a> · <a href="../../#contact">Contact</a></p></footer>
+</body>
+</html>
