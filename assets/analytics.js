@@ -18,7 +18,7 @@ try{var u=new URL(document.referrer);if(/^https?:$/.test(u.protocol))ref=u.origi
 var type=path.startsWith('/work/')?'case_study':path.startsWith('/projects/')?'project':path==='/'?'home':'not_found';
 var content=type==='case_study'||type==='project'?path.split('/')[2]:type;
 var footer=document.createElement('div');footer.className='analytics-footer';
-var settings=document.createElement('button');settings.type='button';settings.className='analytics-settings';settings.textContent='Analytics privacy';footer.appendChild(settings);(document.querySelector('footer .wrap')||document.body).appendChild(footer);
+var settings=document.createElement('button');settings.type='button';settings.className='analytics-settings';settings.textContent='Analytics privacy';footer.appendChild(settings);(document.querySelector('footer .frame, footer .wrap, footer.career-footer, footer.frame')||document.body).appendChild(footer);
 var panel=document.createElement('section');panel.className='analytics-panel';panel.hidden=true;panel.setAttribute('aria-label','Optional website analytics');
 panel.innerHTML='<p>May I use Google Analytics cookies to count visits? You can change this later. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a></p><div class="analytics-actions"><button type="button" data-consent="no">Decline</button><button type="button" data-consent="yes">Allow</button></div><p class="analytics-status" role="status"></p>';
 document.body.appendChild(panel);
@@ -43,8 +43,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidd
 window.addEventListener('storage',function(e){if(e.key===KEY||e.key===null){choice=read();if(choice==='yes'&&!blocked)start();else stop();panel.hidden=true;render();}});
 function employer(id){return ['instacart','stackadapt','amazon'].includes(id)?id:null;}
 document.addEventListener('click',function(e){if(!enabled||!e.target.closest)return;
-var xp=e.target.closest('.xp-head');if(xp){var id=employer(xp.closest('.xp-item')?.id);if(id&&xp.getAttribute('aria-expanded')==='false')event('experience_expand',{employer_id:id});return;}
-var open=e.target.closest('[data-open]');if(open){var emp=employer(open.dataset.open);if(emp&&!document.getElementById(emp)?.classList.contains('open'))event('experience_expand',{employer_id:emp});return;}
 var demo=e.target.closest('[data-report-mode]');if(demo){var mode=demo.dataset.reportMode;if(['clean','minor','major','duplicate'].includes(mode))event('demo_interaction',{demo_id:'report_validation',scenario:mode});return;}
 var model=e.target.closest('.choice button');if(model){var values=[].slice.call(model.closest('.choice').querySelectorAll('button'));var i=values.indexOf(model);if(i>=0&&i<4)event('demo_interaction',{demo_id:'attribution_picker',option_index:i+1});return;}
 if(e.target.closest('.copy')){event('contact_click',{contact_method:'copy_email'});return;}
@@ -56,6 +54,11 @@ else if(url.hostname==='github.com')event('github_click');
 else if(url.hostname==='www.linkedin.com'||url.hostname==='linkedin.com')event('linkedin_click');
 else if(url.hostname==='public.tableau.com')event('tableau_click');
 },true);
-document.addEventListener('change',function(e){var t=e.target;if(t.matches('.theme-choice')&&['system','light','dark'].includes(t.value))event('theme_change',{theme_choice:t.value});if(t.matches('.layout-choice')&&['studio','editorial','minimal'].includes(t.value))event('layout_change',{layout_choice:t.value});});
+document.querySelectorAll('details.employer').forEach(function(item){
+  item.addEventListener('toggle',function(){
+    var id=employer(item.id);
+    if(item.open && id)event('experience_expand',{employer_id:id});
+  });
+});
 var scrolls=new Set();window.addEventListener('scroll',function(){if(!enabled)return;var max=document.documentElement.scrollHeight-innerHeight;if(max<=0)return;var pct=100*scrollY/max;[25,50,75,90].forEach(function(n){if(pct>=n&&!scrolls.has(n)){scrolls.add(n);event('scroll_depth',{percent_scrolled:n});}});},{passive:true});
 })();

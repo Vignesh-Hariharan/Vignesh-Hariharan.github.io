@@ -1,13 +1,16 @@
 .analytics-panel[hidden]{display:none!important}
-.analytics-panel{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border:1px solid var(--line,#dbe3ee);border-radius:999px;background:var(--card,#fff);color:var(--ink,#172b46);box-shadow:0 4px 18px #0002;font:13px/1.4 var(--sans,system-ui,sans-serif)}
+.analytics-panel{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border:1px solid var(--line,#dbe3ee);border-radius:4px;background:var(--card,#fff);color:var(--ink,#172b46);box-shadow:0 4px 18px #0002;font:13px/1.4 var(--sans,system-ui,sans-serif)}
 .analytics-panel p{margin:0;font-size:12.5px;color:var(--body,#42546a)}
 .analytics-panel a{color:inherit;text-decoration:underline}
 .analytics-actions{display:flex;gap:6px;flex:none}
-.analytics-actions button{min-height:32px;padding:0 14px;background:var(--card,#fff);color:var(--ink,#172b46);border:1px solid var(--line,#dbe3ee);border-radius:999px;font:600 12px var(--sans,system-ui);cursor:pointer}
+.analytics-actions button{min-height:32px;padding:0 14px;background:var(--card,#fff);color:var(--ink,#172b46);border:1px solid var(--line,#dbe3ee);border-radius:4px;font:600 12px var(--sans,system-ui);cursor:pointer}
 .analytics-actions button[data-consent="yes"]{background:var(--ink,#172b46);color:var(--card,#fff);border-color:var(--ink,#172b46)}
 .analytics-actions button:hover,.analytics-actions button:focus-visible{outline:2px solid var(--accent,#174cba);outline-offset:2px}
 .analytics-actions button:disabled{opacity:.5;cursor:not-allowed}
 .analytics-status{display:none}
 .analytics-footer{margin:12px 0;font-size:12px}
 .analytics-settings{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:6px 0}
-@media(max-width:560px){.analytics-panel{border-radius:14px;flex-wrap:wrap;gap:8px;padding:10px 12px;width:calc(100vw - 24px)}.analytics-actions{width:100%}.analytics-actions button{flex:1}}
+@media(max-width:560px){.analytics-panel{border-radius:4px;flex-wrap:wrap;gap:8px;padding:10px 12px;width:calc(100vw - 24px)}.analytics-actions{width:100%}.analytics-actions button{flex:1}}
+
+.analytics-footer{color:var(--muted);font-family:var(--sans)}
+.analytics-settings:hover{color:var(--accent)}
