@@ -15,9 +15,9 @@
 <meta name="theme-color" content="#faf6ef">
 <link rel="icon" href="../../assets/favicon.svg?v=20261227">
 <link rel="stylesheet" href="../../assets/site.css">
-<link rel="stylesheet" href="../../assets/editorial.css?v=20261227">
+<link rel="stylesheet" href="../../assets/editorial.css?v=20261230">
 <link rel="stylesheet" href="../../assets/analytics.css?v=20261227">
-<script defer src="../../assets/site.js?v=20261227"></script>
+<script defer src="../../assets/site.js?v=20261230"></script>
 <script defer src="../../assets/analytics.js?v=20261227"></script>
 </head>
 <body class="inside" id="top"><a class="vh-skip" href="#main">Skip to content</a>
@@ -25,21 +25,15 @@
  <div class="frame bar">
  <a class="identity" href="../../"><span aria-hidden="true">VH</span>Vignesh Hariharan</a>
  <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
- <nav id="links" aria-label="Main"><a href="../../#experience">Experience</a>
-<a href="../../#professional-work">Case studies</a>
-<a href="../../#projects">Projects</a>
-<a href="../../#about">About</a>
-<a href="../../#contact">Contact</a>
-<a class="resume" href="../../assets/Vignesh-Hariharan-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-</nav>
+ <nav id="links" aria-label="Main"><a href="/#top">Home</a><a href="/#experience">Experience</a><a href="/#professional-work" data-here aria-current="page">Case studies</a><a href="/#projects">Projects</a><a href="/#about">About</a><a href="/#contact">Contact</a><a class="resume" href="/assets/Vignesh-Hariharan-Resume.pdf?v=20261228" target="_blank" rel="noopener">Résumé</a></nav>
  </div>
 </header>
 <main id="main" class="wrap career-note-page">
 
-<p class="crumb"><a href="../../#stackadapt">StackAdapt experience</a> <span aria-hidden="true">·</span> <a href="../../#professional-work">All 7 case studies</a><span class="locator">Case 2 of 7</span></p>
+<p class="crumb"><a href="/#stackadapt">StackAdapt experience</a> <span aria-hidden="true">·</span> <a href="/#professional-work">All 7 case studies</a><span class="locator">Case 2 of 7</span></p>
 <div class="case-head"><span class="tag">StackAdapt</span>
 <h1>Self-service data and reporting automation</h1>
-<p class="lede">Account teams needed one-off extracts quickly. Recurring reports needed to run on schedule and stop when the numbers looked wrong. I built a self-service tool for the first problem and automated roughly 80 weekly runs for the second.</p></div>
+<p class="lede">Account teams relied on analysts for recurring extracts and bespoke questions across three warehouses. I addressed both workloads: a self-service Python query tool for repeatable requests and scheduled SQL/Python reporting on Kestra for recurring delivery, with explicit data-quality gates.</p></div>
 <dl class="facts career-facts">
 <div><dt>Self-service adoption</dt><dd>35+ colleagues</dd></div>
 <div><dt>Extraction turnaround</dt><dd>Days to hours</dd></div>
@@ -69,6 +63,7 @@
 <div id="report-demo-chart" class="demo-chart" aria-label="Validated spend by channel" hidden></div><noscript>
 <p>In the clean scenario the report reconciles to $480 and 39,000 impressions. A duplicated A01 would produce $600 and 51,000 impressions and fail the gate.</p></noscript>
 </section>
+<section class="note-sec"><h2>Reliability and metric definitions</h2><p>There were two separate concerns: freshness and schema checks establish that a dataset is usable; reconciliation establishes whether the resulting spend agrees with its source. A 3% discrepancy was a hard-fail threshold, not a claim that all differences below it were harmless. Attribution windows and metric definitions were documented so that reporting results could be compared on the same basis. The scheduled runs replaced manual executions; they should not be confused with 80 distinct production pipelines.</p></section>
 <section class="note-sec note-result">
 <h2>What the checks protect</h2>
 <p>A report can balance on total spend and still contain a duplicated record. The example above tests those failure modes separately. Automating the routine runs left the team responsible for investigating exceptions.</p>
@@ -80,9 +75,9 @@
 <nav class="note-nav" aria-label="Case notes"><a class="prev" href="../retailer-launches/"><small>Previous · Instacart</small><span>Retail launches across web and mobile</span></a>
 <a class="next" href="../campaign-measurement/"><small>Next · StackAdapt</small><span>Campaign measurement and benchmarking</span></a>
 </nav>
-<p class="return"><a href="../../#case-reporting-automation">Back to StackAdapt in the case study index</a></p>
+<p class="return"><a href="/#case-reporting-automation">Back to StackAdapt in the case study index</a></p>
 </main>
 <footer class="career-footer wrap">
-<p>© 2026 Vignesh Hariharan · <a href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261220f" target="_blank" rel="noopener">Résumé</a> · <a href="../../#contact">Contact</a></p></footer>
+<p>© 2026 Vignesh Hariharan · <a href="../../assets/Vignesh-Hariharan-Resume.pdf?v=20261220f" target="_blank" rel="noopener">Résumé</a> · <a href="/#contact">Contact</a></p></footer>
 </body>
 </html>

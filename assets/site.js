@@ -22,29 +22,38 @@ const sections = new Map([
   ['#work-reporting-automation', 'work/reporting-automation/'],
   ['#work-retailer-launches', 'work/retailer-launches/'],
 ]);
+// Resolve shared section links and open employer details when linked directly.
+const collectionAnchors = {'/experience/':'experience','/work/':'professional-work','/projects/':'projects','/about/':'about','/contact/':'contact'};
+const collectionAnchor = collectionAnchors[location.pathname.replace(/\/?$/, '/')];
+if (collectionAnchor) location.replace('/'+(location.hash || '#'+collectionAnchor));
 function expandFromLink(){
- if (document.body.classList.contains('home')) {
-   const page=sections.get(location.hash);
-   if(page) { location.replace(page+location.search); return; }
-   if(/^#xp-(instacart|amazon|stackadapt)$/.test(location.hash)) {
-     location.replace('#'+location.hash.slice(4));
-     return;
-   }
- }
- const item=document.getElementById(location.hash.slice(1));
- if(item?.matches('details.employer'))item.open=true;
+ if(location.pathname !== '/') return;
+ const hash=location.hash;
+ const historic=sections.get(hash);
+ if(historic){location.replace('/'+historic);return;}
+ const normalized=hash.replace(/^#xp-/, '#');
+ if(normalized!==hash){location.replace('/'+normalized);return;}
+ const target=document.getElementById(hash.slice(1));
+ if(target?.matches('details.employer'))target.open=true;
 }
+function updateCurrentSection(){
+ if(location.pathname!=='/' || !links)return;
+ const nav=Array.from(links.querySelectorAll('a[href^="/#"]'));
+ const point=window.scrollY+Math.min(200, window.innerHeight*.32);
+ let active=nav[0];
+ for(const a of nav){
+   const section=document.getElementById(a.hash.slice(1));
+   if(section && section.getBoundingClientRect().top+window.scrollY<=point)active=a;
+ }
+ if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8)active=nav[nav.length-1];
+ for(const a of nav){a.toggleAttribute('data-here',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}
+}
+window.addEventListener('scroll',updateCurrentSection,{passive:true});
+window.addEventListener('resize',updateCurrentSection);
+window.addEventListener('load',updateCurrentSection);
+updateCurrentSection();
 expandFromLink();
 window.addEventListener('hashchange',expandFromLink);
-document.querySelectorAll('.weave a').forEach(a=>a.addEventListener('click',()=>{document.getElementById(a.getAttribute('href').slice(1)).open=true}));
-const activePath=location.pathname.includes('/work/')?'#professional-work':location.pathname.includes('/projects/')?'#projects':null;
-if(activePath)links.querySelector('a[href$="'+activePath+'"]')?.setAttribute('data-here','');
-const nav=[...links.querySelectorAll('a[href^="#"]')];
-function activate(){
- const current=window.scrollY+innerHeight>=document.documentElement.scrollHeight-3?nav[nav.length-1]:nav.filter(a=>document.getElementById(a.hash.slice(1))?.getBoundingClientRect().top < window.innerHeight*.35).pop()||nav[0];
- nav.forEach(a=>a.toggleAttribute('data-here',a===current));
-}
-if(nav.length){activate();addEventListener('scroll',activate,{passive:true});}
 (function(){
   document.querySelectorAll('.copy').forEach(function (b) {
     b.addEventListener('click', function () {
