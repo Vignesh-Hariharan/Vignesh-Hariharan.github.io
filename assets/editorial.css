@@ -68,6 +68,7 @@ details[open] .plus:after{transform:none}
 .expanded li+li{margin-top:.6rem}
 .expanded li::marker{color:var(--accent)}
 .expanded .experience-case-link{margin-top:1.3rem}
+.contract-note{margin:1.1rem 0 0;font-size:.8rem;color:var(--muted)}
 
 .studies,.portfolio,.knowledge,.bio{display:grid;gap:clamp(28px,3vw,56px);margin-top:2.1rem}
 .studies{gap:0;margin-top:1.4rem}
