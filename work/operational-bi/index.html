@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Operational BI and missed deadlines | Vignesh Hariharan</title>
-<meta name="description" content="Asana task-history modeling for operational BI, historical time-in-status, handoffs and SLA diagnostics.">
+<title>Operational performance analytics &amp; SLA intelligence | Vignesh Hariharan</title>
+<meta name="description" content="Event-level workflow data modeling, operational performance analytics, bottleneck diagnostics and SLA reporting.">
 <link rel="canonical" href="https://vignesh-hariharan.github.io/work/operational-bi/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vignesh-hariharan.github.io/work/operational-bi/">
-<meta property="og:title" content="Operational BI and missed deadlines | Vignesh Hariharan">
-<meta property="og:description" content="Asana task-history modeling for operational BI, historical time-in-status, handoffs and SLA diagnostics.">
+<meta property="og:title" content="Operational performance analytics &amp; SLA intelligence | Vignesh Hariharan">
+<meta property="og:description" content="Event-level workflow data modeling, operational performance analytics, bottleneck diagnostics and SLA reporting.">
 <meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og.png?v=20261220c">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14283F">
@@ -19,6 +19,14 @@
 <link rel="stylesheet" href="../../assets/analytics.css?v=20261227">
 <script defer src="../../assets/site.js?v=20261230"></script>
 <script defer src="../../assets/analytics.js?v=20261227"></script>
+<style>
+.case-operations .case-viz-flow{display:flex;flex-direction:column;max-width:760px;margin-inline:auto;gap:5px}
+.case-operations .case-viz-flow .case-viz-node{flex:0 0 auto;min-height:70px;padding:15px 12px;align-items:center;text-align:center}
+.case-operations .case-viz-flow .case-viz-arrow{flex:0 0 20px;transform:none}
+.case-operations .case-viz-node.case-viz-result{background:var(--ink);border-color:var(--ink)}
+.case-operations .case-viz-result strong{color:var(--paper)}
+.case-operations .case-viz-result small{color:#D5E5FA}
+</style>
 </head>
 <body class="inside" id="top"><a class="vh-skip" href="#main">Skip to content</a>
 <header class="masthead">
@@ -32,31 +40,52 @@
 
 <p class="crumb"><a href="/#stackadapt">StackAdapt experience</a> <span aria-hidden="true">·</span> <a href="/#professional-work">All 7 case studies</a><span class="locator">Case 5 of 7</span></p>
 <div class="case-head"><span class="tag">StackAdapt</span>
-<h1>Operational BI and missed deadlines</h1>
-<p class="lede">I built operational reporting for AdOps and Creative Studio by reconstructing task-stage histories from the Asana API. The objective was to measure actual time spent in review, rework and setup rather than relying on the task’s final status.</p></div>
+<h1>Operational performance analytics &amp; SLA intelligence</h1>
+<p class="lede">Developed an operational analytics solution for advertising operations and creative delivery teams, transforming historical workflow events into actionable insights on process efficiency, turnaround times, rework and service-level performance.</p></div>
 <dl class="facts career-facts">
-<div><dt>Source</dt><dd>Asana task history</dd></div>
-<div><dt>Model</dt><dd>Historical status intervals in Snowflake</dd></div>
-<div><dt>Reporting</dt><dd>Time in status, handoffs and SLA breaches</dd></div></dl>
+<div><dt>Data model</dt><dd>Event-level workflow history</dd></div>
+<div><dt>Measurement</dt><dd>Cycle time, rework and SLA performance</dd></div>
+<div><dt>Reporting</dt><dd>Tableau and ThoughtSpot</dd></div></dl>
+
+<figure class="case-viz case-operations">
+<div class="case-viz-heading"><span class="case-index-icon"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h5v4M14 12h5v4"/></svg></span>
+<div><span class="case-viz-eyebrow">Approach overview</span><h2>Operational analytics framework</h2></div></div>
+<div class="case-viz-flow">
+<div class="case-viz-node"><strong>Historical workflow events</strong><small>Task transitions · Timestamps</small></div>
+<span class="case-viz-arrow" aria-hidden="true">↓</span>
+<div class="case-viz-node"><strong>Event-level data modeling</strong><small>Stage duration · Repeated visits · Rework</small></div>
+<span class="case-viz-arrow" aria-hidden="true">↓</span>
+<div class="case-viz-node"><strong>Performance intelligence</strong><small>Cycle time · Bottlenecks · SLA metrics</small></div>
+<span class="case-viz-arrow" aria-hidden="true">↓</span>
+<div class="case-viz-node case-viz-result"><strong>Business decisions</strong><small>Process improvement · Operational prioritization</small></div>
+</div><figcaption>Representative analytical workflow; not an internal dashboard.</figcaption></figure>
 
 <div class="prose career-story">
-<section class="note-sec ">
-<h2>Keeping every visit to a stage</h2>
-<p>Asana’s API gave me the task history. I used Python to pair each status change with the next timestamp and stored the intervals in Snowflake. A return to review started a new interval. Keeping both intervals let me sum the full review time and count how often the task came back.</p>
-</section>
-<section class="note-sec sample"><span class="sample-label">Illustrative example · synthetic data</span>
-<h2>Why the latest status can be misleading</h2>
-<div class="table-wrap"><table><thead><tr><th scope="col">Status entered</th><th scope="col">Time</th><th scope="col">Time in status</th></tr></thead><tbody><tr><td>In review</td><td>09:00</td><td>45 min</td></tr><tr><td>Revision</td><td>09:45</td><td>30 min</td></tr><tr><td>In review</td><td>10:15</td><td>15 min</td></tr><tr><td>Complete</td><td>10:30</td><td>—</td></tr></tbody></table></div>
-<p>The task took 90 minutes. Review accounted for 60 minutes across two visits. Looking only at the final review would miss 45 minutes and understate the time spent at that step.</p>
-</section>
-<section class="note-sec"><h2>Data grain and aggregation</h2><p>The useful grain is a task-stage visit, not one row per task. A task can enter the same stage more than once, so collapsing to the first or last event loses rework time. Consecutive timestamps establish the duration of each visit; grouping visits by task and stage yields time in status and counts of returns. When reporting an open task, its unfinished interval needs an explicit as-of time rather than being treated as completed.</p></section>
-<section class="note-sec note-result">
-<h2>Deciding where to investigate a missed deadline</h2>
-<p>I built Tableau and ThoughtSpot dashboards so managers could compare time in each stage and identify missed service targets. A long first review points to a different question than several short reviews. I’d check queue capacity in the first case and what information was missing at handoff in the second.</p>
+<section class="note-sec">
+<h2>Data modeling and analytical approach</h2>
+<p>Designed a granular, event-based data model in Snowflake to capture historical workflow transitions, stage-level durations and repeated processing cycles.</p>
+<p>Unlike conventional reporting based on a task's latest status, this approach enabled more complete measurement of the time spent across multiple stages, including repeated visits and rework.</p>
 </section>
 <section class="note-sec">
-<h2>Skills used</h2>
-<p class="skill-chips"><span>API ingestion</span><span>Data modeling</span><span>SQL</span><span>Snowflake</span><span>Tableau</span><span>ThoughtSpot</span><span>KPI design</span></p>
+<h2>Operational performance measurement</h2>
+<p>Developed Tableau and ThoughtSpot dashboards covering:</p>
+<ul>
+<li>End-to-end turnaround time</li>
+<li>Stage-level processing duration</li>
+<li>Bottleneck identification</li>
+<li>Rework and repeated processing cycles</li>
+<li>Handoff efficiency</li>
+<li>SLA performance and breaches</li>
+</ul>
+</section>
+<section class="note-sec note-result">
+<h2>Business impact</h2>
+<p>Enabled operational managers to investigate service-level breaches, distinguish prolonged processing from repeated rework, and identify where process improvements were needed.</p>
+<p>The solution supported more informed operational reviews and prioritization of corrective actions.</p>
+</section>
+<section class="note-sec">
+<h2>Skills demonstrated</h2>
+<p class="skill-chips"><span>SQL</span><span>Python</span><span>Snowflake</span><span>Event-level data modeling</span><span>Tableau</span><span>ThoughtSpot</span><span>KPI design</span><span>Operational analytics</span></p>
 </section></div>
 <nav class="note-nav" aria-label="Case notes"><a class="prev" href="../brand-lift/"><small>Previous · StackAdapt</small><span>Brand lift and survey measurement</span></a>
 <a class="next" href="../catalog-automation/"><small>Next · Amazon</small><span>Product classification with Python</span></a>
