@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Product classification with Python | Vignesh Hariharan</title>
-<meta name="description" content="Rules-based Python classification of 40,000+ products, automating 70%+ of steps with confidence-based review.">
+<title>Scalable catalog classification &amp; workflow automation | Vignesh Hariharan</title>
+<meta name="description" content="Scalable Python classification automation across 40,000+ products, with 70%+ of manual classification steps automated and confidence-based quality review.">
 <link rel="canonical" href="https://vignesh-hariharan.github.io/work/catalog-automation/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://vignesh-hariharan.github.io/work/catalog-automation/">
-<meta property="og:title" content="Product classification with Python | Vignesh Hariharan">
-<meta property="og:description" content="Rules-based Python classification of 40,000+ products, automating 70%+ of steps with confidence-based review.">
+<meta property="og:title" content="Scalable catalog classification &amp; workflow automation | Vignesh Hariharan">
+<meta property="og:description" content="Scalable Python classification automation across 40,000+ products, with 70%+ of manual classification steps automated and confidence-based quality review.">
 <meta property="og:image" content="https://vignesh-hariharan.github.io/assets/og.png?v=20261220c">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14283F">
@@ -32,47 +32,44 @@
 
 <p class="crumb"><a href="/#amazon">Amazon experience</a> <span aria-hidden="true">·</span> <a href="/#professional-work">All 7 case studies</a><span class="locator">Case 6 of 7</span></p>
 <div class="case-head"><span class="tag">Amazon</span>
-<h1>Product classification with Python</h1>
-<p class="lede">The US marketplace catalog required consistent classification across 40,000+ products. I developed a Python business-rules engine that proposed categories using available product attributes, with a separate exception path when a rules-based confidence score was 80% or below.</p></div>
+<h1>Scalable catalog classification &amp; workflow automation</h1>
+<p class="lede">Developed a Python-based classification engine to standardize and automate product categorization across 40,000+ products in Amazon's US marketplace.</p></div>
 <dl class="facts career-facts">
 <div><dt>Scope</dt><dd>40,000+ US marketplace products</dd></div>
 <div><dt>Automation</dt><dd>70%+ of classification steps</dd></div>
-<div><dt>Estimated effort saved</dt><dd>About 7 FTEs per year</dd></div></dl>
+<div><dt>Estimated annual capacity saved</dt><dd>~7 FTE equivalents</dd></div></dl>
 <figure class="case-viz case-rules">
 <div class="case-viz-heading"><span class="case-index-icon"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16l-6 7v5l-4 3v-8zM16 17l2 2 4-5"></path></svg></span>
 <div><span class="case-viz-eyebrow">Approach overview</span>
-<h2>Rule-based classification</h2></div></div>
+<h2>Classification automation framework</h2></div></div>
 <div class="case-viz-branch">
 <div class="case-viz-pair">
-<div class="case-viz-node"><span class="case-viz-step">Input</span><strong>Product attributes</strong><small>Keywords · product type</small></div><span class="case-viz-arrow" aria-hidden="true">→</span>
-<div class="case-viz-node"><span class="case-viz-step">Rules</span><strong>Python classifier</strong><small>Apply business rules</small></div></div><svg viewBox="0 0 400 42" preserveAspectRatio="none" class="case-viz-branch-lines" aria-hidden="true"><path d="M300 0 C300 24 100 18 100 42 M300 0 V42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"></path></svg>
+<div class="case-viz-node"><span class="case-viz-step">Input</span><strong>Product attributes</strong><small>Catalog data · product attributes</small></div><span class="case-viz-arrow" aria-hidden="true">→</span>
+<div class="case-viz-node"><span class="case-viz-step">Rules</span><strong>Rules-based classifier</strong><small>Automated classification logic</small></div></div><svg viewBox="0 0 400 42" preserveAspectRatio="none" class="case-viz-branch-lines" aria-hidden="true"><path d="M300 0 C300 24 100 18 100 42 M300 0 V42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"></path></svg>
 <div class="case-viz-pair">
-<div class="case-viz-node"><span class="case-viz-step">Matched</span><strong>Assigned category</strong><small>Confidence score above 80%</small></div><span class="case-viz-separator"></span>
-<div class="case-viz-node"><span class="case-viz-step">Exception</span><strong>Manual review</strong><small>Confidence score ≤ 80%</small></div></div></div><figcaption>The threshold determines which classifications require manual audit. The automation rate measures workflow steps.</figcaption></figure>
+<div class="case-viz-node"><span class="case-viz-step">Matched</span><strong>Assigned category</strong><small>Standard rule match</small></div><span class="case-viz-separator"></span>
+<div class="case-viz-node"><span class="case-viz-step">Exception</span><strong>Manual review</strong><small>Confidence-based exception handling</small></div></div></div><figcaption>Standard classifications follow the automated workflow; exceptions are routed for manual quality review.</figcaption></figure>
 <div class="prose career-story">
-<section class="note-sec ">
-<h2>Turning repeat decisions into rules</h2>
-<p>I combined keywords, product group, product type and item type to propose a category. The confidence score came from business rules. I used it to route work, without treating it as a statistical probability.</p>
-</section>
-<section class="note-sec ">
-<h2>Handling exceptions</h2>
-<p>I refined rules as new product types appeared and worked with vendors when the source attributes needed correction. Monthly scorecards and quality audits covered 35 associates and five leads.</p>
-</section>
-<section class="note-sec ">
-<h2>Measuring the work that disappeared</h2>
-<p>The rules automated over 70% of the original classification steps. A quick lookup and a complex review each count as one step, so I estimated capacity separately using the time saved against the manual process.</p>
-</section>
-<section class="note-sec"><h2>Decision logic and QA</h2><p>This was a deterministic classification workflow, not a trained probability model. The score helped determine which records required review; a reviewer could investigate the product type, keyword or hierarchy conflict and correct the input or rule. I measured automation coverage against the original manual classification steps and estimated annual capacity separately from time saved. Those are different denominators, so the 70%+ and seven-FTE estimates should not be treated as interchangeable.</p></section>
-<section class="note-sec note-result">
-<h2>Annual capacity saved</h2>
-<p>The annual estimate was equivalent to about <strong>seven full-time roles</strong> in classification work. I tracked the impact of <a href="../defect-prevention/">correcting the intake templates</a> separately.</p>
+<section class="note-sec">
+<h2>Business challenge</h2>
+<p>Manual classification required recurring decisions across a large product catalog, creating operational effort and potential inconsistencies in categorization.</p>
 </section>
 <section class="note-sec">
-<h2>Skills used</h2>
-<p class="skill-chips"><span>Python</span><span>Rule-based classification</span><span>Catalog data</span><span>Quality audits</span><span>KPI scorecards</span><span>Vendor coordination</span></p>
+<h2>Solution</h2>
+<p>Designed a deterministic, business-rules-based classification workflow using product attributes and classification criteria. Incorporated confidence-based exception handling and manual quality review to balance automation coverage with classification quality.</p>
+<p>Continuously refined the rules in response to emerging product types, data inconsistencies and quality audit findings.</p>
+</section>
+<section class="note-sec note-result">
+<h2>Business impact</h2>
+<ul><li>Automated over <strong>70%</strong> of manual classification steps.</li><li>Extended automation across <strong>40,000+</strong> products.</li><li>Recovered estimated annual capacity equivalent to approximately <strong>seven full-time associates</strong>.</li></ul>
+<p>Automation coverage was measured against the original manual classification steps. The FTE-equivalent estimate reflects annualized time savings, not a headcount reduction. The impact of <a href="../defect-prevention/">upstream catalog quality remediation</a> was measured separately.</p>
+</section>
+<section class="note-sec">
+<h2>Skills demonstrated</h2>
+<p class="skill-chips"><span>Python</span><span>Business rules automation</span><span>Data classification</span><span>Exception handling</span><span>Data quality</span><span>Process optimization</span><span>Impact measurement</span></p>
 </section></div>
 <nav class="note-nav" aria-label="Case notes"><a class="prev" href="../operational-bi/"><small>Previous · StackAdapt</small><span>Operational performance analytics &amp; SLA intelligence</span></a>
-<a class="next" href="../defect-prevention/"><small>Next · Amazon</small><span>Preventing catalog errors at the source</span></a>
+<a class="next" href="../defect-prevention/"><small>Next · Amazon</small><span>Catalog data quality &amp; systemic defect prevention</span></a>
 </nav>
 <p class="return"><a href="/#case-catalog-automation">Back to Amazon in the case study index</a></p>
 </main>
