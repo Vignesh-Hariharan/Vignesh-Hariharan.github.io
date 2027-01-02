@@ -19,6 +19,22 @@
 <link rel="stylesheet" href="../../assets/analytics.css?v=20261227">
 <script defer src="../../assets/site.js?v=20261230"></script>
 <script defer src="../../assets/analytics.js?v=20261227"></script>
+<style>
+.case-measure .case-viz-dimensions{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.case-measure .case-viz-dimensions .case-viz-node{min-height:96px;justify-content:flex-start;padding:15px 12px}
+.case-measure .case-viz-destination{max-width:76%;text-align:center}
+.case-measure .case-viz-destination .case-viz-node{background:var(--ink);border-color:var(--ink)}
+.case-measure .case-viz-destination strong{color:var(--paper)}
+.case-measure .case-viz-destination small{color:#D5E5FA}
+@media(max-width:700px){
+ .case-measure .case-viz-dimensions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .case-measure .case-viz-dimensions .case-viz-node{min-height:0;padding:12px 10px}
+ .case-measure .case-viz-dimensions .case-viz-node strong{font-size:14px}
+ .case-measure .case-viz-dimensions .case-viz-node small{font-size:12px}
+ .case-measure .case-viz-destination{max-width:100%}
+}
+@media(max-width:380px){.case-measure .case-viz-dimensions{grid-template-columns:1fr}}
+</style>
 </head>
 <body class="inside" id="top"><a class="vh-skip" href="#main">Skip to content</a>
 <header class="masthead">
@@ -44,11 +60,17 @@
 <h2>Measurement framework</h2></div></div>
 <div class="case-viz-measure">
 <div class="case-viz-dimensions">
-<div class="case-viz-node"><span class="case-viz-step">Audience</span><strong>Reach &amp; frequency</strong><small>Overlap · geography</small></div>
-<div class="case-viz-node"><span class="case-viz-step">Journey</span><strong>Attribution</strong><small>Conversion paths · cross-device</small></div>
-<div class="case-viz-node"><span class="case-viz-step">Market</span><strong>Benchmarking</strong><small>Industry · competitor analysis</small></div></div><svg class="case-viz-merge" viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0 C100 25 300 18 300 44 M300 0V44 M500 0 C500 25 300 18 300 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"></path></svg>
+<div class="case-viz-node"><strong>Audience intelligence</strong><small>Reach · Frequency · Overlap · Demographics</small></div>
+<div class="case-viz-node"><strong>Attribution &amp; journeys</strong><small>Conversion paths · Time-to-click · Cross-device</small></div>
+<div class="case-viz-node"><strong>Cross-channel measurement</strong><small>Retargeting · Exposure sequencing</small></div>
+<div class="case-viz-node"><strong>Geography &amp; timing</strong><small>Regional performance · Daypart analysis</small></div>
+<div class="case-viz-node"><strong>Media &amp; inventory</strong><small>Contextual · CTV · Display · DOOH</small></div>
+<div class="case-viz-node"><strong>Competitive intelligence</strong><small>Market research · Industry benchmarking</small></div>
+</div>
+<svg class="case-viz-merge" viewBox="0 0 24 36" aria-hidden="true"><path d="M12 3V29 M6 23l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <div class="case-viz-destination">
-<div class="case-viz-node"><span class="case-viz-step">Decision</span><strong>Commercial reviews</strong><small>Planning · RFP support</small></div></div></div><figcaption>Representative analytical dimensions feeding commercial reviews; not an advertiser dashboard.</figcaption></figure>
+<div class="case-viz-node"><strong>Commercial decision-making</strong><small>Campaign optimization · Media planning · RFP support · Client renewals</small></div>
+</div></div><figcaption>Representative analytical areas supporting commercial decisions; not an advertiser dashboard.</figcaption></figure>
 <div class="prose career-story">
 <section class="note-sec ">
 <h2>Choosing a useful comparison</h2>
