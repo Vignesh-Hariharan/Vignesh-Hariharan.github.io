@@ -358,3 +358,16 @@ html:has(.document-viewer[open]){overflow:hidden}
 .credentials-inline ul{list-style:none;padding:0;margin:.38rem 0 0;color:var(--body);font-size:.93rem;line-height:1.7}
 .credentials-inline li+li{margin-top:.15rem}
 .credentials-inline a{color:var(--accent);text-decoration-color:#5B84BA;text-underline-offset:3px}
+
+/* Navigation and primary action colors */
+.masthead{background:#14283F;color:#FFFFFF}
+.masthead .bar{border-bottom-color:#39516F}
+.masthead .identity span{border-right-color:#7E96B3}
+.masthead .bar .identity,.masthead #links a,.masthead #menu{color:#FFFFFF}
+.masthead #links .resume{color:#D5E5FA}
+.masthead #links a:after{background:#A8C5EB}
+.masthead #links a:is(:hover,:focus-visible),.masthead .bar .identity:is(:hover,:focus-visible),.masthead #menu:is(:hover,:focus-visible){color:#C9DDF5}
+.masthead :is(a,button):focus-visible{outline-color:#B8D3F5}
+.explore a:first-child{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+.explore a:first-child:is(:hover,:focus-visible){background:var(--accent-2);border-color:var(--accent-2)}
+@media(max-width:885px){.masthead #links{background:#14283F;border-bottom-color:#39516F}}
